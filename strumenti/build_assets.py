@@ -99,7 +99,10 @@ PROJECTS = [
             {"id": "corri-cavalla", "title": "Corri cavalla", "card": "Knight of Cups",
              "text": "Passion. A garden, a crowded house, a party that has gone too far.",
              "cover": "Cover/Corri cavalla.png",
-             "cover_alt": "Cover of the single Corri cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"},
+             "cover_alt": "Cover of the single Corri cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols",
+             # video musicale su YouTube (27/12: "per corri cavalla inserisci il video di questo link:
+             # https://youtu.be/Uyc3dqAYiao?si=…") → incorporato con iframe (youtube-nocookie)
+             "youtube": {"id": "Uyc3dqAYiao", "title": "Eva Bloo - CORRI CAVALLA"}},
             {"id": "art-attack", "title": "Art Attack", "card": "Coins",
              "text": "Performance. Saturated colour, feathers and green screen.",
              "cover": "Cover/Art attack.png",
@@ -115,7 +118,10 @@ PROJECTS = [
             {"id": "dio-noodo", "title": "Dio Noodo", "card": "King of Swords",
              "text": "Nudity. Open land, flat sky, nothing to hide behind.",
              "cover": "Cover/Dio noodo.png",
-             "cover_alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"},
+             "cover_alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols",
+             # video musicale su YouTube (27/12: "per dio noodo inserisci il video di questo link:
+             # https://youtu.be/DXnO9eKufzo?si=…") → incorporato con iframe (youtube-nocookie)
+             "youtube": {"id": "DXnO9eKufzo", "title": "Eva Bloo - DIO NOODO"}},
         ],
         "sections": [
             {"title": "INRI", "dirs": ["05_INRI/Shooting"]},
@@ -980,10 +986,12 @@ def build():
                     vids.append({"src": f"assets/img/{slug}/{vj['dst'].name}", "poster": poster_url(vj),
                                  "w": vj["w"], "h": vj["h"], "duration": vj["duration"],
                                  "alt": vcfg.get("alt") or f"{sg['title']} — video visual"})
+                yt = sg.get("youtube") or None
                 slist.append({"title": sg["title"], "card": sg.get("card") or None, "text": sg.get("text") or None,
                               "cover": {"src": f"assets/img/{slug}/{cj['dst'].name}", "w": cj["w"], "h": cj["h"],
                                         "alt": sg.get("cover_alt") or ""},
-                              "videos": vids or None})
+                              "videos": vids or None,
+                              "youtube": ({"id": yt["id"], "title": yt.get("title") or sg["title"]} if yt else None)})
             songs_out = slist
         showcases_out = []
         for entry in p.get("_showcases", []):

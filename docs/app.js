@@ -266,6 +266,13 @@
     if (!songs || !songs.length) return '';
     return songs.map(function (sg) {
       if (!sg || !sg.title || !sg.cover) return '';
+      var yt = sg.youtube && sg.youtube.id
+        ? '<div class="song-videos song-videos--one">' +
+            '<figure class="song-video song-video--embed">' +
+              '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(sg.youtube.id) + '" title="' + esc(sg.youtube.title || sg.title) + '" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+            '</figure>' +
+          '</div>'
+        : '';
       var vids = sg.videos && sg.videos.length
         ? '<div class="song-videos' + (sg.videos.length === 1 ? ' song-videos--one' : '') + '">' +
             sg.videos.map(function (v) {
@@ -291,6 +298,7 @@
           '<figure class="song-cover">' +
             '<img src="' + esc(sg.cover.src) + '" width="' + sg.cover.w + '" height="' + sg.cover.h + '" alt="' + esc(sg.cover.alt) + '" loading="lazy" decoding="async">' +
           '</figure>' +
+          yt +
           vids +
         '</section>'
       );

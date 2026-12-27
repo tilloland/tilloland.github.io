@@ -124,7 +124,11 @@ window.PORTFOLIO = {
             "h": 1296,
             "alt": "Cover of the single Corri cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"
           },
-          "videos": null
+          "videos": null,
+          "youtube": {
+            "id": "Uyc3dqAYiao",
+            "title": "Eva Bloo - CORRI CAVALLA"
+          }
         },
         {
           "title": "Art Attack",
@@ -161,7 +165,8 @@ window.PORTFOLIO = {
               "duration": 20.08,
               "alt": "Art Attack — video visual teaser: a pink-tinted close-up of a leg and a screen in the dark"
             }
-          ]
+          ],
+          "youtube": null
         },
         {
           "title": "Dio Noodo",
@@ -173,7 +178,11 @@ window.PORTFOLIO = {
             "h": 1288,
             "alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"
           },
-          "videos": null
+          "videos": null,
+          "youtube": {
+            "id": "DXnO9eKufzo",
+            "title": "Eva Bloo - DIO NOODO"
+          }
         }
       ],
       "notes": [
