@@ -1,0 +1,2329 @@
+/* ==========================================================================
+   Martina Bonora — Art Direction & Photography
+   Direzione visiva: bianco e nero, Helvetica, molto spazio, immagini come
+   oggetti in vetrina. Testi piccoli e tanto respiro.
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --muted: #6b6b6b;
+  --line: #e3e3e3;
+  --placeholder: #f4f4f4;
+
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --page-x: clamp(20px, 3.6vw, 56px);
+  --content-max: 1840px;  /* tutte le viste (home, pagine progetto, info, barra dell'overlay) */
+  --home-max: 1840px;     /* alias usato dalla home (barra nome, vetrina, barra contatti) */
+  --media-gap: clamp(8px, 1.2vw, 18px);
+  --header-h: 56px;
+  /* barra con il nome in home: leggermente più in basso (testo a ~17,5px dal bordo alto),
+     così la vetrina entra comunque in una schermata */
+  --home-header-h: 54px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.16, 1);
+  --ease-expand: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+
+body {
+  /* Home: colonna alta almeno quanto lo schermo (barra del nome fissa + vetrina + barra
+     dei contatti in fondo), così la vetrina si centra nello spazio disponibile. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, figure, dl, dt, dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Piccoli elementi comuni
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 11px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 11px;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.text-btn {
+  position: relative;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.text-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s var(--ease);
+}
+
+.text-btn:hover::after,
+.text-btn:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 0 var(--page-x);
+  background: var(--bg);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: calc(var(--home-max) - 2 * var(--page-x));
+  height: var(--home-header-h);
+  margin: 0 auto;
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.header-side {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+}
+
+.header-role {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Facciata: vetrina in griglia (3 x 2 su desktop, 2 colonne sotto i 1240px)
+   In basso solo nome e anno.
+   -------------------------------------------------------------------------- */
+
+.work {
+  /* Home in una schermata: la vetrina sta nello spazio tra la barra del nome (fissa, in
+     alto) e la barra dei contatti (in fondo). Le due righe elastiche sopra e sotto si
+     dividono lo spazio libero in parti uguali (spazio barra nome → progetti = spazio
+     progetti → barra contatti), con un minimo di 16px: se la finestra è abbastanza alta
+     tutto entra senza scorrere, se è più bassa si scorre come prima. */
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-rows: minmax(16px, 1fr) auto minmax(16px, 1fr);
+  width: 100%;
+  max-width: var(--home-max);
+  margin: 0 auto;
+  padding: var(--home-header-h) var(--page-x) 0;
+}
+
+.showcase {
+  display: grid;
+  grid-row: 2;
+  /* righe da 5 progetti sugli schermi larghi (≥1600px); sotto si scende a 4, 3, 2 */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(20px, 2.7vw, 48px);
+  /* righe più distanziate: la vetrina respira */
+  row-gap: clamp(56px, 7vw, 104px);
+}
+
+.cell {
+  min-width: 0;
+  animation: cell-in 0.75s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 65ms);
+}
+
+.cell-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* la "vetrina" a 4 colonne: immagine piccola e centrata dentro la cella;
+   la didascalia (titolo a sinistra, anno a destra) resta centrata con l'immagine */
+.cell-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54%;
+  height: clamp(108px, 9.2vw, 126px);
+  margin: 0 0 clamp(10px, 1.1vw, 14px);
+}
+
+/* Ombra molto leggera per dare profondità all'icona: morbida e diffusa a riposo,
+   più ampia e intensa all'hover/focus (come se si sollevasse), sincronizzata con lo zoom (0,3s). */
+.cell-media img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  transform: scale(1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), filter 0.3s var(--ease);
+  will-change: transform;
+}
+
+/* Icone con forma irregolare o sfondo trasparente (opzione "cover_shape": "cutout" nel progetto):
+   l'ombra segue la sagoma dell'immagine e non il rettangolo, con filter: drop-shadow. */
+.cell-media--cutout img {
+  box-shadow: none;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.10));
+}
+
+/* Icone piene/quadrate (opzione "cover_size": "sm" nel progetto, es. Eva Bloo, INRI):
+   in home un po' più piccole (78% dell'area) per pesare come le altre. */
+.cell-media--sm img {
+  max-width: 78%;
+  max-height: 78%;
+}
+
+/* Icone con ampi margini trasparenti ma non troppo grandi (opzione "cover_size": "md",
+   es. la lattina del Ricettario): 115% dell'area */
+.cell-media--md img {
+  max-width: 115%;
+  max-height: 115%;
+}
+
+/* Icone con ampi margini trasparenti (opzione "cover_size": "lg", es. il mockup di Amore Genetliaco):
+   nella vetrina a 4 colonne (≥1260px) sono un po' più grandi (138% dell'area), restando dentro
+   lo spazio della didascalia; sotto quella soglia restano nella loro area. */
+@media (min-width: 1260px) {
+  .cell-media--lg img {
+    max-width: 138%;
+    max-height: 138%;
+  }
+
+  /* Via di mezzo tra "md" e "lg" (opzione "cover_size": "ml", es. Pinhole Studies): un po' più
+     grande delle altre ma meno di "lg" (132% dell'area); sotto 1260px resta nella sua area. */
+  .cell-media--ml img {
+    max-width: 132%;
+    max-height: 132%;
+  }
+}
+
+/* Didascalia sotto l'icona: spazio di altezza fissa (due righe, così anche i titoli lunghi
+   non cambiano l'altezza) dove si sovrappongono nello stesso punto:
+   - il numero progressivo (visibile a riposo sui dispositivi con cursore)
+   - titolo e anno (visibili al passaggio del cursore / focus, o sempre su touch).
+   Il cambio numero ↔ titolo+anno avviene in dissolvenza incrociata (0,3s) e non sposta nulla. */
+.cell-caption {
+  position: relative;
+  display: block;
+  /* stessa larghezza dell'area dell'immagine (54% a 5, 4 e 3 colonne): così numero, titolo e
+     anno sono allineati ai bordi delle immagini orizzontali, che riempiono tutta l'area */
+  width: 54%;
+  height: calc(1.3em * 2);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+}
+
+.cell-num,
+.cell-meta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transition: opacity 0.3s var(--ease);
+}
+
+/* numero progressivo: piccolo, discreto, stesso font del sito */
+.cell-num {
+  display: block;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+
+/* titolo e anno giustificati ai bordi, in peso normale */
+.cell-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  opacity: 0;
+}
+
+.cell-title {
+  min-width: 0;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.cell-year {
+  flex: none;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* comparsa morbida all'apertura: la vetrina si rivela cella per cella */
+@keyframes cell-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus da tastiera (qualsiasi dispositivo): stesso effetto del cursore */
+.cell-link:focus-visible .cell-num {
+  opacity: 0;
+}
+
+.cell-link:focus-visible .cell-meta {
+  opacity: 1;
+}
+
+.cell-link:focus-visible .cell-media img {
+  transform: scale(1.08);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* icone "cutout": al focus l'ombra segue la sagoma (drop-shadow) invece del rettangolo */
+.cell-link:focus-visible .cell-media.cell-media--cutout img {
+  box-shadow: none;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.16));
+}
+
+/* Dispositivi con cursore (mouse/trackpad): a riposo si vede solo l'immagine con il numero.
+   Al passaggio del cursore il numero scompare e compaiono titolo e anno (dissolvenza incrociata
+   0,3s), mentre l'icona si ingrandisce leggermente (scala 1.08, 0,3s), senza spostare nulla. */
+@media (hover: hover) {
+  .cell-link:hover .cell-num {
+    opacity: 0;
+  }
+
+  .cell-link:hover .cell-meta {
+    opacity: 1;
+  }
+
+  .cell-link:hover .cell-media img {
+    transform: scale(1.08);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  }
+
+  /* icone "cutout": all'hover l'ombra segue la sagoma (drop-shadow) invece del rettangolo */
+  .cell-link:hover .cell-media.cell-media--cutout img {
+    box-shadow: none;
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.16));
+  }
+
+  .cell-link:hover .cell-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Smartphone e tablet (nessun cursore): niente numero, solo titolo e data sempre visibili */
+@media (hover: none) {
+  .cell-num {
+    display: none;
+  }
+
+  .cell-meta {
+    opacity: 1;
+  }
+}
+
+.cell-link:focus-visible {
+  outline-offset: 5px;
+}
+
+.cell-link:focus-visible .cell-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  padding: 0 var(--page-x);
+}
+
+/* Home: la barra dei contatti resta in fondo alla schermata, con meno respiro sotto */
+#site-footer {
+  flex: 0 0 auto;
+}
+
+#site-footer .site-footer-inner {
+  max-width: calc(var(--home-max) - 2 * var(--page-x));
+  padding: 9px 0 18px;
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 28px;
+  width: 100%;
+  max-width: calc(var(--content-max) - 2 * var(--page-x));
+  margin: 0 auto;
+  padding: 11px 0 26px;
+  border-top: 1px solid var(--ink);
+  font-size: 10.5px;
+  letter-spacing: 0.015em;
+}
+
+.footer-name {
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+
+.footer-links a {
+  position: relative;
+}
+
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s var(--ease);
+}
+
+.footer-links a:hover::after,
+.footer-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Overlay (dialog nativo): progetti e info
+   -------------------------------------------------------------------------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.overlay::backdrop {
+  background: transparent;
+}
+
+.overlay:not([open]) {
+  display: none;
+}
+
+.overlay-scroll {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.overlay-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+}
+
+.overlay-bar-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--content-max);
+  height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 var(--page-x);
+}
+
+.overlay-close {
+  justify-self: start;
+}
+
+.overlay-brand {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.overlay-next {
+  justify-self: end;
+}
+
+/* --------------------------------------------------------------------------
+   Vista progetto
+   -------------------------------------------------------------------------- */
+
+.project,
+.info {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: clamp(16px, 2.6vw, 32px) var(--page-x) clamp(52px, 6.4vw, 88px);
+}
+
+/* Nella pagina progetto il titolo è il primo elemento: respiro ampio sotto la barra
+   (80px come prima del numerino, poi alzato ancora un po' su richiesta della designer).
+   In fondo, prima della barra del sito, più spazio per tutti i progetti. */
+.project {
+  padding-top: clamp(52px, 6.8vw, 96px);
+  padding-bottom: clamp(88px, 9.5vw, 148px);
+}
+
+/* La pagina Info occupa almeno tutto lo schermo: About in alto, contatti in fondo.
+   Stesso respiro sopra il nome delle pagine progetto (niente etichetta "Info"). */
+.info {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
+  padding-top: clamp(52px, 6.8vw, 96px);
+  /* contatti (email, Instagram, LinkedIn) un po' più in basso, giusti dentro la pagina */
+  padding-bottom: clamp(36px, 4vw, 56px);
+}
+
+.project-head {
+  display: block;
+}
+
+.project-kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: clamp(18px, 2.6vw, 34px);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* un'unica dimensione per tutti i titoli grandi (progetti e Info), un po' più piccola di prima.
+   I titoli restano come scritti dalla designer (es. "Eva Bloo, INRI", "pupa.mp3"). */
+.project-title,
+.info-title {
+  font-size: clamp(26px, 3.1vw, 40px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+/* sottotitolo del progetto (es. Archivio 01 → "Il Dolce Ricordo della Nostra Disperata Gioventù") */
+.project-subtitle {
+  margin-top: clamp(8px, 1vw, 12px);
+  font-size: clamp(16px, 1.45vw, 21px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+/* anno e disciplina subito sotto il titolo (o sotto il sottotitolo), sulla stessa riga */
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 26px;
+  margin-top: clamp(12px, 1.4vw, 18px);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.meta-row dt {
+  color: var(--muted);
+}
+
+.meta-row dd {
+  min-width: 0;
+}
+
+.project-desc {
+  max-width: 640px;
+  margin-top: clamp(18px, 2.2vw, 28px);
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+
+/* descrizione in corsivo con gli a capo conservati (es. pupa.mp3: il testo del manifesto) */
+.project-desc--italic {
+  font-style: italic;
+  white-space: pre-line;
+}
+
+.project-hero {
+  margin-top: clamp(28px, 3.8vw, 50px);
+  background: transparent;
+}
+
+/* copertina grande dei progetti a griglia: sta nella larghezza del contenuto ma, sugli
+   schermi larghi, l'altezza non supera quella della finestra (meno 96px) e resta centrata.
+   L'elemento immagine ha le stesse proporzioni della foto (prima `width: 100%` lo allargava a
+   tutta la pagina – es. INRI, quadrata 1600×1600, con un riquadro 1723×779 e la foto
+   "letterboxata" dentro): così l'animazione di apertura (View Transition "hero") va da un
+   quadrato a un quadrato, senza stiramenti né scatti (26/12: "la cover di inri ha
+   un'animazione strana quando si apre il progetto, rendila come le altre"). */
+.project-hero img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 96px);
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto;
+}
+
+/* progetti a immagine unica (es. Simbiosi): restano alla loro larghezza ridotta (66%, max 780px) */
+.project-hero--single img {
+  max-height: none;
+}
+
+/* Progetti "sticker" (es. Meraviglioso Podcast): la copertina è un PNG con trasparenza
+   (logo/adesivo) appoggiato sopra la fine del titolo, ruotato di poco: copre solo la
+   parte alta di "s" e "t" di "Podcast", senza toccare "Meraviglioso" né il testo sotto.
+   Sotto i 1250px torna in flusso, centrato tra la descrizione e il visore. */
+.project--sticker .project-head {
+  position: relative;
+}
+
+.project--sticker .project-sticker {
+  position: absolute;
+  /* Adesivo appoggiato sulla fine del titolo, come attaccato per sbaglio: il cerchio
+     (alpha bbox del PNG 222..800 × 92..666 su 1024×768 → 124px di diametro
+     dell'immagine da 220px, centro a 109.8, 81.4) è quasi centrato sulla riga del
+     titolo, un filo sotto il centro (centro a y=25px mentre la riga va da −4 a 44px),
+     e copre la "t" e solo la parte destra della "s" di "Podcast" (resta visibile circa
+     due terzi della "s", ~62% dell'inchiostro); non tocca "Meraviglioso", la riga
+     "Year/Discipline" né la descrizione. */
+  left: 322.2px;
+  top: -56.4px;
+  z-index: 2;
+  display: block;
+  margin: 0;
+  pointer-events: none;
+  transform: rotate(-7deg);
+  transform-origin: 50% 50%;
+}
+
+.project--sticker .project-sticker img {
+  display: block;
+  width: 220px;
+  height: auto;
+  max-width: none;
+}
+
+@media (max-width: 1249px) {
+  .project--sticker .project-sticker {
+    position: static;
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(24px, 3.6vw, 48px);
+    pointer-events: auto;
+  }
+
+  .project--sticker .project-sticker img {
+    width: clamp(180px, 25vw, 280px);
+    max-width: 100%;
+  }
+}
+
+/* Progetti con una sola opera (es. Simbiosi): immagine più piccola e centrata.
+   Le eventuali immagini extra (es. l'opera in mostra) stanno sotto, alla stessa larghezza. */
+.project-hero--single,
+.project-extra {
+  width: 66%;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.project-extras {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(14px, 1.8vw, 24px);
+  margin-top: clamp(14px, 1.8vw, 24px);
+}
+
+.project-extra {
+  margin-top: 0;
+  margin-bottom: 0;
+  background: var(--placeholder);
+}
+
+.project-extra img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1000px) {
+  .project-hero--single,
+  .project-extra {
+    width: 80%;
+  }
+}
+
+@media (max-width: 720px) {
+  .project-hero--single,
+  .project-extra {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.project-body {
+  margin-top: clamp(46px, 5.4vw, 76px);
+}
+
+/* Libretti ("gallery": "booklet": Il Ricettario del Fuorisede e Amore Genetliaco): il palco
+   .book non riserva più l'intero riquadro 3:2 (a 1835 il libro è più basso del riquadro e
+   restavano ~230px di vuoto sopra la copertina): il libro occupa solo l'altezza delle pagine
+   (vedi .book più sotto), così la copertina sta sotto il testo a 120px a 1835 (118 a 1376, 72
+   a 390). 26/12: "vorrei che la spaziatura tra la fine del testo di descrizione e il libretto
+   fosse minore" → 22–34px → "no hai alzato troppo" → 76/74/46 → "no ancora troppo vicini" →
+   120/118/72 → "ora apporta le stesse modifiche anche per amore genetliaco" (stesse regole
+   per entrambi i libretti). */
+.project[data-slug="il-ricettario-del-fuorisede"] .project-desc + .project-body,
+.project[data-slug="amore-genetliaco"] .project-desc + .project-body {
+  margin-top: clamp(72px, 8.6vw, 120px);
+}
+
+/* Numero di pagine del libretto (es. "01 / 48", "01 / 44"): al centro, 44px sotto le pagine
+   (28 su mobile). 26/12: "sposta il numero di pagine al centro e alzalo" → gap 0 → "no hai
+   alzato troppo sia il libretto che il numero" → 10px → "no ancora troppo vicini" → 24px →
+   "abbassa ancora in numero" → 44px → "ora apporta le stesse modifiche anche per amore
+   genetliaco". */
+.project-section--book .viewer-meta {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  margin-top: clamp(28px, 3.2vw, 44px);
+}
+
+.project-section--book .viewer-count {
+  grid-column: 1;
+  justify-self: center;
+  transform: none;
+}
+
+/* Progetti con carosello a striscia (es. pupa.mp3 → "Pupe pose"): titolo, dati e descrizione
+   stanno nella colonna di sinistra (45%) e il carosello in quella di destra (55%), allineato
+   in alto con il titolo (26/12: "lo scorrimento di styling ultimo mettilo di fianco al testo
+   di descrizione" → "vorrei che fosse più in questo riquadro": il carosello va più in alto,
+   a filo del titolo, e più a destra, al centro della metà destra della pagina). */
+.project-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+}
+
+.project-top-text {
+  min-width: 0;
+}
+
+/* più respiro (poco) tra il blocco descrizione/carosello e la griglia dei CD — a 1835 la
+   descrizione finisce ~18px sopra il fondo del carosello, quindi 96px di margine danno
+   ~114px di spazio visibile tra l'ultima riga del testo e l'inizio dei CD
+   (26/12: "più spaziatura (poco) tra testo descrizione e inizio cd") */
+.project-top + .project-body {
+  /* un poco più di spazio sopra il testo di spiegazione (26/12: "aggiungi spazio sopra e
+     sotto il testo, un poco"): 96 → 120px a 1835 */
+  margin-top: clamp(72px, 8.6vw, 120px);
+}
+
+/* Testi di spiegazione prima delle sezioni (dato "texts", es. pupa.mp3 → prima dei CD):
+   stesso carattere e corsivo della descrizione del progetto (.project-desc--italic), ma si
+   distinguono di più: più grandi (19–24px contro 16–19px), peso medio (500 contro 400), più
+   larghi (max 940px), interlinea più stretta (26/12: "vorrei che si distinguesse di più, per
+   ora il testo è grande uguale, spesso uguale a quello della descrizione"); senza margine
+   superiore (lo dà .project-body) e con lo spazio standard tra le sezioni (46–76px) tra il
+   testo e il blocco che segue. */
+.project-body > .project-text {
+  margin-top: 0;
+}
+
+/* Testo di spiegazione "come la descrizione a inizio pagina" (senza style "italic", es.
+   prima di Video e showcase in pupa.mp3: 26/12 "Scrivilo come hai scritto la descrizione a
+   inizio pagina"): tondo, 16–19px, peso normale (400), max 640px, a sinistra; identico alla
+   descrizione a inizio pagina (era in grassetto 700; 26/12: "togli il bold dai testi di
+   video, merch, pupax zanotti, pupa x luigi"). Sta dentro la sezione, subito sotto la riga
+   del titolo (26/12: "invertiamo gli ordini: sopra la riga il titolo e sotto il testo"): 24px
+   sotto la riga e 24px sopra il contenuto (22/14 su schermi più stretti). */
+.project-text--plain {
+  max-width: 640px;
+  margin: clamp(14px, 1.6vw, 24px) 0 clamp(14px, 1.8vw, 24px);
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+  font-size: clamp(16px, 1.2vw, 19px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+
+.project-text {
+  /* righe lunghe (max 1360px) per avere meno righe e un blocco meno alto
+     (26/12: "ancora troppo compatto, riesci ad allungare le righe di testo così da ottenerne
+     di meno"); blocco centrato e righe centrate (26/12: "prova a giustificarlo centrato").
+     Più piccolo e nero, sempre in peso medio/corsivo (26/12: "proviamo a renderlo più piccolo,
+     manteniamo il bold ma scritta grigia" → "torna alla grandezza come prima" → "no allora
+     fallo piccolo come prima e colore nero": 16–19px, nero). */
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  font-size: clamp(16px, 1.05vw, 19px);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+}
+
+/* più spazio tra il testo e la sezione che segue (CD): più ampio dello spazio tra il
+   carosello in scorrimento e il testo (26/12: "aumenta la spaziatura tra il testo e l'inizio
+   della sezione cd" → "no aggiungi spazio") */
+.project-body > .project-text + .project-features,
+.project-body > .project-text + .project-section {
+  /* un poco più di spazio sotto il testo di spiegazione (26/12: "aggiungi spazio sopra e
+     sotto il testo, un poco"): 200 → 232px a 1835 */
+  margin-top: clamp(140px, 14.4vw, 232px);
+}
+
+.project-top .project-section--carousel {
+  justify-self: center;
+  width: var(--carousel-w);
+  max-width: 100%;
+  /* alzato ancora rispetto al titolo (26/12: "alza lo scorrimento" → "ancora più in alto") */
+  margin-top: clamp(-86px, -4.4vw, -64px);
+}
+
+/* sotto i 1200px tutto in colonna: titolo, dati e descrizione, poi il carosello (un po' più
+   vicino, come prima: 6–12px) */
+@media (max-width: 1199px) {
+  .project-top {
+    display: block;
+  }
+
+  .project-top .project-section--carousel {
+    width: 100%;
+    margin-top: clamp(6px, 0.8vw, 12px);
+  }
+}
+
+.project-section + .project-section {
+  margin-top: clamp(46px, 5.4vw, 76px);
+}
+
+/* Intestazione di sezione: titolo (e numero) SOPRA la riga, come in pupa.mp3 (27/12: "come per
+   pupa.mp3 i titoli delle sezioni vanno posti sopra la riga"): bordo sotto l'intestazione
+   invece che sopra. */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 0;
+  padding-bottom: 9px;
+  margin-bottom: clamp(14px, 1.8vw, 24px);
+  border-top: 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.section-count {
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.group + .group {
+  margin-top: clamp(26px, 3.2vw, 44px);
+}
+
+.group-label {
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.group-media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--media-gap);
+}
+
+.media-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--media-gap);
+  align-items: start;
+}
+
+.media-item {
+  grid-column: span var(--span, 6);
+  min-width: 0;
+  background: var(--placeholder);
+}
+
+.media-item img {
+  width: 100%;
+  height: auto;
+}
+
+/* Sezione Video (dato "videos", es. pupa.mp3 → "Video" dopo i CD): i video 16:9 stanno
+   uno sopra l'altro, centrati, larghi quanto il contenuto ma non più alti della finestra
+   (meno 96px), con i controlli nativi del browser; sotto ognuno una piccola didascalia
+   allineata al bordo sinistro del video. Più respiro tra i due video (26/12: "più spaziatura
+   tra i due video"). Lo spazio tra la griglia dei CD e la sezione Video è quello standard
+   tra le sezioni (clamp(46px, 5.4vw, 76px), lo stesso che separa la descrizione dai CD:
+   26/12: "per la spaziatura tra cd e video tieni da conto la spaziatura che divide il testo
+   di descrizione e l'inizio della sezione cd"). */
+/* spaziatura tra la griglia dei CD e la sezione Video, un po' più ampia di quella tra
+   descrizione e CD (26/12: "aggiungi spaziatura tra cd e video") */
+.project-body .project-features + .project-section--videos {
+  margin-top: clamp(96px, 8.4vw, 156px);
+}
+
+/* tra Video e Merchandising la stessa spaziatura che c'è tra CD e Video
+   (26/12: "spaziatura tra video e merch come tra cd e video"); la stessa spaziatura
+   anche tra le sezioni a visore che seguono (26/12: "la spaziatura tra merch e pupa x
+   zanotti è come quella tra video e merch" → "la spaziatura tra pupa x zanotti e pupa x
+   luigi è come quella tra video e merch") */
+.project-section--videos + .project-section--titled,
+.project-section--titled + .project-section--titled {
+  margin-top: clamp(96px, 8.4vw, 156px);
+}
+
+/* Sezioni con il testo di spiegazione sotto la riga del titolo (pupa.mp3: Video,
+   Merchandising, Pupa x Giuseppe Zanotti, Pupa x Luigi Pensa): il titolo sta sopra la riga
+   (bordo sotto l'intestazione invece che sopra) e il testo subito sotto (26/12: "invertiamo
+   gli ordini: sopra la riga il titolo e sotto il testo"). Tra il blocco precedente e il
+   titolo resta lo spazio che prima stava sopra il testo: 200px a 1835, 173 a 1376, 122 a
+   390. */
+.project-section--has-text > .section-head {
+  padding-top: 0;
+  padding-bottom: 9px;
+  border-top: 0;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 0;
+}
+
+.project-body .project-section--has-text,
+.project-body .project-features + .project-section--has-text {
+  /* più spazio tra le sezioni CD → Video, Video → Merch, Merch → Pupa x Zanotti, Pupa x
+     Zanotti → Pupa x Luigi (26/12: "aumenta la spaziatura tra le sezioni cd-video, video-merch,
+     merch-pupaxzanotti, pupaxzanotti-pupaxluigi"): 200 → 260px a 1835, poi "un pelo meno" →
+     240px */
+  margin-top: clamp(146px, 14.8vw, 240px);
+}
+
+/* Carosello Video (dato "videos", es. pupa.mp3 → sezione "Video"): i due video stanno in
+   fila orizzontale. Quello centrale è grande, a piena opacità (scala 1) e con i controlli
+   nativi; quello laterale (a destra all'inizio, a sinistra dopo) è più piccolo (scala 0,84),
+   al 40% di opacità e visibile solo in parte, tagliato dal bordo del carosello (26/12:
+   "Trasformali in un carosello orizzontale a due elementi…"). Larghezza di ogni video: 68%
+   del contenuto (così il laterale spunta sempre) e non più alta di quel che lascia la
+   finestra (100vh − 96px, tenendo il 76% di "rendi i video più piccoli"), così ogni video
+   sta per intero nello schermo senza ritagli. */
+.video-carousel {
+  --video-w: min(68%, calc((100vh - 96px) * 16 / 9 * 0.76));
+  --video-i: 0;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* indice del video centrale (0 = primo, 1 = secondo): lo imposta initVideos */
+.video-carousel[data-index="1"] {
+  --video-i: 1;
+}
+
+.video-track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  /* il centro del video attivo (indice --video-i) coincide con il centro del carosello */
+  transform: translateX(calc((100% - var(--video-w)) / 2 - var(--video-i) * var(--video-w)));
+  transition: transform 0.6s ease-in-out;
+  will-change: transform;
+}
+
+.video-item {
+  position: relative;
+  flex: 0 0 var(--video-w);
+  width: var(--video-w);
+  margin: 0;
+  background: transparent;
+  opacity: 0.4;
+  transform: scale(0.84);
+  transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+}
+
+.video-item.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.video-item video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--placeholder);
+}
+
+/* il video laterale si porta al centro con un clic (o Invio/Space da tastiera): il pulsante
+   trasparente copre il video solo quando non è attivo, così i controlli nativi restano
+   utilizzabili solo sul video centrale (26/12: "I controlli di riproduzione sono attivi solo
+   sul video centrale") e il primo clic non avvia la riproduzione */
+.video-pick {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.video-item.is-active .video-pick {
+  display: none;
+}
+
+.video-pick:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* spazio tra il testo di spiegazione e il contenuto della sezione (video o immagini):
+   uuguale per Video e showcase, 112px a 1835 (26/12: "aumenta la spaziatura sopra il primo
+   video" → 56px; "aumenta lo spazio sopra ai video" → 112px; "aumenta lo spazio sopra alle
+   immagini (come per i video)") */
+.project-section--has-text > .project-text--plain {
+  margin-bottom: clamp(64px, 7.2vw, 112px);
+}
+
+/* la didascalia segue il video centrale: sta sotto il carosello, larga quanto il video e
+   allineata al suo bordo sinistro */
+.video-caption {
+  width: var(--video-w);
+  margin: 10px auto 0;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+/* Piede del progetto: crediti (quando ci saranno). Sotto c'è la barra finale del sito. */
+.project-foot {
+  margin-top: clamp(48px, 6vw, 88px);
+}
+
+.project-credits {
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.project-credits .section-title {
+  padding-top: 9px;
+  margin-bottom: 14px;
+  border-top: 1px solid var(--ink);
+}
+
+.credits-list {
+  display: grid;
+  row-gap: 7px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.credit-row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  column-gap: 18px;
+  max-width: 640px;
+}
+
+.credit-row dt {
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Singoli in evidenza (dato "features", es. pupa.mp3 → Pu Pa, Baby Looney
+   Tunes, Renzo Piano, Colpetti): due per riga, due righe (griglia 2×2).
+   Ogni cella ha la sua intestazione (titolo + numero) e la composizione
+   cover + CD; la cover si dimensiona sulla larghezza della cella (100cqw).
+   Sotto i 900px i singoli tornano in colonna, uno per riga.
+   -------------------------------------------------------------------------- */
+
+.project-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 48px);
+  row-gap: clamp(36px, 4.6vw, 64px);
+  align-items: start;
+}
+
+.project-section + .project-features,
+.project-features + .project-section {
+  margin-top: clamp(46px, 5.4vw, 76px);
+}
+
+.project-features > .project-section {
+  min-width: 0;
+  container-type: inline-size;  /* per il --s in cqw della cover */
+}
+
+.project-features > .project-section + .project-section {
+  margin-top: 0;
+}
+
+/* Anche per i CD (i singoli della griglia, pupa.mp3: Pu Pa, Baby Looney Tunes, Renzo Piano,
+   Colpetti) il titolo sta sopra la riga, come per Video e showcase (26/12: "anche per i cd,
+   metti il titolo sopra la linea"): bordo sotto l'intestazione invece che sopra. */
+.project-features > .project-section > .section-head {
+  padding-top: 0;
+  padding-bottom: 9px;
+  border-top: 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+/* Sezione di solo testo con titolo (dato "notes", es. Eva Bloo / INRI → "Concept + Aesthetic"
+   prima delle cover dei singoli): intestazione come le altre sezioni (riga sopra, titolo) e
+   sotto i paragrafi, nello stesso stile dei testi di spiegazione (tondo, 16–19px, max 640px,
+   a sinistra; 27/12: "prima della sezione delle cover aggiungi questa sezione:
+   Concept + Aesthetic"). */
+.note-text {
+  max-width: 640px;
+  font-size: clamp(16px, 1.2vw, 19px);
+  /* in grassetto (27/12: "metti il testo di concept + aesthetic in grassetto") */
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+
+.note-text p + p {
+  margin-top: 0.95em;
+}
+
+/* --------------------------------------------------------------------------
+   Sezioni per canzone (dato "songs", es. Eva Bloo / INRI → Corri cavalla,
+   Art Attack, Dio Noodo): l'intestazione ha il titolo della canzone sopra la
+   riga; sotto, il nome della carta in grassetto e il breve testo (tondo,
+   16–19px, max 640px), poi la cover (240px) e gli eventuali video visual in
+   fila (3 per riga; 27/12: "Togliamo la sezione singoli e dedichiamone una
+   per ogni canzone … Inseriamo i tre video visual che ci sono nella
+   cartella").
+   -------------------------------------------------------------------------- */
+
+.song-info {
+  max-width: 640px;
+}
+
+.song-card,
+.song-text {
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+
+.song-card {
+  font-weight: 700;
+}
+
+.song-text {
+  margin-top: 2px;
+}
+
+.song-cover {
+  width: min(100%, 240px);
+  margin: clamp(20px, 2.4vw, 32px) 0 0;
+}
+
+.song-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--placeholder);
+}
+
+/* video visual della canzone (es. Art Attack: 3 in fila) */
+.song-videos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 48px);
+  row-gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.song-videos--one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 880px;
+}
+
+.song-video {
+  margin: 0;
+  min-width: 0;
+}
+
+.song-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--placeholder);
+}
+
+@media (max-width: 720px) {
+  .song-videos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Singolo in evidenza (dato "feature", es. pupa.mp3 → "pu pa")
+   Cover quadrata con il CD infilato dietro, che spunta a destra. Al passaggio
+   del cursore sulla composizione il CD rotola fuori e fa un giro di 360°,
+   mostrandosi per intero, mentre il blocco si ricentra.
+   -------------------------------------------------------------------------- */
+
+.single {
+  /* lato della copertina: al massimo il 42% della cella (da aperta la composizione
+     è larga 1,99 × il lato: resta dentro la cella), con un tetto di 300px
+     (26/12: "i cd me li fai un po' più piccoli" — prima 49,5% e 360px; poi
+     "rimpiccioliscili leggermente" — prima 44% e 320px) */
+  --s: min(calc(100cqw * 0.42), 300px);
+  position: relative;
+  /* a riposo: copertina + il 36% del disco che spunta a destra */
+  width: calc(var(--s) * 1.338);
+  height: var(--s);
+  /* più spazio sopra i CD, tra la riga del titolo e la copertina (26/12: "aggiungi spazio
+     sopra ai cd"): 26 → 44px a 1835/1376, 14 → 18px a 390 */
+  margin: clamp(18px, 3.2vw, 44px) auto 0;
+  outline: none;
+}
+
+/* il gruppo cover + CD: al passaggio del cursore scivola a sinistra di 0,324 × lato,
+   così la composizione aperta (cover + CD per intero) resta centrata nella pagina */
+.single-pair {
+  position: absolute;
+  inset: 0;
+  transform: translateX(0);
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.single-cover,
+.single-disc {
+  position: absolute;
+  margin: 0;
+}
+
+/* la copertina sta davanti al CD. Profondità e spessore solo con l'ombra (niente bordino
+   chiaro attorno, tolto il 26/12): ombra di contatto attaccata al bordo, una seconda ombra
+   appena spostata a destra/sotto (dà lo spessore del cartoncino) e un'ombra morbida più
+   ampia sotto; l'ombra della cover cade anche sul CD che sta dietro */
+.single-cover {
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: var(--s);
+  height: var(--s);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.22),
+    2px 3px 5px rgba(0, 0, 0, 0.10),
+    0 12px 24px -6px rgba(0, 0, 0, 0.20),
+    0 24px 46px -16px rgba(0, 0, 0, 0.32);
+}
+
+.single-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* il CD: PNG con trasparenza attorno al disco (il disco visibile è l'84,3% dell'immagine,
+   largo 0,94 × il lato della copertina). Da aperto sta a destra della cover (margine 0,045);
+   a riposo è tradotto a sinistra di 0,648 e resta infilato dietro la copertina, con il 36%
+   del disco che spunta. L'ombra è sul contenitore (non ruota): resta morbida verso il basso. */
+.single-disc {
+  left: calc(var(--s) * 0.958);
+  top: 50%;
+  z-index: 1;
+  width: calc(var(--s) * 1.115);
+  height: calc(var(--s) * 1.115);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.16)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+  transform: translateY(-50%) translateX(calc(var(--s) * -0.648));
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.single-disc img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(0deg);
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+/* apertura al passaggio del cursore (o con il focus da tastiera): solo da 640px in su,
+   perché da aperta la composizione è larga 1,99 × il lato (sotto resta a riposo) */
+@media (min-width: 640px) {
+  .single:hover .single-pair,
+  .single:focus-visible .single-pair {
+    transform: translateX(calc(var(--s) * -0.324));
+    transition-duration: 1.3s;
+  }
+
+  .single:hover .single-disc,
+  .single:focus-visible .single-disc {
+    transform: translateY(-50%) translateX(0);
+    transition-duration: 1.3s;
+  }
+
+  .single:hover .single-disc img,
+  .single:focus-visible .single-disc img {
+    transform: rotate(360deg);
+    transition-duration: 1.3s;
+  }
+
+  .single:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Info (about + contatti)
+   -------------------------------------------------------------------------- */
+
+.info-head .project-kicker {
+  margin-bottom: clamp(18px, 2.6vw, 34px);
+}
+
+.info-title {
+  text-transform: uppercase;
+}
+
+.info-role {
+  margin-top: clamp(8px, 1vw, 12px);
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.4;
+}
+
+/* About in alto; la sezione Contact viene spinta in fondo alla pagina */
+.info-grid {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-top: clamp(34px, 4.4vw, 60px);
+}
+
+/* niente linea né etichetta sopra la descrizione: il testo parte diretto sotto il ruolo */
+.info-about {
+  max-width: 640px;
+}
+
+/* contatti in fondo; la linea sopra l'elenco è lunga quanto tutta la pagina */
+.info-contact {
+  width: 100%;
+  margin-top: auto;
+  padding-top: clamp(64px, 12vh, 140px);
+}
+
+.info-text {
+  max-width: 640px;
+  margin-top: 0;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  letter-spacing: -0.004em;
+  text-wrap: pretty;
+}
+
+.contact-list {
+  margin-top: 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--ink);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+  max-width: 640px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-link {
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.3s var(--ease);
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Visore immagini nella pagina (gallery: "slideshow", es. M:A,M,M,A)
+   Si vede una foto alla volta: clic sulla parte destra = successiva,
+   sulla sinistra = precedente. Frecce visibili al passaggio del puntatore.
+   -------------------------------------------------------------------------- */
+
+.project-section--viewer {
+  margin-top: 0;
+}
+
+.viewer {
+  position: relative;
+  /* come la vecchia copertina grande: le foto orizzontali 3:2 riempiono tutta la larghezza
+     del contenuto; le verticali stanno in altezza e restano centrate.
+     Sugli schermi larghi l'altezza non supera quella della finestra: meno 96px e un 10% in
+     meno (26/12: "utilizza questa dimensione di immagini per tutti i progetti che hanno
+     questo tipo di visualizzazione": prima (100vh - 96px), ora il 90%). */
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: calc((100vh - 96px) * 0.9);
+  outline-offset: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viewer-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.viewer-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+  pointer-events: none;
+}
+
+.viewer-slide.is-active {
+  opacity: 1;
+}
+
+.viewer-slide img {
+  display: block;
+  width: auto;
+  height: auto;
+  /* come il visore: immagini larghe fino al 90% del riquadro (26/12) */
+  max-width: 90%;
+  max-height: 100%;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* diapositiva video nel visore (es. pupa.mp3 → Pupa x Luigi Pensa): si comporta come
+   un'immagine/gif — muta, in loop, senza controlli, parte da sola quando la diapositiva è
+   attiva (lo fa initViewer); i clic attraversano il video e arrivano alle zone del visore
+   come per le foto. Stesso riquadro 3:4 delle foto (stessa altezza e larghezza), riempito
+   dal video senza bordi (object-fit: cover: il video verticale 9:16 viene ritagliato in
+   alto e in basso di ~106px per lato a piena altezza; 26/12: "vorrei che il video fosse
+   alto e largo come le immagini che seguono (senza bordi bianchi ecc)"). */
+.viewer-slide video {
+  display: block;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 3 / 4;
+  max-width: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+
+/* Carosello a striscia (dato "carousel", es. pupa.mp3 → "Pupe pose"): riquadro 4:5 (1082×1350)
+   che mostra una foto alla volta; dentro c'è la striscia lunga con le foto affiancate (due
+   copie identiche in fila per il giro continuo). La striscia scorre da sola da destra a
+   sinistra di una foto (la larghezza del riquadro) ogni 3,2s; la foto successiva entra da
+   destra, la precedente esce a sinistra. La transizione dura 0,9s (CAROUSEL_SLIDE_MS in app.js). */
+.project-section--carousel {
+  --carousel-w: min(100%, calc((100vh - 96px) * 1082 / 1350));
+}
+
+.viewer--strip {
+  width: var(--carousel-w);
+  height: auto;
+  aspect-ratio: 1082 / 1350;
+  max-height: calc(100vh - 96px);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.viewer-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  transform: translateX(0);
+  transition: transform 0.9s var(--ease);
+  will-change: transform;
+}
+
+/* salto istantaneo (cambio di copia della striscia a fine giro, o ridimensionamento) */
+.viewer-track.is-snap {
+  transition: none;
+}
+
+.viewer-strip-img {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* zone di clic: sinistra (28%) = immagine precedente, destra (72%) = successiva */
+.viewer-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(10px, 2vw, 22px);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.viewer-zone--prev {
+  left: 0;
+  width: 28%;
+  justify-content: flex-start;
+}
+
+.viewer-zone--next {
+  right: 0;
+  width: 72%;
+  justify-content: flex-end;
+}
+
+.viewer-zone span {
+  font-size: clamp(18px, 1.9vw, 26px);
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease), transform 0.35s var(--ease);
+}
+
+.viewer-zone:hover span,
+.viewer-zone:focus-visible span {
+  opacity: 0.7;
+}
+
+.viewer-zone--prev:hover span,
+.viewer-zone--prev:focus-visible span {
+  transform: translateX(-4px);
+}
+
+.viewer-zone--next:hover span,
+.viewer-zone--next:focus-visible span {
+  transform: translateX(4px);
+}
+
+.viewer-zone:focus-visible {
+  outline-offset: -4px;
+}
+
+/* su touch le frecce restano visibili, più tenui */
+@media (hover: none) {
+  .viewer-zone span {
+    opacity: 0.4;
+  }
+}
+
+/* Carosello a striscia (es. pupa.mp3 → "Pupe pose"): niente freccine al passaggio del
+   cursore (26/12: "togli le freccine che compaiono quando arrivi sopra con il cursore").
+   Le zone di clic restano: metà destra = foto successiva, metà sinistra = precedente. */
+.viewer--strip .viewer-zone span {
+  display: none;
+}
+
+/* Sotto il visore: numero di pagina a sinistra, didascalia (nome della persona) centrata
+   rispetto al visore (quindi sotto la foto, che è centrata). Tre colonne: il contatore
+   occupa la prima, la didascalia la colonna centrale (larga quanto il suo testo), la terza
+   resta vuota così il nome è davvero al centro.
+   La didascalia ha la stessa grandezza e lo stesso peso del contatore; compare solo per
+   le immagini il cui file ha un nome di persona. */
+.viewer-meta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  column-gap: 16px;
+  /* 10px sotto l'immagine: initViewer passa --meta-y (spazio tra il fondo della foto attiva e
+     il fondo del visore, quando la foto non riempie il riquadro: la meta risale di altrettanto) */
+  margin-top: calc(10px - var(--meta-y, 0px));
+}
+
+.viewer-count {
+  grid-column: 1;
+  justify-self: start;
+  /* sotto l'immagine, allineato al suo bordo sinistro: initViewer passa --count-x
+     (26/12: "i numerini delle immagini che scorrono mettili sotto l'immagine a sinistra") */
+  transform: translateX(var(--count-x, 0px));
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.viewer-caption {
+  grid-column: 2;
+  justify-self: center;
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-align: center;
+  transition: opacity 0.2s var(--ease);
+}
+
+.viewer-caption.is-empty,
+.viewer-caption.is-fading {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Libretto ("gallery": "booklet", es. Amore Genetliaco): la fanzine come un libro.
+   - Chiuso: la copertina è al centro; aprendo, il blocco scorre a destra (la piega
+     finisce al centro) mentre la copertina gira a sinistra attorno alla piega.
+   - Ogni foglio ha fronte e retro divisi in due parti: la parte esterna si piega
+     (rotateY) durante lo sfoglio, come un foglio sottile.
+   - Carta: grana e leggere irregolarità (soft-light, non cambia i colori), ombra
+     della piega, due punti metallici lungo la piega.
+   -------------------------------------------------------------------------- */
+
+.book {
+  position: relative;
+  /* il palco prende solo l'altezza delle pagine (niente riquadro 3:2 riservato: prima a 1835
+     c'erano ~230px di vuoto sopra la copertina); .book-pages è centrato con margin auto */
+  display: block;
+  width: 100%;
+  aspect-ratio: auto;
+  background: var(--bg);
+}
+
+.book-pages {
+  position: relative;
+  /* due pagine affiancate: rapporto dello spread = 2 × (larghezza / altezza della pagina), passato
+     da renderBook in --book-spread (A5: 1,4095; Ricettario 481×609: 1,5796). Larghezza: sta nel
+     riquadro 3:2 e l'altezza non supera quella della finestra (meno 96px); il libro è tenuto
+     un po' più piccolo (× 0,88) rispetto allo spazio disponibile. */
+  width: calc(min(100%, calc(var(--book-spread, 1.4095) / 1.5 * 100%), calc((100vh - 96px) * var(--book-spread, 1.4095))) * 0.88);
+  margin-left: auto;
+  margin-right: auto;
+  aspect-ratio: var(--book-spread, 1.4095);
+  perspective: 2600px;
+  transform: translateX(0);
+  /* apertura/chiusura: il blocco si sposta di mezza pagina (25% del blocco) mentre la copertina gira */
+  transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* chiuso: la copertina (metà destra del blocco) è al centro della schermata */
+.book.is-shut .book-pages {
+  transform: translateX(-25%);
+}
+
+.book-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  /* sfoglio morbido; si può invertire a metà perché la transizione riparte dall'angolo corrente */
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* la copertina (primo foglio) impiega circa un secondo, come lo spostamento del blocco */
+.book-leaf[data-leaf="1"] {
+  transition-duration: 0.95s;
+}
+
+.book-leaf.is-flipped {
+  transform: rotateY(-180deg);
+}
+
+.book-face {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-face--back {
+  transform: rotateY(180deg);
+}
+
+/* ombra leggera sotto i fogli in vista di tutti i libretti (solo quelli in cima: copertina
+   chiusa, spread aperto, quarta di copertina, foglio in movimento): fa staccare i bordi
+   delle pagine dal fondo bianco (prima solo per i libri con pagine bianche, .book--paper) */
+.book-leaf.is-top .book-face {
+  box-shadow: 0 6px 16px -3px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* pagine quasi tutte bianche (dato "white" dal build): un filo più scure del fondo bianco,
+   così si distinguono senza toccare colori e leggibilità di foto e testi */
+.book-face.is-white img {
+  filter: brightness(0.955);
+}
+
+/* metà foglio: parte interna (vicino alla piega, 60%) e parte esterna (40%, si piega) */
+.book-part {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-part img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  background: #fff;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.book-face--front .book-part--inner { left: 0; width: calc(60% + 1px); }
+.book-face--front .book-part--inner img { left: 0; }
+.book-face--front .book-part--outer { left: 60%; width: 40%; transform-origin: left center; }
+.book-face--front .book-part--outer img { right: 0; }
+
+/* nel retro (ruotato di 180°) la parte esterna è a sinistra */
+.book-face--back .book-part--outer { left: 0; width: 40%; transform-origin: right center; }
+.book-face--back .book-part--outer img { left: 0; }
+.book-face--back .book-part--inner { right: 0; width: calc(60% + 1px); }
+.book-face--back .book-part--inner img { right: 0; }
+
+/* --- velo d'ombra sul foglio mentre gira (::before), animato in initBook/CSS --- */
+.book-part::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-color: rgba(0, 0, 0, 0);
+}
+
+/* --- piega: ombra sfumata verso la pagina e accenno di curvatura della carta --- */
+.book-part--inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+
+/* l'ombra della piega c'è solo quando il libro è aperto a doppia pagina: da chiuso
+   (copertina davanti) e sull'ultima pagina (quarta di copertina) resta pulito */
+.book.is-shut .book-part--inner::after,
+.book.is-at-end .book-part--inner::after {
+  opacity: 0;
+}
+
+/* una sola ombra più scura, stretta, proprio sul congiungimento delle due pagine */
+.book-face--front .book-part--inner::after {
+  background: linear-gradient(to right,
+    rgba(0, 0, 0, 0.46) 0%,
+    rgba(0, 0, 0, 0.34) 1.5%,
+    rgba(0, 0, 0, 0.16) 5%,
+    rgba(0, 0, 0, 0.05) 10%,
+    rgba(0, 0, 0, 0) 17%);
+}
+
+.book-face--back .book-part--inner::after {
+  background: linear-gradient(to left,
+    rgba(0, 0, 0, 0.46) 0%,
+    rgba(0, 0, 0, 0.34) 1.5%,
+    rgba(0, 0, 0, 0.16) 5%,
+    rgba(0, 0, 0, 0.05) 10%,
+    rgba(0, 0, 0, 0) 17%);
+}
+
+/* --- foglio sottile: mentre gira, la parte esterna si piega e un velo d'ombra la accompagna --- */
+.book-leaf.is-turning .book-part--outer {
+  will-change: transform;
+}
+
+.book-leaf.is-turning.is-forward .book-part--outer {
+  animation: book-curl-fwd 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.book-leaf.is-turning.is-back .book-part--outer {
+  animation: book-curl-back 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.book-leaf[data-leaf="1"].is-turning.is-forward .book-part--outer {
+  animation-duration: 0.95s;
+}
+
+.book-leaf[data-leaf="1"].is-turning.is-back .book-part--outer {
+  animation-duration: 0.95s;
+}
+
+@keyframes book-curl-fwd {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(24deg); }
+}
+
+@keyframes book-curl-back {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(-24deg); }
+}
+
+/* il velo d'ombra sta sulla singola metà (::before), così segue la parte esterna quando
+   si piega e non lascia strisce scoperte */
+.book-leaf.is-turning .book-part::before {
+  animation: book-shade 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.book-leaf[data-leaf="1"].is-turning .book-part::before {
+  animation-duration: 0.95s;
+}
+
+@keyframes book-shade {
+  0%, 100% { background-color: rgba(0, 0, 0, 0); }
+  50% { background-color: rgba(0, 0, 0, 0.16); }
+}
+
+/* --- chiusura "Da capo" rapida (1s): solo alcuni fogli passano quasi sovrapposti (ritardo
+       --d e durata --dur impostati da reclose()), senza curvature né veli d'ombra accentuati;
+       le pagine non mostrate spariscono sotto lo stack (is-snap, nessuna transizione);
+       la copertina è l'ultima e intanto il blocco torna al centro (--reclose-shift-delay) --- */
+.book.is-reclosing .book-leaf {
+  transition-duration: var(--dur, 0.3s);
+  transition-delay: var(--d, 0ms);
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.book.is-reclosing .book-leaf.is-snap {
+  transition: none !important;
+}
+
+.book.is-reclosing .book-pages {
+  transition-duration: 0.34s;
+  transition-delay: var(--reclose-shift-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.book.is-reclosing .book-part--inner::after {
+  transition-delay: var(--reclose-shift-delay, 0ms);
+}
+
+/* niente curvatura del foglio e niente velo d'ombra durante la chiusura rapida */
+.book.is-reclosing .book-leaf .book-part--outer {
+  animation: none !important;
+}
+
+.book.is-reclosing .book-leaf .book-part::before {
+  animation: none !important;
+}
+
+/* --- fine: tasto per rivedere la fanzine da capo, discreto, nello spazio libero a destra --- */
+.book-restart {
+  position: absolute;
+  left: 73.5%;
+  top: 50%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  padding: 6px 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+  cursor: pointer;
+}
+
+.book.is-at-end .book-restart {
+  opacity: 1;
+  visibility: visible;
+}
+
+.book-restart:focus-visible {
+  outline-offset: 4px;
+}
+
+/* nel libretto si va avanti cliccando la pagina di destra e indietro quella di sinistra */
+.book .viewer-zone--prev {
+  width: 50%;
+}
+
+.book .viewer-zone--next {
+  width: 50%;
+}
+
+.book .viewer-zone:disabled {
+  cursor: default;
+}
+
+.book .viewer-zone:disabled:hover span,
+.book .viewer-zone:disabled:focus-visible span {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Transizioni di vista (l'immagine del progetto che si ingrandisce)
+   -------------------------------------------------------------------------- */
+
+::view-transition-group(hero) {
+  animation-duration: 640ms;
+  animation-timing-function: var(--ease-expand);
+}
+
+::view-transition-old(hero),
+::view-transition-new(hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 360ms;
+}
+
+/* --------------------------------------------------------------------------
+   Sotto i 1600px: vetrina a 4 colonne
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1599px) {
+  .showcase {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(20px, 3.2vw, 52px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sotto i 1260px: vetrina a 3 colonne (immagine e didascalia riproporzionate)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1259px) {
+  .showcase {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(24px, 3.4vw, 44px);
+    row-gap: clamp(48px, 6vw, 84px);
+  }
+
+  .cell-media {
+    width: 54%;
+    height: clamp(124px, 11.2vw, 150px);
+  }
+
+  .cell-caption {
+    width: 54%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sotto i 1000px: vetrina a 2 colonne (immagine e didascalia fino a ~215px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 999px) {
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(20px, 4vw, 40px);
+    row-gap: clamp(44px, 6.5vw, 68px);
+  }
+
+  .cell-media {
+    width: clamp(170px, 58%, 230px);
+    height: clamp(156px, 13.2vw, 178px);
+  }
+
+  .cell-caption {
+    width: clamp(170px, 58%, 230px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+  /* i singoli in evidenza tornano in colonna, uno per riga */
+  .project-features {
+    grid-template-columns: 1fr;
+  }
+
+  .project-features > .project-section {
+    container-type: normal;
+  }
+
+  .project-features .single {
+    --s: clamp(200px, 33vw, 460px);
+  }
+}
+
+@media (max-width: 720px) {
+  /* il testo in virgolettato prima dei CD resta in peso medio/corsivo, nero, 16px */
+  .project-text {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .header-role {
+    display: none;
+  }
+
+  .brand {
+    font-size: 12.5px;
+  }
+
+  .overlay-brand {
+    display: none;
+  }
+
+  .overlay-bar-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-kicker {
+    margin-bottom: 14px;
+  }
+
+  .project-meta {
+    gap: 4px 20px;
+    margin-top: 12px;
+    font-size: 10px;
+  }
+
+  .project-desc {
+    margin-top: 16px;
+  }
+
+  /* su schermi stretti il visore prende l'altezza: così anche le foto verticali restano grandi
+     (un 10% in meno, come su desktop: 26/12 "utilizza questa dimensione di immagini per tutti
+     i progetti che hanno questo tipo di visualizzazione") */
+  .viewer {
+    aspect-ratio: auto;
+    height: calc(clamp(260px, 96vw, 520px) * 0.9);
+  }
+
+  /* il carosello a striscia (es. "Pupe pose") resta con l'altezza piena di prima */
+  .viewer--strip {
+    height: clamp(260px, 96vw, 520px);
+  }
+
+  /* il carosello a striscia resta 4:5: larghezza = altezza × 1082 / 1350, centrato */
+  .project-section--carousel {
+    --carousel-w: min(100%, calc(clamp(260px, 96vw, 520px) * 1082 / 1350));
+  }
+
+  .viewer--strip {
+    aspect-ratio: 1082 / 1350;
+  }
+
+  /* il libretto, su schermi stretti, si adatta alla larghezza (resta aperto a doppia pagina) */
+  .book {
+    aspect-ratio: auto;
+  }
+
+  .book-pages {
+    width: 100%;
+  }
+
+  .info-contact {
+    padding-top: 56px;
+  }
+
+  .credit-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --header-h: 52px;
+    --page-x: 18px;
+  }
+
+  /* su mobile la vetrina è più alta dello schermo: spazi attorno come prima */
+  .work {
+    display: block;
+    padding: 108px var(--page-x) 56px;
+  }
+
+  .showcase {
+    grid-row: auto;
+  }
+
+  /* la vetrina resta a 2 colonne, con immagini piccole e tanto bianco */
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 42px;
+  }
+
+  .cell-media {
+    width: 84%;
+    height: clamp(100px, 30vw, 156px);
+    margin-bottom: 10px;
+  }
+
+  .cell-caption {
+    width: 84%;
+    height: calc(1.28em * 2);
+    font-size: 10px;
+    line-height: 1.28;
+  }
+
+  .site-footer-inner {
+    padding-bottom: 22px;
+  }
+
+  .media-row {
+    gap: 8px;
+  }
+
+  /* orizzontali e panorami a tutta larghezza, uno sotto l'altro */
+  .media-row--landscape,
+  .media-row--mixed,
+  .media-row--panorama,
+  .media-row--other {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .media-row--landscape > .media-item,
+  .media-row--mixed > .media-item,
+  .media-row--panorama > .media-item,
+  .media-row--other > .media-item {
+    grid-column: 1 / -1;
+  }
+
+  /* ritratti e quadrati: due per riga */
+  .media-row--portrait,
+  .media-row--square {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .media-row--portrait > .media-item,
+  .media-row--square > .media-item {
+    grid-column: auto;
+  }
+
+  .viewer-meta {
+    /* 8px sotto l'immagine (meno --meta-y se la foto non riempie il riquadro, es. orizzontale) */
+    margin-top: calc(8px - var(--meta-y, 0px));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Movimento ridotto
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .cell {
+    animation: none !important;
+  }
+
+  .cell-media img {
+    transform: none !important;
+  }
+}

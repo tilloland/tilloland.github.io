@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martina Bonora — Art Director &amp; Photographer</title>
+  <meta name="description" content="Portfolio of Martina Bonora, Art Director and photographer based in Milan. Art direction and photography projects.">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Martina Bonora — Art Director &amp; Photographer">
+  <meta property="og:description" content="Portfolio of Martina Bonora, Art Director and photographer based in Milan.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=175">
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to projects</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#" data-top aria-label="Martina Bonora — back to top">Martina Bonora</a>
+      <div class="header-side">
+        <span class="header-role">Art Director &amp; Photographer</span>
+        <button class="text-btn" type="button" data-open-info aria-haspopup="dialog">Info</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="work" id="work" aria-label="Selected projects">
+    <!-- I progetti vengono generati da app.js a partire da data/progetti.js -->
+  </main>
+
+  <!-- Barra finale (© e contatti): generata da app.js, uguale in home e nelle pagine progetto -->
+  <div id="site-footer"></div>
+
+  <dialog id="overlay" class="overlay" aria-labelledby="overlay-title">
+    <div class="overlay-scroll" id="overlay-scroll">
+      <div class="overlay-bar">
+        <div class="overlay-bar-inner">
+          <button class="text-btn overlay-close" type="button" data-close>← <span data-close-label>Close</span></button>
+          <span class="overlay-brand" aria-hidden="true">Martina Bonora</span>
+          <button class="text-btn overlay-next" type="button" data-next hidden>Next project →</button>
+        </div>
+      </div>
+      <div id="overlay-content"></div>
+    </div>
+  </dialog>
+
+  <script src="data/progetti.js?v=99"></script>
+  <script src="app.js?v=76"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.DS_Store
+strumenti/bin/
+sito/assets/img-tmp/
+
+# Originali dei lavori (foto, video, PDF di stampa: ~2,7 GB, con file oltre 100 MB).
+# Restano sul computer, non vanno su GitHub.
+lavori/
