@@ -45,7 +45,7 @@ Il sito è **online** dal 27/12 su GitHub Pages: **https://tilloland.github.io/t
 - **Registro istruzioni:** ogni nuova istruzione dell'utente va registrata nella sezione 6. Se è una regola permanente, va anche in "Preferenze e vincoli" (sezione 4).
 - **Materiali della designer:** la cartella `lavori/` è di sola lettura per gli agenti (non modificare, spostare o cancellare file senza chiedere conferma). Le versioni ottimizzate per il sito vanno create in una cartella separata del progetto.
 - **Niente effetti a sorpresa:** non pubblicare online, non attivare servizi a pagamento, non usare font/immagini/musica con licenza incerta senza chiedere. *(Aggiornato il 27/12: il sito È pubblicato su GitHub Pages; la regola resta per servizi a pagamento, nuovi servizi o contenuti di terzi.)*
-- **Pubblicazione (dal 27/12):** dopo ogni modifica al sito, pubblicare con commit + push su `main` (vedi §8 e `appunti/PUBBLICAZIONE.md`) e ricordarlo a Martina nella risposta. Promemoria settimanale attivo: automazione “Promemoria pubblicazione sito”, ogni lunedì 09:30 (Europe/Rome).
+- **Pubblicazione (dal 27/12):** dopo ogni modifica al sito, pubblicare con commit + push su `main` (vedi §8 e `appunti/PUBBLICAZIONE.md`) e ricordarlo a Martina nella risposta. **Niente promemoria automatici a tempo** (l'automazione settimanale del 27/12 è stata rimossa il 27/12: "rimuovi promemoria temporaneo. ricordamelo durante lo sviluppo"): il promemoria di pubblicare va fatto durante lo sviluppo, a voce, dopo le modifiche.
 - **Immagini:** usare formati ottimizzati per il web (webp/avif) e non inserire file sorgente enormi nel sito.
 - **Decisioni non prese:** non scegliere al posto della designer su cose di gusto; proporre 2-3 opzioni motivate.
 
@@ -212,7 +212,7 @@ Progetto predefinito/
 
 ## 8. Come avviare il sito in locale e come pubblicarlo
 
-- Promemoria automatico: automazione **“Promemoria pubblicazione sito”** (`aut_2b757b288001yob46Vy0tLA7Se`), cron `30 9 * * 1` Europe/Rome (lunedì 09:30): controlla modifiche non pubblicate e sito online, poi scrive a Martina.
+- Promemoria di pubblicazione: **nessuna automazione** (rimossa il 27/12); va ricordato durante lo sviluppo, dopo le modifiche, nella risposta a Martina.
 
 - Aprire `docs/index.html` nel browser (funziona anche da `file://`), oppure
 - `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` → http://127.0.0.1:8765/
@@ -443,3 +443,4 @@ Progetto predefinito/
 
 Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland`, Pages da branch `main` / cartella `docs/`, senza Action, URL https://tilloland.github.io/tilloland/).
 | 2026-12-27 | "ricordami periodicamente di pubblicare, specie dopo cambiamenti" | Creata automazione “Promemoria pubblicazione sito” (`aut_2b757b288001yob46Vy0tLA7Se`, cron `30 9 * * 1` Europe/Rome → lunedì 09:30, primo invio 2026-12-28 09:30): controlla `git status` / commit non pushati e che https://tilloland.github.io/tilloland/ risponda 200 con il titolo giusto; se c'è qualcosa da pubblicare lo segnala, altrimenti manda conferma. Documentato in `appunti/PUBBLICAZIONE.md` e `agents.md` (§3, §8) |
+| 2026-12-27 | "rimuovi promemoria temporaneo. ricordamelo durante lo sviluppo" | Eliminata l'automazione "Promemoria pubblicazione sito" (`aut_2b757b288001yob46Vy0tLA7Se`): nessun promemoria a tempo. Regola: ricordare a Martina di pubblicare durante lo sviluppo, dopo ogni modifica (oltre a pubblicare: commit + push). Aggiornati `agents.md` (§3, §8) e `appunti/PUBBLICAZIONE.md` |
