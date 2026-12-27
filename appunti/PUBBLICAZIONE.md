@@ -33,7 +33,7 @@ Progetto predefinito/
 
 ## Come si aggiorna il sito (flusso di lavoro)
 
-Tutti gli aggiornamenti passano dall'agente (l'utente chiede la modifica; l'agente la fa, verifica, aggiorna i documenti, committa e pubblica).
+Tutti gli aggiornamenti passano dall'agente. **Lo sviluppo avviene in locale; la pubblicazione (`git push`) è il deploy e si esegue solo dopo approvazione di Martina** (27/12: "lo sviluppo avviene in locale, la pubblicazione (push) è una deploy action e si esegue dopo approvazione").
 
 1. Modifiche ai testi/contenuti: `strumenti/build_assets.py` (o direttamente i file in `docs/` per ritocchi CSS/JS/HTML).
 2. Rigenerare dati e immagini ottimizzate:
@@ -43,13 +43,17 @@ Tutti gli aggiornamenti passano dall'agente (l'utente chiede la modifica; l'agen
    (scrive in `docs/assets/img/` e `docs/data/progetti.js`; richiede macOS con `swiftc` la prima volta per compilare i tool in `strumenti/bin/`, ignorata da git).
 3. Controllo in locale (facoltativo ma consigliato): `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` → `http://127.0.0.1:8765/`.
 4. Aggiornare la documentazione (`appunti/LINEE-GUIDA.md`, `agents.md`).
-5. Commit e push:
+5. Commit **in locale**:
    ```sh
    git add -A
    git commit -m "descrizione della modifica"
+   ```
+   Fin qui il sito online NON cambia: lo sviluppo è tutto in locale. Si dice a Martina che la modifica è pronta e si aspetta la sua approvazione.
+6. **Dopo l'approvazione di Martina** (pubblicazione = deploy):
+   ```sh
    git push
    ```
-6. GitHub, a ogni push su `main`, rifà la pubblicazione da `docs/` (circa 1 minuto): si vede l'avanzamento in GitHub → **Actions → “pages build and deployment”**. Dopo poco il sito è aggiornato su https://tilloland.github.io/.
+   GitHub pubblica `docs/` su https://tilloland.github.io/ in circa 1 minuto (Actions → “pages build and deployment”); poi si verifica che il sito online risponda con la versione nuova.
 
 Note pratiche:
 - In `docs/index.html` i file `styles.css`, `app.js` e `data/progetti.js` hanno un numero di versione (`?v=175`, `?v=76`, `?v=99`): va alzato a ogni modifica per evitare che i browser mostrino la versione vecchia in cache.
@@ -58,7 +62,7 @@ Note pratiche:
 ## Promemoria di pubblicazione (durante lo sviluppo)
 
 - **Nessun promemoria automatico a tempo** (l'automazione settimanale creata il 27/12 è stata rimossa su richiesta di Martina: "rimuovi promemoria temporaneo. ricordamelo durante lo sviluppo").
-- **Regola per l'agente:** durante lo sviluppo, dopo ogni modifica al sito, ricordare a Martina di pubblicare (e pubblicare: commit + push su `main`, vedi sopra) e dirglielo nella risposta; se una modifica resta solo in locale, segnalarlo subito.
+- **Regola per l'agente:** lo sviluppo è in locale (commit locali); dopo ogni modifica si ricorda a Martina che è pronta da pubblicare e si aspetta la sua approvazione; **solo dopo l'approvazione** si fa `git push` (deploy) e si verifica il sito online. Mai push automatici senza approvazione.
 
 ## Accesso e configurazione GitHub
 

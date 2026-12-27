@@ -16,10 +16,13 @@ Sito portfolio statico (HTML, CSS, JavaScript, nessun server) di Martina Bonora,
    ```sh
    python3 strumenti/build_assets.py
    ```
-3. Salvare e pubblicare:
+3. Salvare in locale (lo sviluppo è locale, il sito online non cambia):
    ```sh
    git add -A
    git commit -m "descrizione della modifica"
+   ```
+4. Pubblicare **solo dopo approvazione** (il push è il deploy):
+   ```sh
    git push
    ```
 
