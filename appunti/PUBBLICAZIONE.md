@@ -55,6 +55,12 @@ Note pratiche:
 - In `docs/index.html` i file `styles.css`, `app.js` e `data/progetti.js` hanno un numero di versione (`?v=175`, `?v=76`, `?v=99`): va alzato a ogni modifica per evitare che i browser mostrino la versione vecchia in cache.
 - I percorsi interni al sito sono relativi (`assets/img/...`, `data/...`), quindi funzionano anche nella sottocartella `/tilloland/`.
 
+## Promemoria periodico di pubblicazione
+
+- È attiva un'automazione (cron) chiamata **“Promemoria pubblicazione sito”**: ogni **lunedì alle 09:30 (Europe/Rome)** manda un promemoria in questa sessione. Controlla `git status` / commit locali non pushati (`origin/main..main`) e che https://tilloland.github.io/tilloland/ risponda con il sito giusto: se c'è qualcosa da pubblicare lo segnala a Martina e propone di pubblicare; se è tutto a posto manda una riga di conferma.
+- Oltre al promemoria automatico: **dopo ogni modifica** l'agente pubblica (commit + push) e lo dice a Martina nel messaggio di risposta; se una modifica resta locale (non pushato) va segnalato subito.
+- Per gestire il promemoria (vederlo, metterlo in pausa, cambiare giorno/ora, toglierlo) basta chiederlo all'agente.
+
 ## Accesso e configurazione GitHub
 
 - Account GitHub: **tilloland**. La repository `tilloland/tilloland` è **pubblica** (necessario per GitHub Pages con account gratuito).

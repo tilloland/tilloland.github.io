@@ -44,7 +44,8 @@ Il sito è **online** dal 27/12 su GitHub Pages: **https://tilloland.github.io/t
 - **Coerenza:** prima di cambiare struttura, palette, tipografia o tono, verificare che sia coerente con `docs/LINEE-GUIDA.md`. Se cambia una regola, aggiornare prima le linee guida.
 - **Registro istruzioni:** ogni nuova istruzione dell'utente va registrata nella sezione 6. Se è una regola permanente, va anche in "Preferenze e vincoli" (sezione 4).
 - **Materiali della designer:** la cartella `lavori/` è di sola lettura per gli agenti (non modificare, spostare o cancellare file senza chiedere conferma). Le versioni ottimizzate per il sito vanno create in una cartella separata del progetto.
-- **Niente effetti a sorpresa:** non pubblicare online, non attivare servizi a pagamento, non usare font/immagini/musica con licenza incerta senza chiedere.
+- **Niente effetti a sorpresa:** non pubblicare online, non attivare servizi a pagamento, non usare font/immagini/musica con licenza incerta senza chiedere. *(Aggiornato il 27/12: il sito È pubblicato su GitHub Pages; la regola resta per servizi a pagamento, nuovi servizi o contenuti di terzi.)*
+- **Pubblicazione (dal 27/12):** dopo ogni modifica al sito, pubblicare con commit + push su `main` (vedi §8 e `appunti/PUBBLICAZIONE.md`) e ricordarlo a Martina nella risposta. Promemoria settimanale attivo: automazione “Promemoria pubblicazione sito”, ogni lunedì 09:30 (Europe/Rome).
 - **Immagini:** usare formati ottimizzati per il web (webp/avif) e non inserire file sorgente enormi nel sito.
 - **Decisioni non prese:** non scegliere al posto della designer su cose di gusto; proporre 2-3 opzioni motivate.
 
@@ -210,6 +211,8 @@ Progetto predefinito/
 ```
 
 ## 8. Come avviare il sito in locale e come pubblicarlo
+
+- Promemoria automatico: automazione **“Promemoria pubblicazione sito”** (`aut_2b757b288001yob46Vy0tLA7Se`), cron `30 9 * * 1` Europe/Rome (lunedì 09:30): controlla modifiche non pubblicate e sito online, poi scrive a Martina.
 
 - Aprire `docs/index.html` nel browser (funziona anche da `file://`), oppure
 - `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` → http://127.0.0.1:8765/
@@ -439,3 +442,4 @@ Progetto predefinito/
 ## Pubblicazione
 
 Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland`, Pages da branch `main` / cartella `docs/`, senza Action, URL https://tilloland.github.io/tilloland/).
+| 2026-12-27 | "ricordami periodicamente di pubblicare, specie dopo cambiamenti" | Creata automazione “Promemoria pubblicazione sito” (`aut_2b757b288001yob46Vy0tLA7Se`, cron `30 9 * * 1` Europe/Rome → lunedì 09:30, primo invio 2026-12-28 09:30): controlla `git status` / commit non pushati e che https://tilloland.github.io/tilloland/ risponda 200 con il titolo giusto; se c'è qualcosa da pubblicare lo segnala, altrimenti manda conferma. Documentato in `appunti/PUBBLICAZIONE.md` e `agents.md` (§3, §8) |
