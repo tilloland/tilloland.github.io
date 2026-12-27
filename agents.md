@@ -13,11 +13,11 @@ Sito portfolio personale di **Martina Bonora**, Art Director e fotografa.
 - Base: Milano; possibili clienti anche internazionali.
 - Ambiti dei progetti: **art direction** e **fotografia**.
 
-Il sito è **online** dal 27/12 su GitHub Pages: **https://tilloland.github.io/tilloland/** (repo pubblica `tilloland/tilloland`, pubblicazione dalla cartella `docs/`; dettagli in §8 e in `appunti/PUBBLICAZIONE.md`).
+Il sito è **online** dal 27/12 su GitHub Pages: **https://tilloland.github.io/** (repo pubblica `tilloland/tilloland.github.io`, pubblicazione dalla cartella `docs/`; dettagli in §8 e in `appunti/PUBBLICAZIONE.md`).
 
 ## 2. Stato attuale
 
-**Al 2026-12-27 (versione pubblicata):** 13 progetti in home (INRI, pupa.mp3, Il Ricettario del Fuorisede, M:A,M,M,A, Archivio 01, Archivio 02, NSS x IED, Ascend, Simbiosi, Meraviglioso Podcast, Cici, Amore Genetliaco, Pinhole Studies); sito statico in `docs/` (`styles.css?v=175`, `app.js?v=76`, `data/progetti.js?v=99`), immagini/video ottimizzati in `docs/assets/img/` (~245 MB); appunti e linee guida in `appunti/`; originali in `lavori/` (solo locali). Pubblicato su GitHub Pages (repo pubblica `tilloland/tilloland`, branch `main`, cartella `/docs`, nessuna Action). Dettagli operativi: §8 e `appunti/PUBBLICAZIONE.md`.
+**Al 2026-12-27 (versione pubblicata):** 13 progetti in home (INRI, pupa.mp3, Il Ricettario del Fuorisede, M:A,M,M,A, Archivio 01, Archivio 02, NSS x IED, Ascend, Simbiosi, Meraviglioso Podcast, Cici, Amore Genetliaco, Pinhole Studies); sito statico in `docs/` (`styles.css?v=175`, `app.js?v=76`, `data/progetti.js?v=99`), immagini/video ottimizzati in `docs/assets/img/` (~245 MB); appunti e linee guida in `appunti/`; originali in `lavori/` (solo locali). Pubblicato su GitHub Pages (repo pubblica `tilloland/tilloland.github.io` → sito su https://tilloland.github.io/, branch `main`, cartella `/docs`, nessuna Action). Dettagli operativi: §8 e `appunti/PUBBLICAZIONE.md`.
 
 *Nota sui percorsi: fino al 26/12 il sito stava in `sito/` e gli appunti in `docs/`; dal 27/12 il sito è in `docs/` (pubblicato) e gli appunti in `appunti/`. Nei paragrafi e nel registro qui sotto i nomi vecchi restano come storia.*
 
@@ -206,7 +206,7 @@ Progetto predefinito/
 │   ├── PIANO.md · LINEE-GUIDA.md · INVENTARIO-LAVORI.md
 │   └── contenuti/ · riferimenti/
 ├── lavori/                          ← materiali originali ~2,7 GB (SOLA LETTURA; NON su GitHub, ignorati)
-└── .git/                            ← remote origin = git@github.com:tilloland/tilloland.git (branch main)
+└── .git/                            ← remote origin = git@github.com:tilloland/tilloland.github.io.git (branch main)
                                        branch locale di backup: archive/originali-e-lavori (mai pushato)
 ```
 
@@ -217,7 +217,7 @@ Progetto predefinito/
 - Aprire `docs/index.html` nel browser (funziona anche da `file://`), oppure
 - `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` → http://127.0.0.1:8765/
 - Ricostruire immagini ottimizzate e dati dopo cambiamenti ai materiali: `python3 strumenti/build_assets.py` (scrive in `docs/`; compila i tool Swift in `strumenti/bin/` se mancano; richiede macOS con `swiftc`).
-- **Pubblicare** (l'utente passa sempre dall'agente): dopo la modifica, i test, l'aggiornamento di `appunti/LINEE-GUIDA.md` e di questo file → `git add -A && git commit -m "…" && git push`; GitHub pubblica da sé `docs/` su https://tilloland.github.io/tilloland/ in circa 1 minuto (Actions → “pages build and deployment”). Dettagli completi in `appunti/PUBBLICAZIONE.md`.
+- **Pubblicare** (l'utente passa sempre dall'agente): dopo la modifica, i test, l'aggiornamento di `appunti/LINEE-GUIDA.md` e di questo file → `git add -A && git commit -m "…" && git push`; GitHub pubblica da sé `docs/` su https://tilloland.github.io/ in circa 1 minuto (Actions → “pages build and deployment”). Dettagli completi in `appunti/PUBBLICAZIONE.md`.
 
 **Come funziona il sito (prima versione):**
 
@@ -441,6 +441,7 @@ Progetto predefinito/
 
 ## Pubblicazione
 
-Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland`, Pages da branch `main` / cartella `docs/`, senza Action, URL https://tilloland.github.io/tilloland/).
+Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da branch `main` / cartella `docs/`, senza Action, URL https://tilloland.github.io/).
 | 2026-12-27 | "ricordami periodicamente di pubblicare, specie dopo cambiamenti" | Creata automazione “Promemoria pubblicazione sito” (`aut_2b757b288001yob46Vy0tLA7Se`, cron `30 9 * * 1` Europe/Rome → lunedì 09:30, primo invio 2026-12-28 09:30): controlla `git status` / commit non pushati e che https://tilloland.github.io/tilloland/ risponda 200 con il titolo giusto; se c'è qualcosa da pubblicare lo segnala, altrimenti manda conferma. Documentato in `appunti/PUBBLICAZIONE.md` e `agents.md` (§3, §8) |
 | 2026-12-27 | "rimuovi promemoria temporaneo. ricordamelo durante lo sviluppo" | Eliminata l'automazione "Promemoria pubblicazione sito" (`aut_2b757b288001yob46Vy0tLA7Se`): nessun promemoria a tempo. Regola: ricordare a Martina di pubblicare durante lo sviluppo, dopo ogni modifica (oltre a pubblicare: commit + push). Aggiornati `agents.md` (§3, §8) e `appunti/PUBBLICAZIONE.md` |
+| 2026-12-27 | "repo rinominata in tilloland.github.io" | Rename su GitHub da `tilloland/tilloland` a **`tilloland/tilloland.github.io`** (pagina principale dell'account): il sito passa da `https://tilloland.github.io/tilloland/` a **https://tilloland.github.io/** (verificato 200, titolo e asset ok; il vecchio `/tilloland/` dà 404). Aggiornato il remote locale (`git@github.com:tilloland/tilloland.github.io.git`), README, `appunti/PUBBLICAZIONE.md`, `agents.md`, `appunti/LINEE-GUIDA.md`. Pages invariato: branch `main`, cartella `/docs`, nessuna Action |

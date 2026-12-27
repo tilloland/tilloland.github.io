@@ -6,11 +6,11 @@ Aggiornato il 2026-12-27.
 
 | | |
 |---|---|
-| Repository GitHub (pubblica) | `tilloland/tilloland` — https://github.com/tilloland/tilloland |
-| Remote locale | `origin` = `git@github.com:tilloland/tilloland.git` (SSH) |
+| Repository GitHub (pubblica) | `tilloland/tilloland.github.io` — https://github.com/tilloland/tilloland.github.io |
+| Remote locale | `origin` = `git@github.com:tilloland/tilloland.github.io.git` (SSH) |
 | Branch pubblicato | `main` |
 | Cartella pubblicata | **`docs/`** (tutto il sito: `index.html`, `styles.css`, `app.js`, `data/`, `assets/`, `favicon.svg`, `.nojekyll`) |
-| Indirizzo del sito | **https://tilloland.github.io/tilloland/** |
+| Indirizzo del sito | **https://tilloland.github.io/** (la repo ha il nome `tilloland.github.io`, quindi è la pagina principale dell'account e non ha il suffisso `/tilloland/`; il vecchio indirizzo `/tilloland/` non risponde più) |
 | Come pubblica GitHub | Settings → Pages → Build and deployment → Source: **Deploy from a branch** → branch `main`, cartella **`/docs`** → Save. **Nessuna Action / workflow.** |
 
 ## Cosa c'è nella repository
@@ -49,7 +49,7 @@ Tutti gli aggiornamenti passano dall'agente (l'utente chiede la modifica; l'agen
    git commit -m "descrizione della modifica"
    git push
    ```
-6. GitHub, a ogni push su `main`, rifà la pubblicazione da `docs/` (circa 1 minuto): si vede l'avanzamento in GitHub → **Actions → “pages build and deployment”**. Dopo poco il sito è aggiornato su https://tilloland.github.io/tilloland/.
+6. GitHub, a ogni push su `main`, rifà la pubblicazione da `docs/` (circa 1 minuto): si vede l'avanzamento in GitHub → **Actions → “pages build and deployment”**. Dopo poco il sito è aggiornato su https://tilloland.github.io/.
 
 Note pratiche:
 - In `docs/index.html` i file `styles.css`, `app.js` e `data/progetti.js` hanno un numero di versione (`?v=175`, `?v=76`, `?v=99`): va alzato a ogni modifica per evitare che i browser mostrino la versione vecchia in cache.
@@ -62,7 +62,7 @@ Note pratiche:
 
 ## Accesso e configurazione GitHub
 
-- Account GitHub: **tilloland**. La repository `tilloland/tilloland` è **pubblica** (necessario per GitHub Pages con account gratuito).
+- Account GitHub: **tilloland**. La repository `tilloland/tilloland.github.io` è **pubblica** (necessario per GitHub Pages con account gratuito).
 - Autenticazione da questo Mac: chiave SSH `~/.ssh/id_ed25519` (aggiunta su GitHub → Settings → SSH keys). Nessun token o password nel progetto.
 - Commit locali con identità `Martina Bonora <tilloland@users.noreply.github.com>` (email noreply, per non esporre la gmail personale nella cronologia).
 

@@ -29,5 +29,5 @@ Per vederlo in locale prima di pubblicare: `python3 -m http.server 8765 --bind 1
 
 - GitHub Pages, senza Action: **Settings → Pages → Build and deployment → Source: “Deploy from a branch” → branch `main`, cartella `/docs` → Save**.
 - GitHub pubblica direttamente il contenuto di `docs/` a ogni push su `main` (nessun workflow da mantenere; `.nojekyll` evita elaborazioni).
-- Indirizzo: https://tilloland.github.io/tilloland/
+- Indirizzo: https://tilloland.github.io/
 - Dettagli operativi (accessi, backup, problemi comuni): [`appunti/PUBBLICAZIONE.md`](appunti/PUBBLICAZIONE.md).
