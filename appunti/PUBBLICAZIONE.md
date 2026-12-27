@@ -1,0 +1,74 @@
+# Pubblicazione del sito (GitHub Pages)
+
+Aggiornato il 2026-12-27.
+
+## Dati essenziali
+
+| | |
+|---|---|
+| Repository GitHub (pubblica) | `tilloland/tilloland` — https://github.com/tilloland/tilloland |
+| Remote locale | `origin` = `git@github.com:tilloland/tilloland.git` (SSH) |
+| Branch pubblicato | `main` |
+| Cartella pubblicata | **`docs/`** (tutto il sito: `index.html`, `styles.css`, `app.js`, `data/`, `assets/`, `favicon.svg`, `.nojekyll`) |
+| Indirizzo del sito | **https://tilloland.github.io/tilloland/** |
+| Come pubblica GitHub | Settings → Pages → Build and deployment → Source: **Deploy from a branch** → branch `main`, cartella **`/docs`** → Save. **Nessuna Action / workflow.** |
+
+## Cosa c'è nella repository
+
+```
+Progetto predefinito/
+├── docs/            ← IL SITO PUBBLICATO (ex "sito/"): è l'unica cartella che va online
+├── strumenti/       ← script di build (build_assets.py, tool Swift); strumenti/bin/ è ignorato
+├── appunti/         ← appunti di lavoro (ex "docs/": LINEE-GUIDA, INVENTARIO, testi…): NON pubblicati
+├── lavori/          ← originali ad alta risoluzione (~2,7 GB): IGNORATI da git, restano solo sul computer
+├── agents.md        ← istruzioni e decisioni di lavoro (nella repo)
+├── README.md        ← presentazione e comandi (nella repo)
+└── .gitignore       ← esclude lavori/, .DS_Store, strumenti/bin/, docs/assets/img-tmp/
+```
+
+- Su GitHub sono pubblici: `docs/`, `strumenti/`, `appunti/`, `agents.md`, `README.md`, `.gitignore` (~250 MB in tutto, file più grande 15,8 MB).
+- **Non** sono su GitHub: `lavori/` (originali, con file oltre i 100 MB che GitHub rifiuterebbe) e i file di build temporanei.
+- Sul sito online finiscono **solo** i file di `docs/`: `appunti/`, `strumenti/`, README e `lavori/` danno 404.
+- **Backup della vecchia cronologia** (con dentro anche `lavori/` e tutti i commit del 24–27/12): branch **solo locale** `archive/originali-e-lavori` (non è mai stato inviato a GitHub). Gli originali restano in `lavori/` sul computer: conviene comunque tenerne una copia su un disco esterno/cloud.
+
+## Come si aggiorna il sito (flusso di lavoro)
+
+Tutti gli aggiornamenti passano dall'agente (l'utente chiede la modifica; l'agente la fa, verifica, aggiorna i documenti, committa e pubblica).
+
+1. Modifiche ai testi/contenuti: `strumenti/build_assets.py` (o direttamente i file in `docs/` per ritocchi CSS/JS/HTML).
+2. Rigenerare dati e immagini ottimizzate:
+   ```sh
+   python3 strumenti/build_assets.py
+   ```
+   (scrive in `docs/assets/img/` e `docs/data/progetti.js`; richiede macOS con `swiftc` la prima volta per compilare i tool in `strumenti/bin/`, ignorata da git).
+3. Controllo in locale (facoltativo ma consigliato): `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` → `http://127.0.0.1:8765/`.
+4. Aggiornare la documentazione (`appunti/LINEE-GUIDA.md`, `agents.md`).
+5. Commit e push:
+   ```sh
+   git add -A
+   git commit -m "descrizione della modifica"
+   git push
+   ```
+6. GitHub, a ogni push su `main`, rifà la pubblicazione da `docs/` (circa 1 minuto): si vede l'avanzamento in GitHub → **Actions → “pages build and deployment”**. Dopo poco il sito è aggiornato su https://tilloland.github.io/tilloland/.
+
+Note pratiche:
+- In `docs/index.html` i file `styles.css`, `app.js` e `data/progetti.js` hanno un numero di versione (`?v=175`, `?v=76`, `?v=99`): va alzato a ogni modifica per evitare che i browser mostrino la versione vecchia in cache.
+- I percorsi interni al sito sono relativi (`assets/img/...`, `data/...`), quindi funzionano anche nella sottocartella `/tilloland/`.
+
+## Accesso e configurazione GitHub
+
+- Account GitHub: **tilloland**. La repository `tilloland/tilloland` è **pubblica** (necessario per GitHub Pages con account gratuito).
+- Autenticazione da questo Mac: chiave SSH `~/.ssh/id_ed25519` (aggiunta su GitHub → Settings → SSH keys). Nessun token o password nel progetto.
+- Commit locali con identità `Martina Bonora <tilloland@users.noreply.github.com>` (email noreply, per non esporre la gmail personale nella cronologia).
+
+## Se qualcosa non va
+
+- **Il sito mostra una pagina tipo “Portfolio Martina Bonora | tilloland” o 404**: in Settings → Pages il Source è probabilmente “GitHub Actions” o la cartella è `/ (root)`. Rimettere: Source = **Deploy from a branch**, branch `main`, folder **`/docs`**, Save.
+- **Vecchi `sito/` nei documenti**: fino al 27/12 la cartella del sito si chiamava `sito/` e gli appunti stavano in `docs/`; oggi `sito/` = `docs/` e `docs/` (appunti) = `appunti/`. Nei registri storici i nomi vecchi restano.
+- **Pagina aggiornata ma non si vede subito**: attendere 1–2 minuti (controllare “pages build and deployment” in Actions) e ricaricare senza cache.
+
+## Eventuali passi successivi
+
+- **Indirizzo più corto** `https://tilloland.github.io/`: rinominare la repo in `tilloland.github.io` (Settings → General → Repository name) — Pages resta su branch `main` / `docs`.
+- **Dominio personalizzato** (es. `martinabonora.com`): Settings → Pages → Custom domain + DNS del dominio; poi spuntare “Enforce HTTPS”.
+- **Form contatti / analytics**: non presenti; solo se richiesti in futuro.

@@ -1,7 +1,7 @@
 # AGENTS.md — Sito portfolio
 
 > Documento vivo: va aggiornato ogni volta che l'utente dà nuove istruzioni, preferenze o decisioni.
-> Ultimo aggiornamento: 2026-12-24
+> Ultimo aggiornamento: 2026-12-27
 
 ## 1. Cos'è questo progetto
 
@@ -13,11 +13,15 @@ Sito portfolio personale di **Martina Bonora**, Art Director e fotografa.
 - Base: Milano; possibili clienti anche internazionali.
 - Ambiti dei progetti: **art direction** e **fotografia**.
 
-La prima versione è **solo in locale** (nessuna pubblicazione online finché Martina non lo decide).
+Il sito è **online** dal 27/12 su GitHub Pages: **https://tilloland.github.io/tilloland/** (repo pubblica `tilloland/tilloland`, pubblicazione dalla cartella `docs/`; dettagli in §8 e in `appunti/PUBBLICAZIONE.md`).
 
 ## 2. Stato attuale
 
-- **Fase 0 — Raccolta (in corso):** gusti, materiali, obiettivo del sito.
+**Al 2026-12-27 (versione pubblicata):** 13 progetti in home (INRI, pupa.mp3, Il Ricettario del Fuorisede, M:A,M,M,A, Archivio 01, Archivio 02, NSS x IED, Ascend, Simbiosi, Meraviglioso Podcast, Cici, Amore Genetliaco, Pinhole Studies); sito statico in `docs/` (`styles.css?v=175`, `app.js?v=76`, `data/progetti.js?v=99`), immagini/video ottimizzati in `docs/assets/img/` (~245 MB); appunti e linee guida in `appunti/`; originali in `lavori/` (solo locali). Pubblicato su GitHub Pages (repo pubblica `tilloland/tilloland`, branch `main`, cartella `/docs`, nessuna Action). Dettagli operativi: §8 e `appunti/PUBBLICAZIONE.md`.
+
+*Nota sui percorsi: fino al 26/12 il sito stava in `sito/` e gli appunti in `docs/`; dal 27/12 il sito è in `docs/` (pubblicato) e gli appunti in `appunti/`. Nei paragrafi e nel registro qui sotto i nomi vecchi restano come storia.*
+
+- **Fase 0 — Raccolta (completata il 24/12):** gusti, materiali, obiettivo del sito.
 - Prime indicazioni ricevute: ambiti **art direction** e **fotografia**; sito **semplice** con **facciata unica** in cui i progetti scorrono; tocco su un'immagine → il progetto si apre con specifiche e altre immagini; si parte con **6 progetti**.
 - **Materiali ricevuti (2026-12-24):** 6 progetti caricati in `lavori/` (~200 file, ~1,7 GB, nessun testo). Inventario completo in `docs/INVENTARIO-LAVORI.md`.
 - **Questionario sui gusti:** completato. Direzione visiva: bianco/nero + Helvetica; atmosfera essenziale, dinamico, intuitivo; evitare pieno/caotico, privilegiare pulizia e comprensione. Riferimenti: bacheca Pinterest della designer.
@@ -180,31 +184,37 @@ La prima versione è **solo in locale** (nessuna pubblicazione online finché Ma
 | 2026-12-24 | Progetto M:A,M,M,A di Marcello Pipitone: "Discipline: Event Photography" | Aggiunto campo per progetto `discipline` in `strumenti/build_assets.py` (default: etichetta della categoria); `mamma` ha `discipline: "Event Photography"`; `renderProject` usa `p.discipline || catLabel(p.category)` |
 | 2026-12-24 | "Dalle sezioni intere togli il numerino sopra il titolo (nel caso di Marcello 04/06)" | Rimosso il `<p class="project-kicker">` (indice / totale) da `renderProject`; rimossa la variabile `total`; `.project { padding-top: clamp(28px, 3.8vw, 52px) }`; il kicker CSS resta per la pagina Info |
 
-## 7. Struttura del progetto
+## 7. Struttura del progetto (aggiornata al 27/12)
 
 ```
 Progetto predefinito/
-├── agents.md                        ← questo file (istruzioni e decisioni)
-├── docs/
-│   ├── PIANO.md                     ← piano di lavoro a fasi
-│   ├── LINEE-GUIDA.md               ← linee guida del sito
-│   ├── INVENTARIO-LAVORI.md         ← cosa c'è in lavori/ e cosa manca
-│   └── contenuti/                   ← testi e contatti forniti dalla designer
-├── lavori/                          ← materiali originali (SOLA LETTURA per gli agenti)
-├── strumenti/                       ← script di supporto (ottimizzazione immagini, build dati)
-└── sito/                            ← sito statico (aprire sito/index.html o servire con un server locale)
-    ├── index.html
-    ├── styles.css
-    ├── app.js
-    ├── data/progetti.js             ← dati generati dallo script
-    └── assets/img/<slug>/...        ← copie ottimizzate delle immagini
+├── agents.md                        ← questo file (istruzioni e decisioni; nella repo)
+├── README.md                        ← presentazione e comandi (nella repo)
+├── .gitignore                       ← esclude lavori/, .DS_Store, strumenti/bin/, docs/assets/img-tmp/
+├── docs/                            ← IL SITO PUBBLICATO (ex "sito/"): pubblicato da GitHub Pages
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   ├── favicon.svg
+│   ├── .nojekyll                    ← niente elaborazione Jekyll
+│   ├── data/progetti.js             ← dati generati dallo script
+│   └── assets/img/<slug>/...        ← copie ottimizzate di immagini e video
+├── strumenti/                       ← script di build (nella repo): build_assets.py, tool Swift; bin/ ignorato
+├── appunti/                         ← appunti di lavoro (ex "docs/"; nella repo, NON pubblicati online)
+│   ├── PUBBLICAZIONE.md             ← repo, GitHub Pages, flusso di aggiornamento
+│   ├── PIANO.md · LINEE-GUIDA.md · INVENTARIO-LAVORI.md
+│   └── contenuti/ · riferimenti/
+├── lavori/                          ← materiali originali ~2,7 GB (SOLA LETTURA; NON su GitHub, ignorati)
+└── .git/                            ← remote origin = git@github.com:tilloland/tilloland.git (branch main)
+                                       branch locale di backup: archive/originali-e-lavori (mai pushato)
 ```
 
-## 8. Come avviare il sito in locale
+## 8. Come avviare il sito in locale e come pubblicarlo
 
-- Aprire `sito/index.html` nel browser (funziona anche da `file://`), oppure
-- `cd sito && python3 -m http.server 8000` → http://localhost:8000
-- Ricostruire immagini ottimizzate e dati dopo cambiamenti ai materiali: `python3 strumenti/build_assets.py` (compila `strumenti/ottimizza.swift` se manca il binario; richiede macOS con `swiftc`).
+- Aprire `docs/index.html` nel browser (funziona anche da `file://`), oppure
+- `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` → http://127.0.0.1:8765/
+- Ricostruire immagini ottimizzate e dati dopo cambiamenti ai materiali: `python3 strumenti/build_assets.py` (scrive in `docs/`; compila i tool Swift in `strumenti/bin/` se mancano; richiede macOS con `swiftc`).
+- **Pubblicare** (l'utente passa sempre dall'agente): dopo la modifica, i test, l'aggiornamento di `appunti/LINEE-GUIDA.md` e di questo file → `git add -A && git commit -m "…" && git push`; GitHub pubblica da sé `docs/` su https://tilloland.github.io/tilloland/ in circa 1 minuto (Actions → “pages build and deployment”). Dettagli completi in `appunti/PUBBLICAZIONE.md`.
 
 **Come funziona il sito (prima versione):**
 
@@ -426,7 +436,6 @@ Progetto predefinito/
 | 2026-12-27 | Eva Bloo / INRI, "Concept + Aesthetic": "metti il testo di concept + aesthetic in grassetto" | `styles.css` v174: `.note-text { font-weight: 700 }`. Verifica CDP: peso 700, 6 righe / 165px a 1835; descrizione 400 |
 | 2026-12-27 | Eva Bloo / INRI: "Togliamo la sezione singoli e dedichiamone una per ogni canzone" + testi (carte: Knight of Cups, Coins, King of Swords) + "Inseriamo i tre video visual che ci sono nella cartella" | Scelta utente: "Solo canzone, senza foto di scena". `build_assets.py` (`eva-bloo-inri`): via `"singles"`, nuovo `"songs"` (title, card, text, cover da `Cover/*.png` → `song-<id>-cover.jpg`, `videos` per Art Attack dai 3 .mov di `03_Art Attack/Video Visual/` → `video-song-art-attack-<n>.mp4` + poster `?v=<hash>`), `sections` solo `INRI` (05_INRI/Shooting); dato `p.songs`, via `p.singles`. `app.js` v76: `renderSongs(songs)` (sezione `project-section--song`: `.section-head` col titolo, `.song-info` con `.song-card` bold e `.song-text`, `.song-cover` 240px, `.song-videos` con `<video controls poster>`), via `renderSingles`. `styles.css` v175: `.song-*` (via `.singles-row`/`.single-cover-card`), `.song-videos` 3 colonne (1 sotto 720px). Verifica CDP: 5 sezioni (Concept + Aesthetic, Corri cavalla, Art Attack, Dio Noodo, INRI); video 542×407 a 1835, 398×299 a 1376, 354×266 a 390; `overflowX 0` |
 
-## Pubblicazione (27/12)
+## Pubblicazione
 
-- Repository pubblica unica: `git@github.com:tilloland/tilloland.git` (branch `main`). Su GitHub vanno `docs/` (il sito, ex `sito/`, 245 MB), `strumenti/`, `appunti/` (ex `docs/`), `agents.md`, `README.md`, `.gitignore`. `lavori/` (2,7 GB di originali) è ignorato e resta solo in locale; la vecchia cronologia completa è nel branch locale `archive/originali-e-lavori` (mai pushato).
-- Pubblicazione **senza Action**: GitHub Pages → “Deploy from a branch” → `main` / `/docs` (cartella `docs/` = sito, con `.nojekyll`). Lo script `strumenti/build_assets.py` scrive in `docs/` (era `sito/`); server locale: `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs`. URL: https://tilloland.github.io/tilloland/.
+Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland`, Pages da branch `main` / cartella `docs/`, senza Action, URL https://tilloland.github.io/tilloland/).

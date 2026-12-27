@@ -1,7 +1,7 @@
 # Linee guida del sito
 
 > Documento di riferimento per ogni scelta di design e contenuto del sito portfolio.
-> Ultimo aggiornamento: 2026-12-24
+> Ultimo aggiornamento: 2026-12-27
 
 **Legenda:** ✅ deciso · 🟡 proposta da validare · ⬜ da definire
 
@@ -211,10 +211,12 @@ Regole di base da rispettare sempre:
 
 ## 9. Performance e tecnica
 
+> Percorsi: fino al 26/12 il sito era in `sito/` e gli appunti in `docs/`; dal 27/12 il sito pubblicato è in **`docs/`** e gli appunti in **`appunti/`**. Nei punti e nel registro qui sotto restano i nomi storici.
+
 | Voce | Stato | Note |
 |---|---|---|
 | Tecnologia | ⬜ | Ipotesi: sito statico leggero, senza framework pesanti; da decidere in fase 3 |
-| Hosting (per dopo) | ⬜ | |
+| Hosting | ✅ | **GitHub Pages** (gratuito): repo pubblica `tilloland/tilloland`, pubblicazione da “Deploy from a branch” → branch `main`, cartella `/docs` (il sito è in `docs/`, ex `sito/`; `.nojekyll`), nessuna Action. Online: https://tilloland.github.io/tilloland/. Dettagli in `appunti/PUBBLICAZIONE.md`. 27/12 |
 | Formato immagini | 🟡 | Copie ottimizzate webp/avif + fallback, create in una cartella separata (gli originali in `lavori/` non si toccano) |
 | Peso massimo pagina | ⬜ | |
 | Font | ✅ | Helvetica. Nota web: stack di sistema "Helvetica Neue", Helvetica, Arial è gratuito; versioni con licenza (Helvetica Now, Neue Haas Grotesk) da valutare solo se serve |
@@ -474,3 +476,4 @@ Regole di base da rispettare sempre:
 | 2026-12-27 | Eva Bloo / INRI, "Concept + Aesthetic": "l'ultima frase mettila solo così: The album is a game and its songs are the characters. We borrowed the Italian briscola deck and rebuilt it." | In `strumenti/build_assets.py` (`eva-bloo-inri`, `notes[0].paragraphs`): l'ultima frase diventa "The album is a game and its songs are the characters. We borrowed the Italian briscola deck and rebuilt it." (spariti "with 3D and AI." e "In a world of masks we’re all players, and the goal is to take the mask off."); il resto del paragrafo è invariato (testo completo 358 caratteri, verificato identico). Ricostruito (`data/progetti.js?v=98`). Verificato in `progetti.js` e nel browser |
 | 2026-12-27 | Eva Bloo / INRI, "Concept + Aesthetic": "metti il testo di concept + aesthetic in grassetto" | `.note-text { font-weight: 700 }` (prima ereditava 400). Verificato CDP: peso 700 a 1835 / 1376 / 390, 19px / 16,5px / 16px, 640px larghi (354 su mobile), 6 righe / 165px a 1835 (5 righe / 120 a 1376, 9 righe / 209 a 390); descrizione del progetto sempre 400; spazi tra le sezioni invariati (76 / 74 / 46); `overflowX 0`. Solo `styles.css?v=174` |
 | 2026-12-27 | Eva Bloo / INRI: "Togliamo la sezione singoli e dedichiamone una per ogni canzone" (Corri cavalla → Knight of Cups → "Passion. A garden, a crowded house, a party that has gone too far."; Art Attack → Coins → "Performance. Saturated colour, feathers and green screen." + "Inseriamo i tre video visual che ci sono nella cartella"; Dio Noodo → King of Swords → "Nudity. Open land, flat sky, nothing to hide behind.") — scelta: "Solo canzone, senza foto di scena" | Al posto della sezione "Singoli" (rimossa: dati, `renderSingles`, CSS `.singles-row`/`.single-cover-card`) ci sono **tre sezioni, una per canzone** (dato generico `p.songs = [{title, card, text, cover, videos}]`): intestazione con il titolo della canzone sopra la riga (senza numero), sotto il nome della carta in **grassetto** (`.song-card`) e il breve testo (`.song-text`), poi la cover (`.song-cover`, **240px** come le ultime cover approvate) e, se presenti, i video visual in fila (`.song-videos`: 3 colonne, 1 su mobile ≤720px) con controlli nativi, poster e `preload="metadata"`. `build_assets.py` (`eva-bloo-inri`): `"singles"` → `"songs"` (Corri cavalla / Art Attack / Dio Noodo, carte e testi esatti; cover dagli stessi PNG di `Cover/` → `song-<id>-cover.jpg`); per Art Attack i **3 video visual** di `03_Art Attack/Video Visual/` (`evabloo - artattack_snippet_def2.mov`, `evabloo - artattack_snippet2_def2.mov`, `evabloo - artattack_teaser_def.mov`, 1440×1080, ~20s) → `video-song-art-attack-1.mp4` (7,7 MB), `-2.mp4` (7,3 MB), `-3.mp4` (7,7 MB) con poster (`video-song-art-attack-*-poster.jpg`, `?v=<hash>`); sezioni `sections` di INRI ridotte alla sola **INRI** (05_INRI/Shooting, 6 foto): le foto di scena di Corri Cavalla (10), Art Attack (2) e Dio Noodo (Polaroid + Shooting + Cover) non sono più mostrate. Verificato CDP: ordine Concept + Aesthetic → Corri cavalla → Art Attack → Dio Noodo → INRI; card in grassetto 700, testo 16–19px max 640px; cover 240×240 sotto il testo (32px); 3 video 542×407 in fila a 1835 (398×299 a 1376; 354×266 impilati a 390), `controls`, in pausa, `readyState 4`; spazi tra sezioni 76 / 74 / 46; `overflowX 0`. `progetti.js?v=99`, `app.js?v=76`, `styles.css?v=175` |
+| 2026-12-27 | Pubblicazione: repo GitHub pubblica `tilloland/tilloland`, una sola repository; sito in `docs/` (ex `sito/`), appunti in `appunti/` (ex `docs/`), `lavori/` (2,7 GB di originali) ignorati e solo locali; GitHub Pages da branch `main` / cartella `/docs` (nessuna Action); online su https://tilloland.github.io/tilloland/ | infrastruttura (27/12) |
