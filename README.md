@@ -4,14 +4,14 @@ Sito portfolio statico (HTML, CSS, JavaScript, nessun server) di Martina Bonora,
 
 ## Struttura
 
-- `sito/` — il sito pubblicato: `index.html`, `styles.css`, `app.js`, `data/progetti.js` (generato), `assets/img/` (immagini e video ottimizzati), `favicon.svg`.
+- `docs/` — **il sito pubblicato**: `index.html`, `styles.css`, `app.js`, `data/progetti.js` (generato), `assets/img/` (immagini e video ottimizzati), `favicon.svg`, `.nojekyll`.
 - `strumenti/` — gli script che generano dati e immagini: `build_assets.py` (eseguito con `python3 strumenti/build_assets.py`), più i piccoli tool Swift per video/PDF/ottimizzazione.
-- `docs/` — linee guida, inventario dei lavori, testi.
-- `lavori/` — **non è nella repository** (originali ad alta risoluzione: restano sul computer, ignorati da `.gitignore`).
+- `appunti/` — linee guida, inventario dei lavori, testi di lavoro (non vengono pubblicati).
+- `lavori/` — **non è nella repository**: gli originali ad alta risoluzione restano sul computer, ignorati da `.gitignore`.
 
 ## Aggiornare il sito
 
-1. Modificare i contenuti in `strumenti/build_assets.py` (o i file in `sito/`).
+1. Modificare i contenuti in `strumenti/build_assets.py` (o i file in `docs/`).
 2. Rigenerare dati e immagini ottimizzate:
    ```sh
    python3 strumenti/build_assets.py
@@ -23,9 +23,10 @@ Sito portfolio statico (HTML, CSS, JavaScript, nessun server) di Martina Bonora,
    git push
    ```
 
-Ogni push su `main` fa ripartire il workflow `.github/workflows/deploy.yml`, che pubblica la cartella `sito/` su GitHub Pages.
+Per vederlo in locale prima di pubblicare: `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs` e aprire `http://127.0.0.1:8765/`.
 
 ## Pubblicazione
 
-- GitHub Pages: Settings → Pages → Source: **GitHub Actions**.
+- GitHub Pages, senza Action: **Settings → Pages → Build and deployment → Source: “Deploy from a branch” → branch `main`, cartella `/docs` → Save**.
+- GitHub pubblica direttamente il contenuto di `docs/` a ogni push su `main` (nessun workflow da mantenere; `.nojekyll` evita elaborazioni).
 - Indirizzo: https://tilloland.github.io/tilloland/

@@ -3,8 +3,8 @@
 Genera le copie ottimizzate delle immagini e i dati del sito.
 
 - Legge i materiali originali da lavori/ (SENZA modificarli).
-- Crea le immagini per il web in sito/assets/img/<slug>/
-- Scrive sito/data/progetti.js con testi, contatti e struttura dei progetti.
+- Crea le immagini per il web in docs/assets/img/<slug>/
+- Scrive docs/data/progetti.js con testi, contatti e struttura dei progetti.
 
 Uso: python3 strumenti/build_assets.py
 """
@@ -22,8 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "lavori"
-OUT = ROOT / "sito" / "assets" / "img"
-DATA = ROOT / "sito" / "data" / "progetti.js"
+OUT = ROOT / "docs" / "assets" / "img"
+DATA = ROOT / "docs" / "data" / "progetti.js"
 BIN = ROOT / "strumenti" / "bin" / "ottimizza"
 VIDEO_BIN = ROOT / "strumenti" / "bin" / "video-web"
 VIDEO_MAX_W = 1920
@@ -1055,7 +1055,7 @@ def build():
 
     # Riepilogo
     total = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
-    print(f"Fatto: {len(projects_out)} progetti, {len(jobs)} immagini, {total / 1e6:.1f} MB in sito/assets/img")
+    print(f"Fatto: {len(projects_out)} progetti, {len(jobs)} immagini, {total / 1e6:.1f} MB in docs/assets/img")
     for pr in projects_out:
         n = sum(len(g["media"]) for s in pr["sections"] for g in s["groups"])
         print(f"  {pr['index']} {pr['title']}: cover {pr['cover']['w']}x{pr['cover']['h']}, {n} immagini gallery, "
