@@ -320,6 +320,10 @@ PROJECTS = [
                 "disc": "CD RP copia.png",  # CD azzurro, PNG 4000×4000 con trasparenza
                 "cover_alt": "Cover of the single Renzo Piano: two young women in black skirts leaning against a large metal ventilation unit on a rooftop, with the words renzo piano in blue and black",
                 "disc_alt": "CD of the single Renzo Piano: a blue disc printed with a photograph of a skyscraper, with the words renzo piano in black",
+                # 29/12: "renzo piano (da 50 seocondi)" → dall'allegato BABYLOONEYTUNES.wav
+                # (157s, copiato in lavori/Pupa/05_Renzo Piano/renzo-piano.wav) si prendono
+                # i secondi 50–60
+                "audio": {"src": "renzo-piano.wav", "start": 50, "duration": 10},
             },
             {
                 "id": "colpetti",

@@ -484,7 +484,10 @@ window.PORTFOLIO = {
             "h": 1800,
             "alt": "CD of the single Renzo Piano: a blue disc printed with a photograph of a skyscraper, with the words renzo piano in black"
           },
-          "audio": null
+          "audio": {
+            "src": "assets/img/pupa/single-renzo-piano-audio.m4a",
+            "duration": 10.0
+          }
         },
         {
           "type": "pupa-single",
