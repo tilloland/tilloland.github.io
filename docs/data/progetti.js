@@ -278,7 +278,7 @@ window.PORTFOLIO = {
           "id": "promo",
           "num": null,
           "title": "Promo",
-          "text": "Written on the way to university, the songs return to where they began.",
+          "text": "Written on the way to university, the songs return to where she began.",
           "images": [
             {
               "src": "assets/img/eva-bloo-inri/promo-01.jpg",
@@ -323,7 +323,7 @@ window.PORTFOLIO = {
           "kind": "grid",
           "id": "venice",
           "num": null,
-          "title": "Venice",
+          "title": "Visuals",
           "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
           "items": [
             {

@@ -151,12 +151,16 @@ PROJECTS = [
              "image": "02.JPG",
              "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols"},
             {"kind": "gallery", "id": "promo", "title": "Promo",
-             # 28/12: il testo dell'utente finisce con una virgoletta chiusa ” senza apertura: lasciata fuori
-             "text": "Written on the way to university, the songs return to where they began.",
+             # 29/12: "il testo di promo cambia in : written on the way to university, the
+             # songs return to where she began" (prima versione con "begans", corretta)
+             "text": "Written on the way to university, the songs return to where she began.",
              # 28/12: "le foto da inserire in promo sono lo shooting della cartella inri" →
              # 05_INRI/Shooting (6 foto), visore a scorrimento al click (prima era un segnaposto)
-             "dirs": ["05_INRI/Shooting"]},
-            {"kind": "grid", "id": "venice", "title": "Venice",
+             # 29/12: "la prima immagine della parte promo è 001621680010" → quel file va per
+             # primo (poi le altre in ordine naturale: 007, 022, 024, 025, 026)
+             "dirs": ["05_INRI/Shooting"], "first": "001621680010.jpg"},
+            # 29/12: "al posto di venice, l'ultima sezione la chiamiamo visuals" → titolo "Visuals"
+            {"kind": "grid", "id": "venice", "title": "Visuals",
              "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
              # 29/12: "nella cartella inri vedi la cartella visual, il file all'interno è il
              # video visual di inri da inserire nella sezione venice" → il video va nella cella
@@ -720,6 +724,16 @@ def collect_images(base: Path, dirs, exclude, skip_dirs=None):
     return unique
 
 
+def order_first(files, first):
+    """Mette per primo il file indicato (per nome), lasciando le altre nello stesso ordine."""
+    if not first:
+        return files
+    hit = [f for f in files if f.name == first]
+    if not hit:
+        return files
+    return hit + [f for f in files if f.name != first]
+
+
 def build():
     ensure_binary()
     ensure_video_binary()
@@ -875,6 +889,7 @@ def build():
                 if gal and gal.get("dirs"):
                     gid = gal.get("id") or bid
                     files = collect_images(base, gal["dirs"], gal.get("exclude"), gal.get("skip_dirs"))
+                    files = order_first(files, gal.get("first"))
                     for n, src in enumerate(files, start=1):
                         # 28/12: polaroid senza sfondo di scansione → PNG con trasparenza
                         # (strumenti/polaroid.swift, taglio dal bordo) invece che JPG
@@ -1169,6 +1184,7 @@ def build():
                     if gal and gal.get("dirs"):
                         gid = gal.get("id") or bid
                         files = collect_images(SRC / p["folder"], gal["dirs"], gal.get("exclude"), gal.get("skip_dirs"))
+                        files = order_first(files, gal.get("first"))
                         for n, _src in enumerate(files, start=1):
                             nm = f"{gid}-{n:02d}." + ("png" if bk == "polaroids" else "jpg")
                             gj = next((j for j in jobs if j["kind"] == "gallery" and j["slug"] == slug and j["dst"].name == nm), None)
