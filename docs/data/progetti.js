@@ -328,7 +328,8 @@ window.PORTFOLIO = {
               "alt": "INRI — Promo, image 7"
             }
           ],
-          "placeholder": null
+          "placeholder": null,
+          "shuffle": true
         },
         {
           "kind": "grid",

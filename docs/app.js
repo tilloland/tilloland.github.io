@@ -338,7 +338,17 @@
         inner = polaroidsHTML(b.images, 'Polaroids');
       } else if (b.kind === 'gallery') {
         if (b.images && b.images.length) {
-          inner = viewerHTML(b.images, false, (b.title || 'Images'));
+          // 29/12: "rimescola l'ordine delle immagini di promo, mantenendo la prima che ti ho
+          // detto": se il blocco ha "shuffle", la prima foto resta al suo posto (01.jpg) e le
+          // altre si mescolano a ogni apertura della pagina (Fisher-Yates sugli indici 1..n-1)
+          var gImgs = b.images.slice();
+          if (b.shuffle && gImgs.length > 2) {
+            for (var si = gImgs.length - 1; si > 1; si--) {
+              var sj = 1 + Math.floor(Math.random() * si);
+              var tmp = gImgs[si]; gImgs[si] = gImgs[sj]; gImgs[sj] = tmp;
+            }
+          }
+          inner = viewerHTML(gImgs, false, (b.title || 'Images'));
         } else {
           inner = '<div class="inri-placeholder inri-placeholder--wide" role="img" aria-label="' + esc((b.placeholder || 'Images') + ' — coming soon') + '"><span>' + esc(b.placeholder || 'Images') + '</span></div>';
         }

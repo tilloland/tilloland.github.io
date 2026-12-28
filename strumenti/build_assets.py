@@ -194,7 +194,10 @@ PROJECTS = [
              # dello shooting inri è nominata nella cartella con 01.jpg": ora in
              # 05_INRI/Shooting c'è 01.jpg (la copertina) → va per prima, poi le altre in
              # ordine naturale (007, 010, 022, 024, 025, 026): 7 foto in tutto
-             "dirs": ["05_INRI/Shooting"], "first": "01.jpg"},
+             # 29/12: "rimescola l'ordine delle immagini di promo, mantenendo la prima che ti
+             # ho detto": a ogni apertura della pagina le altre 6 foto si mescolano (la prima
+             # resta 01.jpg)
+             "dirs": ["05_INRI/Shooting"], "first": "01.jpg", "shuffle": True},
             # 29/12: "al posto di venice, l'ultima sezione la chiamiamo visuals" → titolo "Visuals"
             # 29/12: "aggiungi i crediti per i visula: Directed & edited by: Ufficio Pupa"
             {"kind": "grid", "id": "venice", "title": "Visuals",
@@ -1303,6 +1306,7 @@ def build():
                         item["images"] = imgs
                         if bk == "gallery":
                             item["placeholder"] = blk.get("placeholder") or None
+                            item["shuffle"] = bool(blk.get("shuffle"))
                 elif bk == "cover":
                     cj = next(j for j in jobs if j["kind"] == "feature" and j["slug"] == slug and j.get("fid") == f"blk-{bid}" and j["part"] == "cover")
                     item["image"] = {"src": f"assets/img/{slug}/{cj['dst'].name}", "w": cj["w"], "h": cj["h"], "alt": blk.get("alt") or ""}
