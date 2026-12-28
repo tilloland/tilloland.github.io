@@ -2274,13 +2274,12 @@ button {
   text-align: center;
 }
 
-/* CD in CSS (28/12: "il cd fallo tutto blu, tipo questi che sono blu con riflessi ecc, magari
-   quando il cd scorre fuori cambiano anche i riflessi" → "i cd sono troppo riflessati falli
-   più semplici e meno blu" → "più reali proprio" → "per i cd vorrei i riflessi un poco
-   arcobaleno, così sono troppo bianchi, non esagerato eh"): disco argentato con riflessi
-   tenui dai colori pastello dell'arcobaleno (rosa, giallo, verde menta, azzurro, lilla) e
-   mozzo chiaro con foro al centro; quando il CD esce dalla cover (hover/focus su .single) i
-   riflessi ruotano (1,3s), come il CD di pupa.mp3. */
+/* CD in CSS (28/12: "il cd fallo tutto blu..." → "più reali proprio" → "riflessi un poco
+   arcobaleno" → 29/12: "i cd del progetto di eva bloo non mi piacciono, togli completamente le
+   sfumature arcobaleno e falli solo metallizzati"): disco **solo metallizzato** (argento e
+   grigi, nessuna tinta arcobaleno) con raggi di luce chiari/scuri e mozzo chiaro con foro al
+   centro; quando il CD esce dalla cover (hover/focus su .single) i riflessi ruotano (1,3s),
+   come il CD di pupa.mp3. */
 .single-disc--blue {
   display: flex;
   align-items: center;
@@ -2295,9 +2294,8 @@ button {
   height: 84.3%;
   border-radius: 50%;
   overflow: hidden;
-  /* 28/12: "cd falli di un grigio di base leggermente più scuro, così sono troppo chiari":
-     base da #c2c6cf a #aeb2bb (anche i riflessi sono un filo più scuri) */
-  background: #aeb2bb;
+  /* 28/12: "cd falli di un grigio di base leggermente più scuro" → base grigio metallizzato */
+  background: #a9adb5;
   box-shadow: inset 0 0 0 1px rgba(50, 58, 75, 0.4), inset 0 0 3px 1px rgba(255, 255, 255, 0.35);
 }
 
@@ -2307,10 +2305,10 @@ button {
   display: block;
   border-radius: 50%;
   background: conic-gradient(from 30deg,
-    #b2b6bf 0deg, #d6d9df 26deg, #ddbcc5 52deg, #ded3ac 80deg,
-    #bad3c1 110deg, #b3c9da 140deg, #c7bad9 170deg, #b8bcc5 202deg,
-    #dac4c9 234deg, #ded4b1 264deg, #bfd4c5 294deg, #b9cbda 324deg,
-    #c4bcd6 346deg, #b2b6bf 360deg);
+    #9ea2aa 0deg, #dadde1 26deg, #b2b6be 52deg, #e8eaed 80deg,
+    #a6aab2 110deg, #cfd2d8 140deg, #999da5 170deg, #c2c5cb 202deg,
+    #e2e4e8 234deg, #a7abb3 264deg, #cbced5 294deg, #a0a4ac 324deg,
+    #d5d8dd 346deg, #9ea2aa 360deg);
   transform: rotate(0deg);
   transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: transform;
