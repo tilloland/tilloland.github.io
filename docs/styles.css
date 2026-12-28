@@ -1856,7 +1856,10 @@ button {
 
 /* 29/12: simbolino del Ricettario (e dei libretti con "book_hint"): badge tondo con libro
    aperto e freccia che gira la pagina, in alto a destra sulla copertina; non intercetta i clic
-   (le zone di sfoglio restano sotto). Piccola oscillazione periodica per suggerire lo sfoglio. */
+   (le zone di sfoglio restano sotto). Compare SOLO con il libro chiuso (come "Read again"
+   compare solo alla fine: 29/12 "una persona quando ha iniziato a sfogliare ha già capito, io
+   farei una cosa simile al read again") e sparisce appena si apre; ricompare se si torna alla
+   copertina. Piccola oscillazione periodica per suggerire lo sfoglio. */
 .book-hint {
   position: absolute;
   top: clamp(8px, 1vw, 14px);
@@ -1874,6 +1877,14 @@ button {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   color: var(--ink);
   pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+}
+
+.book.is-shut .book-hint {
+  opacity: 1;
+  visibility: visible;
 }
 
 .book-hint svg {
