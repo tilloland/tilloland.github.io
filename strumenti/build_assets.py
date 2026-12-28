@@ -169,7 +169,10 @@ PROJECTS = [
              # 29/12: via il visore delle foto di scena (04_Dio Noodo/Shooting)
             {"kind": "polaroids", "id": "behind-the-scenes", "title": "Behind the Scenes",
              "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
-             "dirs": ["04_Dio Noodo/Polaroid"]},
+             # 29/12: "togli dalle polaroid questa immagine, le altre lasciale tutte" → via
+             # Polaroid2.jpg (ragazza col maglione a righe seduta sul muretto); restano 12
+             "dirs": ["04_Dio Noodo/Polaroid"],
+             "exclude": ["04_Dio Noodo/Polaroid/Polaroid2.jpg"]},
             {"kind": "cover", "id": "inri", "title": "INRI",
              "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
              "image": "02.JPG",

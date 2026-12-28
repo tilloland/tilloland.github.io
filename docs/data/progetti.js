@@ -252,12 +252,6 @@ window.PORTFOLIO = {
               "w": 1177,
               "h": 1400,
               "alt": "INRI — Behind the Scenes, image 12"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-13.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 13"
             }
           ]
         },
