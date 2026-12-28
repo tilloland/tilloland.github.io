@@ -954,9 +954,10 @@ button {
      624×779), 404×504 a 1376 */
   width: min(100%, calc((100vh - 96px) * 1082 / 1350 * 0.6));
   max-width: 100%;
-  /* 28/12: "immagine iniziale da abbassare": via l'alzamento negativo di pupa.mp3; la foto
-     parte a filo del titolo INRI (prima stava ~81px più in alto a 1835) */
-  margin: 0;
+  /* 28/12: "immagine iniziale da abbassare": via l'alzamento negativo di pupa.mp3 → a filo
+     del titolo INRI → "abbassa ancora l'immagine all'inizio della pagina": 56px più in basso
+     del titolo a 1835 (47 a 1376) */
+  margin: clamp(32px, 3.4vw, 56px) 0 0;
 }
 
 .project-top-image img {
