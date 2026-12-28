@@ -333,12 +333,24 @@
             '<img src="' + esc(b.image.src) + '" width="' + b.image.w + '" height="' + b.image.h + '" alt="' + esc(b.image.alt) + '" loading="lazy" decoding="async">' +
           '</figure>';
       } else if (b.kind === 'grid' && b.items) {
-        inner = '<div class="inri-grid">' + b.items.map(function (it) {
+        // celle della griglia (es. Venice): immagine, video (autoplay muto in loop, come i
+        // video di Art Attack; il primo visual disponibile è "INRI") o segnaposto col nome
+        var gridHasVideo = b.items.some(function (it) { return it.video; });
+        inner = '<div class="inri-grid"' + (gridHasVideo ? ' data-loops' : '') + '>' + b.items.map(function (it) {
+          var media;
+          if (it.video) {
+            media =
+              '<video muted loop playsinline autoplay preload="metadata" poster="' + esc(it.video.poster) + '" width="' + it.video.w + '" height="' + it.video.h + '" aria-label="' + esc(it.video.alt || it.name) + '" tabindex="-1" disablepictureinpicture>' +
+                '<source src="' + esc(it.video.src) + '" type="video/mp4">' +
+              '</video>';
+          } else if (it.image) {
+            media = '<img src="' + esc(it.image.src) + '" width="' + it.image.w + '" height="' + it.image.h + '" alt="' + esc(it.image.alt) + '" loading="lazy" decoding="async">';
+          } else {
+            media = '<div class="inri-placeholder inri-placeholder--cell" role="img" aria-label="' + esc(it.name + ' — coming soon') + '"></div>';
+          }
           return (
-            '<figure class="inri-grid-item">' +
-              (it.image
-                ? '<img src="' + esc(it.image.src) + '" width="' + it.image.w + '" height="' + it.image.h + '" alt="' + esc(it.image.alt) + '" loading="lazy" decoding="async">'
-                : '<div class="inri-placeholder inri-placeholder--cell" role="img" aria-label="' + esc(it.name + ' — coming soon') + '"></div>') +
+            '<figure class="inri-grid-item' + (it.video ? ' inri-grid-item--video' : '') + '">' +
+              media +
               '<figcaption class="inri-grid-name">' + esc(it.name) + '</figcaption>' +
             '</figure>'
           );

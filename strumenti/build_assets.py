@@ -156,8 +156,16 @@ PROJECTS = [
              "dirs": ["05_INRI/Shooting"]},
             {"kind": "grid", "id": "venice", "title": "Venice",
              "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
-             # file mancanti: i 5 visual → segnaposto con il nome
-             "items": ["Geppetto", "Mezza Grezza", "Pietà", "Adieu", "INRI"]},
+             # 29/12: "nella cartella inri vedi la cartella visual, il file all'interno è il
+             # video visual di inri da inserire nella sezione venice" → il video va nella cella
+             # INRI (05_INRI/Video Visual/inri copia.mov); gli altri 4 restano segnaposto
+             "items": ["Geppetto", "Mezza Grezza", "Pietà", "Adieu",
+                       {"name": "INRI",
+                        # 29/12: "senza audio e in loop, non bisogna cliccarci sopra" → niente
+                        # traccia audio nel MP4 (no_audio), il video parte da solo e va in loop
+                        "video": {"src": "05_INRI/Video Visual/inri copia.mov", "bitrate": 2500, "poster_time": 1.0,
+                                  "no_audio": True,
+                                  "alt": "INRI — visual: a blue-tinted film with hands reaching towards the sky and Eva Bloo looking up"}}]},
             {"kind": "credits", "id": "credits", "title": "Credits",
              "credits": [
                  ["Art Direction", "Pupa Office"],
@@ -843,6 +851,23 @@ def build():
                                  "bitrate": int(lp.get("bitrate") or 3000),
                                  "poster_time": float(lp.get("poster_time") or 1.0),
                                  "w": 0, "h": 0, "duration": 0.0})
+            # "grid" con video (es. Venice → cella INRI): il video visual diventa MP4 H.264
+            # + poster come i loop di Art Attack (visual-venice-5.mp4)
+            if bk == "grid":
+                for k, it in enumerate(blk.get("items", []), start=1):
+                    if isinstance(it, dict) and it.get("video"):
+                        vcfg = it["video"]
+                        vsrc = base / vcfg["src"]
+                        if not vsrc.exists():
+                            sys.exit(f"Video visual non trovato: {vsrc}")
+                        vid = f"blk-{bid}-{k}"
+                        jobs.append({"kind": "video", "slug": slug, "vid": vid, "src": vsrc,
+                                     "dst": tmp / slug / f"visual-{bid}-{k}.mp4",
+                                     "poster": tmp / slug / f"visual-{bid}-{k}-poster.jpg",
+                                     "bitrate": int(vcfg.get("bitrate") or 2500),
+                                     "poster_time": float(vcfg.get("poster_time") or 1.0),
+                                     "audio_kbps": 0 if vcfg.get("no_audio") else VIDEO_AUDIO_KBPS,
+                                     "w": 0, "h": 0, "duration": 0.0})
             if bk in ("clip", "loops", "gallery", "polaroids"):
                 gal = blk.get("gallery") if bk in ("clip", "loops") else blk
                 if gal and gal.get("dirs"):
@@ -1171,7 +1196,21 @@ def build():
                     cj = next(j for j in jobs if j["kind"] == "feature" and j["slug"] == slug and j.get("fid") == f"blk-{bid}" and j["part"] == "cover")
                     item["image"] = {"src": f"assets/img/{slug}/{cj['dst'].name}", "w": cj["w"], "h": cj["h"], "alt": blk.get("alt") or ""}
                 elif bk == "grid":
-                    item["items"] = [{"name": nm, "image": None} for nm in blk.get("items", [])]
+                    gitems = []
+                    for k, it in enumerate(blk.get("items", []), start=1):
+                        if isinstance(it, dict):
+                            nm = it.get("name") or ""
+                            vobj = None
+                            if it.get("video"):
+                                vid = f"blk-{bid}-{k}"
+                                vj = next(j for j in jobs if j["kind"] == "video" and j["slug"] == slug and j.get("vid") == vid)
+                                vobj = {"src": f"assets/img/{slug}/{vj['dst'].name}", "poster": poster_url(vj),
+                                        "w": vj["w"], "h": vj["h"],
+                                        "alt": it["video"].get("alt") or f"{p['title']} — {nm}"}
+                            gitems.append({"name": nm, "image": None, "video": vobj})
+                        else:
+                            gitems.append({"name": it, "image": None, "video": None})
+                    item["items"] = gitems
                 elif bk == "credits":
                     item["credits"] = [{"role": r, "name": nm} for r, nm in blk.get("credits", [])]
                 blist.append(item)

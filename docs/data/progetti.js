@@ -328,23 +328,34 @@ window.PORTFOLIO = {
           "items": [
             {
               "name": "Geppetto",
-              "image": null
+              "image": null,
+              "video": null
             },
             {
               "name": "Mezza Grezza",
-              "image": null
+              "image": null,
+              "video": null
             },
             {
               "name": "Pietà",
-              "image": null
+              "image": null,
+              "video": null
             },
             {
               "name": "Adieu",
-              "image": null
+              "image": null,
+              "video": null
             },
             {
               "name": "INRI",
-              "image": null
+              "image": null,
+              "video": {
+                "src": "assets/img/eva-bloo-inri/visual-venice-5.mp4",
+                "poster": "assets/img/eva-bloo-inri/visual-venice-5-poster.jpg?v=09989fb6",
+                "w": 1920,
+                "h": 1080,
+                "alt": "INRI — visual: a blue-tinted film with hands reaching towards the sky and Eva Bloo looking up"
+              }
             }
           ]
         },

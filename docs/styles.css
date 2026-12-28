@@ -2337,8 +2337,12 @@ button {
 /* --- videoclip YouTube (02 Corri Cavalla, 04 Dio Noodo) --- */
 .inri-clip {
   /* videoclip di Corri Cavalla e Dio Noodo centrati nella pagina (28/12: "i video corri
-     cavalla e dio noodo li vorrei centrati nella pagina"): prima erano a filo sinistro */
-  max-width: 1000px;
+     cavalla e dio noodo li vorrei centrati nella pagina") → 29/12: "i video di youtube (corri
+     cavalla e dio noodo), mettili leggermente più grandi, come quello di pupa.mp3": stessa
+     larghezza del video attivo del carosello di pupa.mp3 (--video-w: 68%, al massimo
+     (100vh - 96px) * 16/9 * 0.76) → 1053×592 a 1835, 868×488 a 1376, 1093×615 a 1720×1142 */
+  width: min(68%, calc((100vh - 96px) * 16 / 9 * 0.76));
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -2491,6 +2495,20 @@ button {
   width: 100%;
   height: auto;
   background: var(--placeholder);
+}
+
+/* video visual nella griglia (es. Venice → INRI): riempie la cella 4:5 come le immagini,
+   muto, in loop e senza controlli (come i visual di Art Attack) */
+.inri-grid-item--video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--placeholder);
+  /* non è cliccabile: parte da solo, va in loop, senza controlli (28/12: "non bisogna
+     cliccarci sopra") */
+  pointer-events: none;
 }
 
 .inri-placeholder--cell {
