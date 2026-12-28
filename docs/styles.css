@@ -752,10 +752,11 @@ button {
      dell'immagine da 220px, centro a 109.8, 81.4) è quasi centrato sulla riga del
      titolo, un filo sotto il centro (centro a y=25px mentre la riga va da −4 a 44px).
      29/12: "lo sticker del progetto meraviglioso lo spostiamo ancora più a destra":
-     left 322.2 → 386.2px (+64px), poi "leggermente più a sinistra" → 364.2px (−22px):
-     il cerchio dell'adesivo sta ancora subito dopo la fine di "Meraviglioso Podcast"
-     (che finisce a x 446), senza coprirne le lettere. */
-  left: 364.2px;
+     left 322.2 → 386.2px (+64px), poi "leggermente più a sinistra" → 364.2px (−22px),
+     poi "due millimetri più a destra" (+7,6px ≈ 2 mm a 96 dpi) → 371.8px: il cerchio
+     dell'adesivo sta ancora subito dopo la fine di "Meraviglioso Podcast" (x 446),
+     senza coprirne le lettere. */
+  left: 371.8px;
   top: -56.4px;
   z-index: 2;
   display: block;
