@@ -113,7 +113,10 @@ PROJECTS = [
             {"kind": "clip", "id": "corri-cavalla", "num": "01", "title": "Corri Cavalla",
              "text": "A study of passion, excess and ignorance. Girls from the future and from the past face one another, their aesthetics clashing until the conflict dissolves into shared play.",
              # 27/12: "per corri cavalla inserisci il video di questo link: https://youtu.be/Uyc3dqAYiao…"
-             "youtube": {"id": "Uyc3dqAYiao", "title": "Eva Bloo - CORRI CAVALLA"},
+             # 28/12: "sotto il video di Corri cavalla metti come in dio noodo ma "Corri Cavalla"
+            # Music Video, directed by Icymira"
+            "youtube": {"id": "Uyc3dqAYiao", "title": "Eva Bloo - CORRI CAVALLA",
+                        "caption": "“Corri Cavalla” Music Video, directed by Icymira"},
              "gallery": {"id": "shooting-corri-cavalla", "dirs": ["02_Corri Cavalla/Shooting"]}},
             {"kind": "loops", "id": "art-attack", "num": "02", "title": "Art Attack",
              "text": "Performance as compulsion. The track speaks of the permanent dissatisfaction of a hyperconnected life and of the failed effort to appear as one wishes to be seen. Three visuals for social media translate it into games, abundance and the fear of missing out. Built as seamless loops, they offer no way out.",

@@ -123,7 +123,7 @@ window.PORTFOLIO = {
           "youtube": {
             "id": "Uyc3dqAYiao",
             "title": "Eva Bloo - CORRI CAVALLA",
-            "caption": null
+            "caption": "“Corri Cavalla” Music Video, directed by Icymira"
           },
           "gallery": {
             "images": [
