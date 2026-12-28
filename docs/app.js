@@ -1480,6 +1480,11 @@
       : '';
 
     var descHTML = '<p class="project-desc' + (p.descriptionStyle ? ' project-desc--' + esc(p.descriptionStyle) : '') + '">' + esc(p.description) + '</p>';
+    // crediti sotto la descrizione iniziale (29/12: es. pupa.mp3 → stile dei crediti: 13px
+    // grigio, una voce per riga, a filo sinistro della descrizione)
+    var introCreditsHTML = p.introCredits
+      ? '<p class="project-intro-credits">' + esc(p.introCredits) + '</p>'
+      : '';
 
     var headHTML =
       '<header class="project-head">' +
@@ -1505,19 +1510,19 @@
         // più a destra, nella metà destra della pagina); sotto i 1200px tornano in colonna.
         (p.carousel
           ? '<div class="project-top">' +
-              '<div class="project-top-text">' + headHTML + descHTML + '</div>' +
+              '<div class="project-top-text">' + headHTML + descHTML + introCreditsHTML + '</div>' +
               renderCarousel(p.carousel) +
             '</div>'
           : (p.topImage
             ? // foto in cima, di fianco a titolo e descrizione, nello stesso posto e della stessa
               // grandezza del carosello "Pupe pose" di pupa.mp3 (es. Eva Bloo / INRI)
               '<div class="project-top">' +
-                '<div class="project-top-text">' + headHTML + descHTML + '</div>' +
+                '<div class="project-top-text">' + headHTML + descHTML + introCreditsHTML + '</div>' +
                 '<figure class="project-top-image">' +
                   '<img src="' + esc(p.topImage.src) + '" width="' + p.topImage.w + '" height="' + p.topImage.h + '" alt="' + esc(p.topImage.alt) + '" decoding="async" fetchpriority="high">' +
                 '</figure>' +
               '</div>'
-            : headHTML + descHTML)) +
+            : headHTML + descHTML + introCreditsHTML)) +
         // Come si presenta la copertina negli altri casi:
         // - "slideshow": nessuna figura separata, la copertina è la prima diapositiva del visore
         // - "sticker": l'adesivo è dentro l'intestazione (sopra)

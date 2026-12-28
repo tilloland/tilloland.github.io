@@ -696,6 +696,19 @@ button {
   white-space: pre-line;
 }
 
+/* Crediti sotto la descrizione iniziale (29/12: "aggiungi i crediti sotto la descrizione
+   iniziale di pupa.mp3"): stesso stile dei crediti dell'altra pagina — 13px, grigio, una voce
+   per riga, a filo sinistro della descrizione, 44px sotto a 1720/1835 (28 su mobile). */
+.project-intro-credits {
+  margin: clamp(28px, 2.6vw, 44px) 0 0;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  white-space: pre-line;
+  text-align: left;
+}
+
 .project-hero {
   margin-top: clamp(28px, 3.8vw, 50px);
   background: transparent;
@@ -1203,7 +1216,9 @@ button {
 .video-caption {
   width: var(--video-w);
   margin: 10px auto 0;
-  font-size: 12px;
+  /* 29/12: "le scrittine piccole e in grigio di pupa.mp3 presenti sotto i due video vanno
+     ingrandite come quelle di eva bloo inri": 12 → 13px (come i crediti di INRI) */
+  font-size: 13px;
   line-height: 1.3;
   letter-spacing: 0.01em;
   color: var(--muted);

@@ -48,6 +48,7 @@ window.PORTFOLIO = {
       "tone": "full",
       "description": "A project born from a friendship with Eva Bloo and our shared work within the creative group Pupa Office. Together we developed the art direction for INRI, her debut EP, from concept to visuals.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/eva-bloo-inri/cover.jpg",
@@ -379,6 +380,7 @@ window.PORTFOLIO = {
       "tone": "right",
       "description": "Born at university and later turned into a real project, Pupa is a collective alter-ego: a fictional band with no releases, no official appearances and no songs. A mask, a uniform to put on and take off. Everything is self-produced, from brand identity to musical style, from styling to photography, through the overlapping personalities of its members.",
       "descriptionStyle": null,
+      "introCredits": "Art direction: Martina Bonora, Cecilia Bounous, Eva Bellò\nSound design: Eva Bellò\nStyling: Cecilia Bounous\nPhotography: Martina Bonora",
       "texts": [
         {
           "before": "features",
@@ -637,6 +639,7 @@ window.PORTFOLIO = {
       "tone": "left",
       "description": "A university project about the ironic, improvised relationship between students living away from home and cooking. Shot during the first years in Milan, the images step into the daily lives of friends and strangers: living far from home and, in the meantime, building a new one.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/il-ricettario-del-fuorisede/cover.png",
@@ -1024,6 +1027,7 @@ window.PORTFOLIO = {
       "tone": "full",
       "description": "M:A,M,M,A (Moda, arte, materiali, musica, azione) is the platform conceived by Marcello Pipitone to bring together collections, collaborations and different artistic languages. The event was held at Fondazione Sozzani during Milan Men’s Fashion Week.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/mamma/cover.jpg",
@@ -1245,6 +1249,7 @@ window.PORTFOLIO = {
       "tone": "right",
       "description": "Whatever became of us, in these images, we’re still there.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/archivio-il-dolce-ricordo/cover.jpg",
@@ -1879,6 +1884,7 @@ window.PORTFOLIO = {
       "tone": "left",
       "description": "An archive of first encounters.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/archivio-in-giro/cover.jpg",
@@ -2184,6 +2190,7 @@ window.PORTFOLIO = {
       "tone": "full",
       "description": "IED Milano and NSS Magazine came together to create a moment of connection and exchange, made up of a talk followed by an event.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/nss-x-ied/cover.jpg",
@@ -2370,6 +2377,7 @@ window.PORTFOLIO = {
       "tone": "full",
       "description": "Cristiana Conte is a young Sicilian designer who presents her debut collection through this photographic series.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/ascend-di-cristiana-conte/cover.jpg",
@@ -2465,6 +2473,7 @@ window.PORTFOLIO = {
       "tone": "full",
       "description": "Sherine is a friend and an emerging artist. Our collaboration began as she was preparing her first exhibition at Fondazione Paolina Brugnatelli in Milan, for which we created Simbiosi: a work made up of 63 images that documents the making of one of hers pieces and captures more than a month of collaboration and complicity.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/simbiosi/cover.jpg",
@@ -2500,6 +2509,7 @@ window.PORTFOLIO = {
       "tone": "full",
       "description": "Meraviglioso is a podcast by Lorenzo Casadei, in which he interviews some of his favourite singers, exploring the songs that have been part of their lives and personal journeys.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/meraviglioso-podcast/cover.png",
@@ -2719,6 +2729,7 @@ window.PORTFOLIO = {
       "tone": "full",
       "description": "Cecilia Bounous is an art director and artist, also part of the creative group Ufficio Pupa. This photoshoot was created for one of her personal styling and art direction projects.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/cici/cover.jpg",
@@ -2828,6 +2839,7 @@ window.PORTFOLIO = {
       "tone": "full",
       "description": "For Sherine Naifar’s second solo exhibition, held at Archivio Rachele Bianchi in Milan, I exhibited a fanzine entirely created using analogue photography and redscale film.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/amore-genetliaco/cover.png",
@@ -3182,6 +3194,7 @@ window.PORTFOLIO = {
       "tone": "full",
       "description": "A photographic exploration using a handmade pinhole camera. I captured a series of images, which were then developed and printed in the darkroom.",
       "descriptionStyle": null,
+      "introCredits": null,
       "texts": null,
       "cover": {
         "src": "assets/img/pinhole-studies/cover.png",

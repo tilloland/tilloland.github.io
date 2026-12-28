@@ -230,6 +230,15 @@ PROJECTS = [
             "Everything is self-produced, from brand identity to musical style, from styling to photography, "
             "through the overlapping personalities of its members."
         ),
+        # 29/12: "aggiungi i crediti sotto la descrizione iniziale di pupa.mp3: Art direction:
+        # Martina Bonora, Cecilia Bounous, Eva Bellò / Sound design: Eva Bellò / Styling:
+        # Cecilia Bounous / Photography: Martina Bonora"
+        "intro_credits": (
+            "Art direction: Martina Bonora, Cecilia Bounous, Eva Bellò\n"
+            "Sound design: Eva Bellò\n"
+            "Styling: Cecilia Bounous\n"
+            "Photography: Martina Bonora"
+        ),
         # Testi di spiegazione prima delle sezioni (stesso stile della descrizione del progetto:
         # .project-desc; in corsivo se "style": "italic"). Il primo va prima dei CD (la griglia
         # dei singoli): è il testo del manifesto in inglese, in un unico paragrafo senza a capi
@@ -1320,6 +1329,7 @@ def build():
             "tone": p.get("tone", "full"),
             "description": p["description"],
             "descriptionStyle": p.get("description_style") or None,  # es. "italic" (pupa.mp3): descrizione in corsivo, a capo conservati
+            "introCredits": p.get("intro_credits") or None,  # crediti sotto la descrizione iniziale (es. pupa.mp3)
             "texts": [{"before": t.get("before"), "text": t["text"], "style": t.get("style") or None}
                       for t in p.get("texts", [])] or None,  # testi di spiegazione prima delle sezioni (es. prima dei CD)
             "cover": {"src": f"assets/img/{slug}/{cover_job['dst'].name}", "w": cover_job["w"], "h": cover_job["h"],
