@@ -80,9 +80,10 @@ PROJECTS = [
         # sezione numerati, riga nera, schede con disco, video e didascalie"). La pagina è una
         # sequenza di blocchi (renderBlocks in app.js): citazione in corsivo (ex THE SINGLES, 28/12),
         # schede con disco, 01 CORRI CAVALLA, 02 ART ATTACK, 03 DIO NOODO, 04 BEHIND THE SCENES,
-        # 05 INRI, 06 PROMO, 07 VENICE, 08 CREDITS (numeri aggiornati il 28/12: "numero di
-        # fianco alla sezione di corri cavalla: 01, art attack: 02, dio noodo: 03" → tutte le
-        # sezioni scalate di uno, 01–08 senza buchi). Niente hero in cima (copertina EP nella 05).
+        # INRI, PROMO, VENICE, CREDITS (numeri aggiornati il 28/12: "numero di fianco alla sezione
+        # di corri cavalla: 01, art attack: 02, dio noodo: 03"; poi "togli il numero da behind the
+        # scenes, inri, promo, venice e credits" → il numero resta solo su 01/02/03; le sezioni
+        # successive sono senza numero). Niente hero in cima (copertina EP nella sezione INRI).
         # File mancanti → segnaposto: dischi dei 3 singoli, foto promo, 5 visual di Venice.
         "no_hero": True,
         "blocks": [
@@ -91,7 +92,7 @@ PROJECTS = [
             # blocco citazione in corsivo centrato come quello di pupa.mp3 prima dei CD, e sotto
             # restano le tre schede con disco.
             {"kind": "quote", "id": "singles-quote",
-             "text": "« Six words define the world of the record (Nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own. »"},
+             "text": "« Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own. »"},
             {"kind": "singles", "id": "singles",
              "items": [
                  {"id": "corri-cavalla", "title": "Corri Cavalla", "card": "Knight of Cups", "cover": "Cover/Corri cavalla.png",
@@ -123,23 +124,23 @@ PROJECTS = [
              "youtube": {"id": "DXnO9eKufzo", "title": "Eva Bloo - DIO NOODO",
                          "caption": "“Dio Noodo” Music Video, directed by Simone Peluso"},
              "gallery": {"id": "shooting-dio-noodo", "dirs": ["04_Dio Noodo/Shooting"]}},
-            {"kind": "polaroids", "id": "behind-the-scenes", "num": "04", "title": "Behind the Scenes",
+            {"kind": "polaroids", "id": "behind-the-scenes", "title": "Behind the Scenes",
              "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
              "dirs": ["04_Dio Noodo/Polaroid"]},
-            {"kind": "cover", "id": "inri", "num": "05", "title": "INRI",
+            {"kind": "cover", "id": "inri", "title": "INRI",
              "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
              "image": "02.JPG",
              "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols"},
-            {"kind": "gallery", "id": "promo", "num": "06", "title": "Promo",
+            {"kind": "gallery", "id": "promo", "title": "Promo",
              # 28/12: il testo dell'utente finisce con una virgoletta chiusa ” senza apertura: lasciata fuori
              "text": "Written on the way to university, the songs return to where they began.",
              # file mancanti: le foto promo → segnaposto
              "placeholder": "Promo photos"},
-            {"kind": "grid", "id": "venice", "num": "07", "title": "Venice",
+            {"kind": "grid", "id": "venice", "title": "Venice",
              "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
              # file mancanti: i 5 visual → segnaposto con il nome
              "items": ["Geppetto", "Mezza Grezza", "Pietà", "Adieu", "INRI"]},
-            {"kind": "credits", "id": "credits", "num": "08", "title": "Credits",
+            {"kind": "credits", "id": "credits", "title": "Credits",
              "credits": [
                  ["Art Direction", "Pupa Office"],
                  ["Graphics and cards", "Nic Paranoia"],

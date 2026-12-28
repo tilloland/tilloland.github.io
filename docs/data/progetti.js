@@ -67,7 +67,7 @@ window.PORTFOLIO = {
           "id": "singles-quote",
           "num": null,
           "title": null,
-          "text": "« Six words define the world of the record (Nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own. »"
+          "text": "« Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own. »"
         },
         {
           "kind": "singles",
@@ -334,7 +334,7 @@ window.PORTFOLIO = {
         {
           "kind": "polaroids",
           "id": "behind-the-scenes",
-          "num": "04",
+          "num": null,
           "title": "Behind the Scenes",
           "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
           "images": [
@@ -421,7 +421,7 @@ window.PORTFOLIO = {
         {
           "kind": "cover",
           "id": "inri",
-          "num": "05",
+          "num": null,
           "title": "INRI",
           "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
           "image": {
@@ -434,7 +434,7 @@ window.PORTFOLIO = {
         {
           "kind": "gallery",
           "id": "promo",
-          "num": "06",
+          "num": null,
           "title": "Promo",
           "text": "Written on the way to university, the songs return to where they began.",
           "images": [],
@@ -443,7 +443,7 @@ window.PORTFOLIO = {
         {
           "kind": "grid",
           "id": "venice",
-          "num": "07",
+          "num": null,
           "title": "Venice",
           "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
           "items": [
@@ -472,7 +472,7 @@ window.PORTFOLIO = {
         {
           "kind": "credits",
           "id": "credits",
-          "num": "08",
+          "num": null,
           "title": "Credits",
           "text": null,
           "credits": [
