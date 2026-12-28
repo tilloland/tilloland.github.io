@@ -2263,8 +2263,10 @@ button {
   height: 84.3%;
   border-radius: 50%;
   overflow: hidden;
-  background: #c2c6cf;
-  box-shadow: inset 0 0 0 1px rgba(60, 70, 90, 0.35), inset 0 0 3px 1px rgba(255, 255, 255, 0.4);
+  /* 28/12: "cd falli di un grigio di base leggermente più scuro, così sono troppo chiari":
+     base da #c2c6cf a #aeb2bb (anche i riflessi sono un filo più scuri) */
+  background: #aeb2bb;
+  box-shadow: inset 0 0 0 1px rgba(50, 58, 75, 0.4), inset 0 0 3px 1px rgba(255, 255, 255, 0.35);
 }
 
 .single-disc--blue .cd-shine {
@@ -2273,10 +2275,10 @@ button {
   display: block;
   border-radius: 50%;
   background: conic-gradient(from 30deg,
-    #c8ccd5 0deg, #eef0f4 26deg, #f1d0d9 52deg, #f2e6bb 80deg,
-    #cfe7d5 110deg, #c7dfef 140deg, #dcceee 170deg, #cdd0d8 202deg,
-    #eed9df 234deg, #f2e7c0 264deg, #d4e8da 294deg, #cde1ef 324deg,
-    #d9d1e8 346deg, #c8ccd5 360deg);
+    #b2b6bf 0deg, #d6d9df 26deg, #ddbcc5 52deg, #ded3ac 80deg,
+    #bad3c1 110deg, #b3c9da 140deg, #c7bad9 170deg, #b8bcc5 202deg,
+    #dac4c9 234deg, #ded4b1 264deg, #bfd4c5 294deg, #b9cbda 324deg,
+    #c4bcd6 346deg, #b2b6bf 360deg);
   transform: rotate(0deg);
   transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: transform;
