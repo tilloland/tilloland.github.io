@@ -2477,11 +2477,14 @@ button {
 }
 
 /* griglia uguale per tutti (Venice: Geppetto, Mezza Grezza, Pietà, Adieu, INRI) */
+/* 29/12: "nella sezione venice i video saranno orizzontali (del formato di inri), adatta i
+   riquadri e gli spazzi": celle 16:9 (come il visual di INRI, 1920×1080) invece di 4:5, con
+   spazi un poco più ampi tra le celle per bilanciare l'altezza minore. */
 .inri-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  column-gap: clamp(14px, 2vw, 32px);
-  row-gap: clamp(20px, 3vw, 44px);
+  column-gap: clamp(18px, 2.4vw, 40px);
+  row-gap: clamp(22px, 2.8vw, 48px);
   align-items: start;
 }
 
@@ -2494,6 +2497,8 @@ button {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   background: var(--placeholder);
 }
 
@@ -2503,7 +2508,7 @@ button {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   background: var(--placeholder);
   /* non è cliccabile: parte da solo, va in loop, senza controlli (28/12: "non bisogna
@@ -2513,7 +2518,7 @@ button {
 
 .inri-placeholder--cell {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
 }
 
 .inri-grid-name {
@@ -2569,7 +2574,8 @@ button {
 
   .inri-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 16px;
+    column-gap: clamp(14px, 2.6vw, 20px);
+    row-gap: clamp(18px, 3.4vw, 26px);
   }
 }
 
