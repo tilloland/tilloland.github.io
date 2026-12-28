@@ -289,6 +289,9 @@
                 '<span class="section-count" aria-hidden="true">' + esc(it.n) + '</span>' +
               '</header>' +
               '<div class="single" data-single tabindex="0" role="group" aria-label="' + esc(it.title + ': cover and CD. Hover to roll out the CD') + '">' +
+                // 29/12: spezzone della canzone al passaggio del cursore sul CD (anteprima
+                // Spotify di 30s, se ne ascoltano i primi ~10s con dissolvenza)
+                (it.audio ? '<audio class="single-audio" preload="none" src="' + esc(it.audio.src) + '" data-audio-duration="' + (it.audio.duration || 10) + '"></audio>' : '') +
                 '<div class="single-pair">' +
                   '<figure class="single-cover"><img src="' + esc(it.cover.src) + '" width="' + it.cover.w + '" height="' + it.cover.h + '" alt="' + esc(it.cover.alt) + '" decoding="async"></figure>' +
                   disc +
@@ -822,6 +825,90 @@
       var cleanupP = initPolaroids(pol);
       if (cleanupP) viewerCleanups.push(cleanupP);
     });
+    // spezzone della canzone al passaggio del cursore sul CD (es. Eva Bloo / INRI)
+    var cleanupS = initSinglesAudio(overlayContent);
+    if (cleanupS) viewerCleanups.push(cleanupS);
+  }
+
+  // Audio delle schede dei singoli (es. Eva Bloo / INRI): al passaggio del cursore sul CD parte
+  // un breve spezzone (10s, con dissolvenza in apertura e chiusura) della canzone; quando il
+  // cursore esce si ferma. Un solo brano alla volta. Solo su dispositivi con hover (mouse):
+  // su touch nessun suono. Se il browser blocca l'autoplay (prima interazione sulla pagina)
+  // il primo passaggio resta muto e i successivi funzionano.
+  function initSinglesAudio(root) {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return null;
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.single'));
+    var active = null;   // { card, audio, duration, timer, leaving }
+    var MAX_VOL = 0.55, FADE_IN = 0.35, FADE_OUT = 1.2, LEAVE_MS = 180;
+    function clearActive(pauseAudio) {
+      if (!active) return;
+      clearTimeout(active.timer);
+      if (active.audio) {
+        try { active.audio.pause(); active.audio.currentTime = 0; active.audio.volume = 0; } catch (e) {}
+      }
+      active = null;
+    }
+    function stop(immediate) {
+      if (!active) return;
+      if (immediate) { clearActive(true); return; }
+      var a = active;
+      active = null;
+      clearTimeout(a.timer);
+      var steps = 6, i = 0, startVol = a.audio.volume;
+      a.timer = setInterval(function () {
+        i++;
+        a.audio.volume = Math.max(0, startVol * (1 - i / steps));
+        if (i >= steps) {
+          clearInterval(a.timer);
+          try { a.audio.pause(); a.audio.currentTime = 0; } catch (e) {}
+        }
+      }, LEAVE_MS / steps);
+    }
+    function play(card) {
+      var audio = card.querySelector('.single-audio');
+      if (!audio) return;
+      if (active && active.card === card) return;
+      stop(true);
+      var duration = parseFloat(audio.getAttribute('data-audio-duration')) || 10;
+      audio.volume = 0;
+      try { audio.currentTime = 0; } catch (e) {}
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { clearActive(false); });
+      var st = { card: card, audio: audio, duration: duration, timer: 0 };
+      active = st;
+      var t0 = performance.now();
+      function tick(now) {
+        if (active !== st) return;
+        var t = audio.currentTime || 0;
+        var elapsed = (now - t0) / 1000;
+        // dissolvenza in apertura (primi 0,35s), volume pieno, dissolvenza in chiusura
+        // (ultimi 1,2s); lo spezzone si ferma a "duration" secondi
+        var v = MAX_VOL;
+        if (elapsed < FADE_IN) v = MAX_VOL * (elapsed / FADE_IN);
+        else if (t > duration - FADE_OUT) v = MAX_VOL * Math.max(0, (duration - t) / FADE_OUT);
+        audio.volume = Math.max(0, Math.min(1, v));
+        if (t >= duration) { clearActive(true); return; }
+        st.timer = requestAnimationFrame(tick);
+      }
+      st.timer = requestAnimationFrame(tick);
+    }
+    var handlers = [];
+    cards.forEach(function (card) {
+      if (!card.querySelector('.single-audio')) return;
+      var onEnter = function () { play(card); };
+      var onLeave = function () { if (active && active.card === card) stop(false); };
+      card.addEventListener('mouseenter', onEnter);
+      card.addEventListener('mouseleave', onLeave);
+      handlers.push([card, onEnter, onLeave]);
+    });
+    if (!handlers.length) return null;
+    return function cleanup() {
+      stop(true);
+      handlers.forEach(function (h) {
+        h[0].removeEventListener('mouseenter', h[1]);
+        h[0].removeEventListener('mouseleave', h[2]);
+      });
+    };
   }
 
   // Libretto: sfoglio a doppia pagina. state = numero di fogli girati (0 = copertina chiusa,

@@ -87,7 +87,11 @@ window.PORTFOLIO = {
                 "h": 1296,
                 "alt": "Cover of the single Corri Cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"
               },
-              "disc": null
+              "disc": null,
+              "audio": {
+                "src": "https://p.scdn.co/mp3-preview/d1cfd7eb5743c5bd576859f3cc41ae7934672d7f",
+                "duration": 10
+              }
             },
             {
               "n": "02",
@@ -99,7 +103,11 @@ window.PORTFOLIO = {
                 "h": 1286,
                 "alt": "Cover of the single Art Attack: blue artwork with four golden coins bearing four faces (a smiling one, a drooling one, a tongue-out one and a serious one), framed by a border of small symbols"
               },
-              "disc": null
+              "disc": null,
+              "audio": {
+                "src": "https://p.scdn.co/mp3-preview/72d7e7a0c30c764fb78e626937d374cc17b21553",
+                "duration": 10
+              }
             },
             {
               "n": "03",
@@ -111,7 +119,11 @@ window.PORTFOLIO = {
                 "h": 1288,
                 "alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"
               },
-              "disc": null
+              "disc": null,
+              "audio": {
+                "src": "https://p.scdn.co/mp3-preview/c4c63dc552cb3207974ca0e3f00ae093170789c1",
+                "duration": 10
+              }
             }
           ],
           "caption": "Graphics: Nic Paranoia\nArt direction: Ufficio Pupa"

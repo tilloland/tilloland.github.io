@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -113,11 +114,15 @@ PROJECTS = [
              # dei video"
              "caption": "Graphics: Nic Paranoia\nArt direction: Ufficio Pupa",
              "items": [
-                 {"id": "corri-cavalla", "title": "Corri Cavalla", "card": "Knight of Cups", "cover": "Cover/Corri cavalla.png",
+                 # 29/12: "quando l'utente passa con il cursore sopra i cd parte la traccia
+                 # della canzone ... te prendi solo uno spezzone": l'anteprima di 30 secondi
+                 # arriva da Spotify (audioPreview della pagina embed dell'album); se ne
+                 # ascoltano i primi 10 secondi al passaggio del cursore
+                 {"id": "corri-cavalla", "title": "Corri Cavalla", "card": "Knight of Cups", "spotify": "7MrFES0Ixm7zrn3PUmsWY8", "cover": "Cover/Corri cavalla.png",
                   "cover_alt": "Cover of the single Corri Cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"},
-                 {"id": "art-attack", "title": "Art Attack", "card": "Coins", "cover": "Cover/Art attack.png",
+                 {"id": "art-attack", "title": "Art Attack", "card": "Coins", "spotify": "1c5SeRoIgLzP12kcT7thZk", "cover": "Cover/Art attack.png",
                   "cover_alt": "Cover of the single Art Attack: blue artwork with four golden coins bearing four faces (a smiling one, a drooling one, a tongue-out one and a serious one), framed by a border of small symbols"},
-                 {"id": "dio-noodo", "title": "Dio Noodo", "card": "King of Swords", "cover": "Cover/Dio noodo.png",
+                 {"id": "dio-noodo", "title": "Dio Noodo", "card": "King of Swords", "spotify": "1NaYiOVfN4Vkvjx37QxH64", "cover": "Cover/Dio noodo.png",
                   "cover_alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"},
              ]},
             {"kind": "clip", "id": "corri-cavalla", "num": "01", "title": "Corri Cavalla",
@@ -756,6 +761,33 @@ def collect_images(base: Path, dirs, exclude, skip_dirs=None):
     return unique
 
 
+_spotify_cache = {}
+
+
+def spotify_preview(album_id):
+    """Anteprima MP3 di 30s della traccia dell'album (dalla pagina embed pubblica di Spotify).
+    Se la rete non è disponibile o la pagina cambia, restituisce None (il sito funziona lo
+    stesso, senza audio al passaggio del cursore)."""
+    if not album_id:
+        return None
+    if album_id in _spotify_cache:
+        return _spotify_cache[album_id]
+    url = None
+    try:
+        req = urllib.request.Request("https://open.spotify.com/embed/album/" + album_id,
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            html = r.read().decode("utf-8", "replace")
+        m = re.search(r'audioPreview":\{"format":"MP3_96","url":"(https://p\.scdn\.co/[^"]+)"', html)
+        url = m.group(1) if m else None
+    except Exception as e:
+        print(f"  ! anteprima Spotify non disponibile per {album_id}: {e}")
+    if not url:
+        print(f"  ! nessuna anteprima Spotify trovata per {album_id}")
+    _spotify_cache[album_id] = url
+    return url
+
+
 def order_first(files, first):
     """Mette per primo il file indicato (per nome), lasciando le altre nello stesso ordine."""
     if not first:
@@ -1217,9 +1249,11 @@ def build():
                         iid = it.get("id") or "single"
                         cj = next(j for j in jobs if j["kind"] == "feature" and j["slug"] == slug and j.get("fid") == f"blk-{iid}" and j["part"] == "cover")
                         dj = next((j for j in jobs if j["kind"] == "feature" and j["slug"] == slug and j.get("fid") == f"blk-{iid}" and j["part"] == "disc"), None)
+                        prev = spotify_preview(it.get("spotify")) if it.get("spotify") else None
                         its.append({"n": f"{k:02d}", "title": it["title"], "card": it.get("card") or None,
                                     "cover": {"src": f"assets/img/{slug}/{cj['dst'].name}", "w": cj["w"], "h": cj["h"], "alt": it.get("cover_alt") or ""},
-                                    "disc": ({"src": f"assets/img/{slug}/{dj['dst'].name}", "w": dj["w"], "h": dj["h"], "alt": it.get("disc_alt") or ""} if dj else None)})
+                                    "disc": ({"src": f"assets/img/{slug}/{dj['dst'].name}", "w": dj["w"], "h": dj["h"], "alt": it.get("disc_alt") or ""} if dj else None),
+                                    "audio": ({"src": prev, "duration": 10} if prev else None)})
                     item["items"] = its
                     item["caption"] = blk.get("caption") or None
                 elif bk in ("clip", "loops", "gallery", "polaroids"):
