@@ -125,70 +125,7 @@ window.PORTFOLIO = {
             "title": "Eva Bloo - CORRI CAVALLA",
             "caption": "“Corri Cavalla” Music Video, directed and edited by Icymira"
           },
-          "gallery": {
-            "images": [
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-01.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 1"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-02.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 2"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-03.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 3"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-04.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 4"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-05.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 5"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-06.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 6"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-07.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 7"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-08.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 8"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-09.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 9"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-10.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Corri Cavalla, image 10"
-              }
-            ]
-          }
+          "gallery": null
         },
         {
           "kind": "loops",
@@ -197,22 +134,7 @@ window.PORTFOLIO = {
           "title": "Art Attack",
           "text": "Performance as compulsion. The track speaks of the permanent dissatisfaction of a hyperconnected life and of the failed effort to appear as one wishes to be seen. Three visuals for social media translate it into games, abundance and the fear of missing out. Built as seamless loops, they offer no way out.",
           "youtube": null,
-          "gallery": {
-            "images": [
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-art-attack-01.jpg",
-                "w": 495,
-                "h": 743,
-                "alt": "INRI — Art Attack, image 1"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-art-attack-02.jpg",
-                "w": 627,
-                "h": 940,
-                "alt": "INRI — Art Attack, image 2"
-              }
-            ]
-          },
+          "gallery": null,
           "caption": "Visuals, directed and edited by Icymira",
           "loops": [
             {
@@ -249,88 +171,7 @@ window.PORTFOLIO = {
             "title": "Eva Bloo - DIO NOODO",
             "caption": "“Dio Noodo” Music Video, directed by Simone Peluso"
           },
-          "gallery": {
-            "images": [
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-01.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Dio Noodo, image 1"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-02.jpg",
-                "w": 1192,
-                "h": 1800,
-                "alt": "INRI — Dio Noodo, image 2"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-03.jpg",
-                "w": 1800,
-                "h": 1192,
-                "alt": "INRI — Dio Noodo, image 3"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-04.jpg",
-                "w": 1193,
-                "h": 1800,
-                "alt": "INRI — Dio Noodo, image 4"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-05.jpg",
-                "w": 1800,
-                "h": 1191,
-                "alt": "INRI — Dio Noodo, image 5"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-06.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Dio Noodo, image 6"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-07.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Dio Noodo, image 7"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-08.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Dio Noodo, image 8"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-09.jpg",
-                "w": 1800,
-                "h": 1192,
-                "alt": "INRI — Dio Noodo, image 9"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-10.jpg",
-                "w": 1193,
-                "h": 1800,
-                "alt": "INRI — Dio Noodo, image 10"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-11.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Dio Noodo, image 11"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-12.jpg",
-                "w": 1800,
-                "h": 1193,
-                "alt": "INRI — Dio Noodo, image 12"
-              },
-              {
-                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-13.jpg",
-                "w": 1193,
-                "h": 1800,
-                "alt": "INRI — Dio Noodo, image 13"
-              }
-            ]
-          }
+          "gallery": null
         },
         {
           "kind": "polaroids",

@@ -119,8 +119,9 @@ PROJECTS = [
             # Music Video, directed by Icymira"
             "youtube": {"id": "Uyc3dqAYiao", "title": "Eva Bloo - CORRI CAVALLA",
                         # 28/12: "sotto corri cavalla il video alla scritta aggiungi directed and edited"
-                        "caption": "“Corri Cavalla” Music Video, directed and edited by Icymira"},
-             "gallery": {"id": "shooting-corri-cavalla", "dirs": ["02_Corri Cavalla/Shooting"]}},
+                        "caption": "“Corri Cavalla” Music Video, directed and edited by Icymira"}},
+             # 29/12: "togli dalla sezione corricavalla, art attack, dio noodo le immagino" →
+             # via il visore delle foto di scena (02_Corri Cavalla/Shooting)
             {"kind": "loops", "id": "art-attack", "num": "02", "title": "Art Attack",
              "text": "Performance as compulsion. The track speaks of the permanent dissatisfaction of a hyperconnected life and of the failed effort to appear as one wishes to be seen. Three visuals for social media translate it into games, abundance and the fear of missing out. Built as seamless loops, they offer no way out.",
              # 28/12: "sotto i video di art attack scrivi Visuals, directed and edited by Icymira"
@@ -132,14 +133,14 @@ PROJECTS = [
                   "alt": "Art Attack — loop video: a hand picking rice, peas and carrots from a bowl, like a cooking video game"},
                  {"src": "03_Art Attack/Video Visual/evabloo - artattack_teaser_def.mov", "bitrate": 3000, "poster_time": 1.0,
                   "alt": "Art Attack — loop video teaser: a pink-tinted close-up of a leg and a screen in the dark"},
-             ],
-             "gallery": {"id": "shooting-art-attack", "dirs": ["03_Art Attack/Shooting"]}},
+             ]},
+             # 29/12: via il visore delle foto di scena (03_Art Attack/Shooting)
             {"kind": "clip", "id": "dio-noodo", "num": "03", "title": "Dio Noodo",
              "text": "Nudity as total exposure. Born from a road accident and described by Eva Bloo as her manifesto, the song draws a parallel with the Passion of Christ: a love that wins by losing, needs no embellishment and is not afraid to look ridiculous. The music video was shot entirely on 35mm film.",
              # 27/12: "per dio noodo inserisci il video di questo link: https://youtu.be/DXnO9eKufzo…"
              "youtube": {"id": "DXnO9eKufzo", "title": "Eva Bloo - DIO NOODO",
-                         "caption": "“Dio Noodo” Music Video, directed by Simone Peluso"},
-             "gallery": {"id": "shooting-dio-noodo", "dirs": ["04_Dio Noodo/Shooting"]}},
+                         "caption": "“Dio Noodo” Music Video, directed by Simone Peluso"}},
+             # 29/12: via il visore delle foto di scena (04_Dio Noodo/Shooting)
             {"kind": "polaroids", "id": "behind-the-scenes", "title": "Behind the Scenes",
              "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
              "dirs": ["04_Dio Noodo/Polaroid"]},
