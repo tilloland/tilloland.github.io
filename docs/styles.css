@@ -950,9 +950,10 @@ button {
 .project-top .project-top-image {
   justify-self: center;
   /* 28/12: "immagine iniziale eccessivamente grande, rimpicciolisci" (3/4 del carosello di
-     pupa.mp3) → "e rimpicciolire ancora" (0,6): 374×467 a 1835 (prima 468×584, all'inizio
-     624×779), 404×504 a 1376 */
-  width: min(100%, calc((100vh - 96px) * 1082 / 1350 * 0.6));
+     pupa.mp3) → "e rimpicciolire ancora" (0,6) → 29/12: "ingrandisci immagine all'inizio",
+     ora che è orizzontale (3:2): larghezza piena del carosello di pupa.mp3, 838×555 a
+     1720×1142 (prima 503×333), 624×413 a 1835, 674×446 a 1376 */
+  width: min(100%, calc((100vh - 96px) * 1082 / 1350));
   max-width: 100%;
   /* 28/12: "immagine iniziale da abbassare": via l'alzamento negativo di pupa.mp3 → "inizia
      al livello della parola inri, quindi dove inizia la parola inizia l'immagine": la foto
