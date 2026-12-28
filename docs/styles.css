@@ -2368,10 +2368,11 @@ button {
 
 /* didascalia sotto i video in loop (es. Art Attack): stesso stile di .video-caption (quella
    dei videoclip di Corri Cavalla e Dio Noodo), a filo sinistro della fila; 29/12: "abbassa
-   leggermente i crediti dal contenuto sotto cui sono posti" → 18px sotto (14 su mobile) */
+   leggermente i crediti dal contenuto sotto cui sono posti" (18px) → "abbassa ancora i
+   crediti": 30px sotto a 1720/1835 (20 su mobile) */
 .inri-loops-caption {
   width: auto;
-  margin: clamp(14px, 1.2vw, 18px) 0 0;
+  margin: clamp(20px, 1.8vw, 30px) 0 0;
 }
 
 /* crediti sotto i video (29/12: "una voce per riga, allineato al bordo sinistro del video"):
@@ -2387,9 +2388,9 @@ button {
    della copertina, 10px sotto */
 .inri-credits-caption {
   width: auto;
-  /* 29/12: "abbassa leggermente i crediti dal contenuto sotto cui sono posti": 10 → 18px
-     (14 su mobile), come i crediti sotto i video */
-  margin: clamp(14px, 1.2vw, 18px) 0 0;
+  /* 29/12: "abbassa leggermente i crediti dal contenuto sotto cui sono posti": 10 → 18px →
+     "abbassa ancora i crediti": 30px a 1720/1835 (20 su mobile), come i crediti sotto i video */
+  margin: clamp(20px, 1.8vw, 30px) 0 0;
   white-space: pre-line;
   text-align: left;
 }
@@ -2397,7 +2398,7 @@ button {
 /* crediti sotto i videoclip (Corri Cavalla, Dio Noodo): stesso abbassamento (18px, 14 su
    mobile) */
 .inri-clip .video-caption {
-  margin-top: clamp(14px, 1.2vw, 18px);
+  margin-top: clamp(20px, 1.8vw, 30px);
 }
 
 /* 29/12: "la scritta va leggermente ingrandita": crediti di INRI (sotto i video, i singoli e

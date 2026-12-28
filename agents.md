@@ -483,3 +483,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: tolta una polaroid (Polaroid2.jpg, ragazza sul muretto), restano 12 | `build_assets.py` blocco `polaroids`: `"exclude": ["04_Dio Noodo/Polaroid/Polaroid2.jpg"]`; `behind-the-scenes-01…12.png`. `progetti.js?v=127` |
 | 2026-12-29 | Eva Bloo / INRI: crediti leggermente più in basso rispetto al contenuto | margine sopra dei crediti (video, loop, singoli, copertina EP) da 10 a clamp(14px, 1.2vw, 18px). `styles.css?v=213` |
 | 2026-12-29 | Eva Bloo / INRI: crediti leggermente più grandi | font-size 12 → 13px per i crediti INRI (video, loop, singoli, copertina EP). `styles.css?v=214` |
+| 2026-12-29 | Eva Bloo / INRI: crediti ancora più in basso | margine sopra crediti `clamp(20px, 1.8vw, 30px)` (30 / 25 / 20). `styles.css?v=215` |
