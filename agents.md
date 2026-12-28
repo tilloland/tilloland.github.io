@@ -478,3 +478,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: immagine iniziale ingrandita (orizzontale) | `.project-top-image` width `min(100%, calc((100vh - 96px) * 1082 / 1350))` → 838×555 a 1720, 624×413 a 1835, 674×446 a 1376. `styles.css?v=207` |
 | 2026-12-29 | Eva Bloo / INRI: tolto il video di Geppetto (torna segnaposto) + foto iniziale abbassata di 24px | Blocco `grid` `venice`: `"Geppetto"` di nuovo segnaposto, via `visual-venice-1.*`; `.project-top-image` `margin: clamp(12px, 1.4vw, 24px) 0 0`. `progetti.js?v=124`, `styles.css?v=208` |
 | 2026-12-29 | Eva Bloo / INRI: cover dell'album ancora più piccola | `.inri-epcover` width `min(100%, calc((100vh - 96px) * 0.6))` → 628 a 1720, 467 a 1835, 505 a 1376. `styles.css?v=209` |
+| 2026-12-29 | Eva Bloo / INRI: ombra sotto la cover dell'EP | `.inri-epcover img` box-shadow `0 18px 36px rgba(0,0,0,.18), 0 4px 10px rgba(0,0,0,.12)`. `styles.css?v=210` |
