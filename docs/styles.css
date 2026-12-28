@@ -2367,10 +2367,11 @@ button {
 }
 
 /* didascalia sotto i video in loop (es. Art Attack): stesso stile di .video-caption (quella
-   dei videoclip di Corri Cavalla e Dio Noodo), a filo sinistro della fila */
+   dei videoclip di Corri Cavalla e Dio Noodo), a filo sinistro della fila; 29/12: "abbassa
+   leggermente i crediti dal contenuto sotto cui sono posti" → 18px sotto (14 su mobile) */
 .inri-loops-caption {
   width: auto;
-  margin: 10px 0 0;
+  margin: clamp(14px, 1.2vw, 18px) 0 0;
 }
 
 /* crediti sotto i video (29/12: "una voce per riga, allineato al bordo sinistro del video"):
@@ -2386,9 +2387,17 @@ button {
    della copertina, 10px sotto */
 .inri-credits-caption {
   width: auto;
-  margin: 10px 0 0;
+  /* 29/12: "abbassa leggermente i crediti dal contenuto sotto cui sono posti": 10 → 18px
+     (14 su mobile), come i crediti sotto i video */
+  margin: clamp(14px, 1.2vw, 18px) 0 0;
   white-space: pre-line;
   text-align: left;
+}
+
+/* crediti sotto i videoclip (Corri Cavalla, Dio Noodo): stesso abbassamento (18px, 14 su
+   mobile) */
+.inri-clip .video-caption {
+  margin-top: clamp(14px, 1.2vw, 18px);
 }
 
 /* --- 03 Art Attack: tre video in loop affiancati (muti, partenza automatica) --- */
