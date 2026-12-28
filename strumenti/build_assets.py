@@ -29,6 +29,7 @@ BIN = ROOT / "strumenti" / "bin" / "ottimizza"
 VIDEO_BIN = ROOT / "strumenti" / "bin" / "video-web"
 POLAROID_BIN = ROOT / "strumenti" / "bin" / "polaroid-cutout"
 POLAROID_MAX = 1400
+AUDIO_BIN = ROOT / "strumenti" / "bin" / "audio-clip"
 VIDEO_MAX_W = 1920
 VIDEO_MAX_H = 1080
 VIDEO_AUDIO_KBPS = 128
@@ -289,6 +290,11 @@ PROJECTS = [
                 "disc": "PU PA CD copia.png",  # CD, PNG 4000×4000 con trasparenza attorno al disco
                 "cover_alt": "Cover of the single pu pa: two young women with long blonde hair, one wearing black glasses, with the words pu and pa written in red on their lips",
                 "disc_alt": "CD of the single pu pa: a white disc printed with a circular scale, the words pu and pa in red and the centre hole",
+                # 29/12: "fai la stessa cosa per i cd di pupa.mp3, ora ti mando dei video con
+                # audio e quando l'utente passa sul cursore sui cd parte questo audio (non
+                # guardare la parte di video). il primo è per la canzone pu pa" → dal video
+                # pupa.mov si estrae solo l'audio (primi 10s) in single-pu-pa-audio.m4a
+                "audio": {"src": "pupa.mov", "start": 0, "duration": 10},
             },
             {
                 "id": "baby-looney-tunes",
@@ -300,6 +306,9 @@ PROJECTS = [
                 "disc": "cd pupa giallo copia.png",  # CD giallo, PNG 4000×4000 con trasparenza
                 "cover_alt": "Cover of the single Baby Looney Tunes: two young women in fur coats on a cracked concrete rooftop, one holding a stereo above her head and the other with a football at her feet, with the words Baby Looney Tunes and 002 in yellow",
                 "disc_alt": "CD of the single Baby Looney Tunes: a yellow disc printed with a photograph of a woman in a fur coat sitting on steps in front of a concrete building, with the words Baby Looney Tunes and 002 in black",
+                # 29/12: "per baby looney tunes, prendi l'audio da 15 secondi in poi" (video
+                # Baby videoclip IG.mp4 in 04_Baby Looney Tunes) → audio 15–25s
+                "audio": {"src": "Baby videoclip IG copia.mp4", "start": 15, "duration": 10},
             },
             {
                 "id": "renzo-piano",
@@ -726,6 +735,16 @@ def ensure_polaroid_binary():
     subprocess.run(["swiftc", "-O", str(src), "-o", str(POLAROID_BIN)], check=True)
 
 
+def ensure_audio_binary():
+    src = ROOT / "strumenti" / "audio_clip.swift"
+    # ricompila se il binario manca o se il sorgente è più recente
+    if AUDIO_BIN.exists() and (not src.exists() or AUDIO_BIN.stat().st_mtime >= src.stat().st_mtime):
+        return
+    AUDIO_BIN.parent.mkdir(parents=True, exist_ok=True)
+    print("Compilo il tool audio…")
+    subprocess.run(["swiftc", "-O", str(src), "-o", str(AUDIO_BIN)], check=True)
+
+
 def sips_dims(path: Path):
     out = subprocess.run(
         ["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(path)],
@@ -810,6 +829,7 @@ def build():
     ensure_binary()
     ensure_video_binary()
     ensure_polaroid_binary()
+    ensure_audio_binary()
     if not SRC.exists():
         sys.exit(f"Cartella non trovata: {SRC}")
     # Costruiamo in una cartella temporanea e poi la scambiamo con quella del sito:
@@ -877,6 +897,18 @@ def build():
             jobs.append({"kind": "feature", "part": "disc", "slug": slug, "fid": fid, "src": fbase / feat["disc"],
                          "dst": tmp / slug / f"single-{fid}-cd.png", "w": 0, "h": 0,
                          "keep_png": True, "max_png": COVER_MAX})
+            # "audio" del feature (es. pupa.mp3 → spezzone della canzone al passaggio del
+            # cursore sul CD): si estrae solo l'audio del video (M4A/AAC), ritagliato
+            if feat.get("audio"):
+                acfg = feat["audio"]
+                asrc = fbase / acfg["src"]
+                if not asrc.exists():
+                    sys.exit(f"Video audio feature non trovato: {asrc}")
+                jobs.append({"kind": "audio", "slug": slug, "fid": fid, "src": asrc,
+                             "dst": tmp / slug / f"single-{fid}-audio.m4a",
+                             "start": float(acfg.get("start") or 0),
+                             "duration": float(acfg.get("duration") or 10),
+                             "w": 0, "h": 0})
         # "songs" del progetto (es. Eva Bloo / INRI → una sezione per canzone): la cover
         # diventa un JPG (song-<id>-cover.jpg) e gli eventuali video visual diventano MP4 H.264
         # + poster come i video della sezione Video (video-song-<id>-<n>.mp4)
@@ -1115,6 +1147,15 @@ def build():
             vparts = vres.stdout.strip().split()
             w, h, vdur = int(vparts[0]), int(vparts[1]), float(vparts[2])
             job["duration"] = vdur
+        elif job["kind"] == "audio":
+            # estrae l'audio del video e ne ritaglia lo spezzone (M4A/AAC, senza video)
+            cmd = [str(AUDIO_BIN), str(job["src"]), str(job["dst"]),
+                   str(job.get("start", 0)), str(job.get("duration", 10))]
+            ares = subprocess.run(cmd, capture_output=True, text=True)
+            if ares.returncode != 0:
+                raise RuntimeError(f"Estrazione audio fallita: {job['src']}\n{ares.stderr}")
+            job["clip_duration"] = float(ares.stdout.strip().split()[0])
+            w, h = 0, 0
         else:
             max_dim = PANORAMA_MAX if ratio > PANORAMA_RATIO else GALLERY_MAX
             w, h = optimize(job["src"], job["dst"], max_dim, GALLERY_QUALITY, crop)
@@ -1190,12 +1231,15 @@ def build():
             def feature_item(part, alt):
                 j = fj[part]
                 return {"src": f"assets/img/{slug}/{j['dst'].name}", "w": j["w"], "h": j["h"], "alt": alt}
+            aj = next((j for j in jobs if j["kind"] == "audio" and j["slug"] == slug and j.get("fid") == fid), None)
             features_out.append({
                 "type": feat.get("type") or "single",
                 "title": feat.get("title") or None,
                 "count": feat.get("count") or None,
                 "cover": feature_item("cover", feat["cover_alt"]),
                 "disc": feature_item("disc", feat["disc_alt"]),
+                "audio": ({"src": f"assets/img/{slug}/{aj['dst'].name}",
+                           "duration": round(aj.get("clip_duration") or 10, 2)} if aj else None),
             })
         carousel_out = None
         if p.get("_carousel"):

@@ -441,6 +441,10 @@ window.PORTFOLIO = {
             "w": 1800,
             "h": 1800,
             "alt": "CD of the single pu pa: a white disc printed with a circular scale, the words pu and pa in red and the centre hole"
+          },
+          "audio": {
+            "src": "assets/img/pupa/single-pu-pa-audio.m4a",
+            "duration": 10.0
           }
         },
         {
@@ -458,6 +462,10 @@ window.PORTFOLIO = {
             "w": 1800,
             "h": 1800,
             "alt": "CD of the single Baby Looney Tunes: a yellow disc printed with a photograph of a woman in a fur coat sitting on steps in front of a concrete building, with the words Baby Looney Tunes and 002 in black"
+          },
+          "audio": {
+            "src": "assets/img/pupa/single-baby-looney-tunes-audio.m4a",
+            "duration": 10.0
           }
         },
         {
@@ -475,7 +483,8 @@ window.PORTFOLIO = {
             "w": 1800,
             "h": 1800,
             "alt": "CD of the single Renzo Piano: a blue disc printed with a photograph of a skyscraper, with the words renzo piano in black"
-          }
+          },
+          "audio": null
         },
         {
           "type": "pupa-single",
@@ -492,7 +501,8 @@ window.PORTFOLIO = {
             "w": 1800,
             "h": 1800,
             "alt": "CD of the single Colpetti: a disc printed with a black-and-white collage of the two women with a keyboard and a laptop, graffiti writing and blue lettering around the edge"
-          }
+          },
+          "audio": null
         }
       ],
       "songs": null,

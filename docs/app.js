@@ -214,6 +214,8 @@
           (f.count ? '<span class="section-count" aria-hidden="true">' + esc(f.count) + '</span>' : '') +
         '</header>' +
         '<div class="single" data-single tabindex="0" role="group" aria-label="' + esc(title || 'Single') + ': cover and CD. Hover to roll out the CD">' +
+          // 29/12: spezzone della canzone al passaggio del cursore sul CD (es. pupa.mp3 → Pu Pa)
+          (f.audio ? '<audio class="single-audio" preload="none" src="' + esc(f.audio.src) + '" data-audio-duration="' + (f.audio.duration || 10) + '"></audio>' : '') +
           '<div class="single-pair">' +
             '<figure class="single-cover">' +
               '<img src="' + esc(f.cover.src) + '" width="' + f.cover.w + '" height="' + f.cover.h + '" alt="' + esc(f.cover.alt) + '" decoding="async">' +
