@@ -329,13 +329,7 @@ window.PORTFOLIO = {
             {
               "name": "Geppetto",
               "image": null,
-              "video": {
-                "src": "assets/img/eva-bloo-inri/visual-venice-1.mp4",
-                "poster": "assets/img/eva-bloo-inri/visual-venice-1-poster.jpg?v=9251e061",
-                "w": 640,
-                "h": 368,
-                "alt": "Geppetto — visual: a yellow-green tinted film with figures on a cobbled street, a mask-like face among leaves and a woman looking up at the sky"
-              }
+              "video": null
             },
             {
               "name": "Mezza Grezza",

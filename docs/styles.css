@@ -956,9 +956,9 @@ button {
   width: min(100%, calc((100vh - 96px) * 1082 / 1350));
   max-width: 100%;
   /* 28/12: "immagine iniziale da abbassare": via l'alzamento negativo di pupa.mp3 → "inizia
-     al livello della parola inri, quindi dove inizia la parola inizia l'immagine": la foto
-     parte esattamente all'altezza del titolo INRI (stesso top, nessun margine in più) */
-  margin: 0;
+     al livello della parola inri" (stesso top) → 29/12: "abbassa un po' la foto all'inizio":
+     24px sotto il titolo a 1720/1835 (19 a 1376) */
+  margin: clamp(12px, 1.4vw, 24px) 0 0;
 }
 
 /* 29/12: "no l'immagine all'inizio lasciala orizzontale" → la foto in cima (001619490014,
