@@ -126,7 +126,8 @@ window.PORTFOLIO = {
             "title": "Eva Bloo - CORRI CAVALLA",
             "caption": "Directed & edited by: Mario Tedesco\nCreative direction: Ufficio Pupa\nDOP: Whoslazza\nSet photography: Martina Bonora\nSet design & styling: Ufficio Pupa\nStarring: Eva Bellò, Cecilia Bounous, Nice Benelli, Chiara Borri, Sara Bellò, Anna Marrocchesi Marzi"
           },
-          "gallery": null
+          "gallery": null,
+          "polaroids": null
         },
         {
           "kind": "loops",
@@ -172,88 +173,83 @@ window.PORTFOLIO = {
             "title": "Eva Bloo - DIO NOODO",
             "caption": "Directed by: Simone Peluso\nDOP: Alessandro Ressia\nProduction: borotalco.tv\nStyling & set photography: Ufficio Pupa\nMUA: Sara Salvestrel\nColor: Alberto Bandini\nGraphics: Marina De Iuliis\nStarring: Eva Bellò, Isabel Favaretto, Irene Fedrigo, Letizia Salvati"
           },
-          "gallery": null
-        },
-        {
-          "kind": "polaroids",
-          "id": "behind-the-scenes",
-          "num": null,
-          "title": "Behind the Scenes",
-          "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
-          "images": [
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-01.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 1"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-02.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 2"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-03.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 3"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-04.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 4"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-05.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 5"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-06.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 6"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-07.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 7"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-08.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 8"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-09.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 9"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-10.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 10"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-11.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 11"
-            },
-            {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-12.png",
-              "w": 1177,
-              "h": 1400,
-              "alt": "INRI — Behind the Scenes, image 12"
-            }
-          ]
+          "gallery": null,
+          "polaroids": {
+            "images": [
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-01.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 1"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-02.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 2"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-03.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 3"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-04.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 4"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-05.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 5"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-06.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 6"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-07.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 7"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-08.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 8"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-09.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 9"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-10.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 10"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-11.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 11"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/behind-the-scenes-12.png",
+                "w": 1177,
+                "h": 1400,
+                "alt": "INRI — Behind the Scenes, image 12"
+              }
+            ]
+          }
         },
         {
           "kind": "cover",
@@ -353,44 +349,8 @@ window.PORTFOLIO = {
                 "alt": "INRI — visual: a blue-tinted film with hands reaching towards the sky and Eva Bloo looking up"
               }
             }
-          ]
-        },
-        {
-          "kind": "credits",
-          "id": "credits",
-          "num": null,
-          "title": "Credits",
-          "text": null,
-          "credits": [
-            {
-              "role": "Art Direction",
-              "name": "Pupa Office"
-            },
-            {
-              "role": "Graphics and cards",
-              "name": "Nic Paranoia"
-            },
-            {
-              "role": "Set design and styling",
-              "name": "Pupa Office"
-            },
-            {
-              "role": "Photography",
-              "name": "Martina Bonora"
-            },
-            {
-              "role": "Video, Corri Cavalla",
-              "name": "Icymira"
-            },
-            {
-              "role": "Video, Art Attack",
-              "name": "Icymira"
-            },
-            {
-              "role": "Video, Dio Noodo",
-              "name": "Simone Peluso"
-            }
-          ]
+          ],
+          "caption": "Directed & edited by: Ufficio Pupa"
         }
       ],
       "topImage": {

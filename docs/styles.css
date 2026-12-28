@@ -2362,7 +2362,9 @@ button {
 
 .inri-clip + .viewer,
 .inri-loops + .viewer,
-.inri-loops-caption + .viewer {
+.inri-loops-caption + .viewer,
+/* 29/12: polaroid dentro 03 Dio Noodo, sotto il video e i suoi crediti (112px a 1835) */
+.inri-clip + .inri-polaroids {
   margin-top: clamp(64px, 7.2vw, 112px);
 }
 

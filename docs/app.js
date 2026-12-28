@@ -246,6 +246,28 @@
     );
   }
 
+  // Pila di polaroid (prima sezione "Behind the Scenes", da 29/12 dentro 03 Dio Noodo):
+  // all'inizio se ne vede 1, ogni clic ne aggiunge una sopra ruotata di poco, contatore sotto.
+  function polaroidsHTML(images, label) {
+    return (
+      '<div class="inri-polaroids" data-polaroids tabindex="0" role="button" aria-label="' + esc((label || 'Polaroids') + ': click to add the next one on top') + '">' +
+        '<div class="inri-polaroid-pile">' +
+          images.map(function (im, i) {
+            return (
+              '<figure class="inri-polaroid' + (i === 0 ? ' is-shown' : '') + '" data-polaroid>' +
+                '<img src="' + esc(im.src) + '" width="' + im.w + '" height="' + im.h + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async">' +
+              '</figure>'
+            );
+          }).join('') +
+        '</div>' +
+        // 28/12: "togli la scritta sotto le polaroid 'click to...'" → resta solo il contatore
+        '<div class="viewer-meta inri-polaroid-meta">' +
+          '<p class="viewer-count" data-polaroid-count aria-live="polite">01 / ' + pad2(images.length) + '</p>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function renderBlocks(blocks) {
     if (!blocks || !blocks.length) return '';
     return blocks.map(function (b) {
@@ -287,7 +309,9 @@
                 (yt.caption ? '<figcaption class="video-caption">' + esc(yt.caption) + '</figcaption>' : '') +
               '</figure>'
             : '') +
-          (b.gallery && b.gallery.images && b.gallery.images.length ? viewerHTML(b.gallery.images, false, (b.title || 'Images')) : '');
+          (b.gallery && b.gallery.images && b.gallery.images.length ? viewerHTML(b.gallery.images, false, (b.title || 'Images')) : '') +
+          // polaroid dentro la sezione (es. 03 Dio Noodo): sotto il video e i suoi crediti
+          (b.polaroids && b.polaroids.images && b.polaroids.images.length ? polaroidsHTML(b.polaroids.images, 'Polaroids') : '');
       } else if (b.kind === 'loops') {
         inner =
           (b.loops && b.loops.length
@@ -307,22 +331,7 @@
             : '') +
           (b.gallery && b.gallery.images && b.gallery.images.length ? viewerHTML(b.gallery.images, false, (b.title || 'Images')) : '');
       } else if (b.kind === 'polaroids' && b.images && b.images.length) {
-        inner =
-          '<div class="inri-polaroids" data-polaroids tabindex="0" role="button" aria-label="Polaroids: click to add the next one on top">' +
-            '<div class="inri-polaroid-pile">' +
-              b.images.map(function (im, i) {
-                return (
-                  '<figure class="inri-polaroid' + (i === 0 ? ' is-shown' : '') + '" data-polaroid>' +
-                    '<img src="' + esc(im.src) + '" width="' + im.w + '" height="' + im.h + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async">' +
-                  '</figure>'
-                );
-              }).join('') +
-            '</div>' +
-            // 28/12: "togli la scritta sotto le polaroid 'click to...'" → resta solo il contatore
-            '<div class="viewer-meta inri-polaroid-meta">' +
-              '<p class="viewer-count" data-polaroid-count aria-live="polite">01 / ' + pad2(b.images.length) + '</p>' +
-            '</div>' +
-          '</div>';
+        inner = polaroidsHTML(b.images, 'Polaroids');
       } else if (b.kind === 'gallery') {
         if (b.images && b.images.length) {
           inner = viewerHTML(b.images, false, (b.title || 'Images'));
@@ -358,7 +367,9 @@
               '<figcaption class="inri-grid-name">' + esc(it.name) + '</figcaption>' +
             '</figure>'
           );
-        }).join('') + '</div>';
+        }).join('') + '</div>' +
+          // crediti della sezione Visuals (29/12: "Directed & edited by: Ufficio Pupa")
+          (b.caption ? '<p class="video-caption inri-credits-caption">' + esc(b.caption) + '</p>' : '');
       } else if (b.kind === 'credits' && b.credits) {
         inner = '<dl class="inri-credits">' + b.credits.map(function (c) {
           return '<div class="inri-credit"><dt>' + esc(c.role) + '</dt><dd>' + esc(c.name) + '</dd></div>';

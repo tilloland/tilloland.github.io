@@ -165,14 +165,14 @@ PROJECTS = [
                                     "MUA: Sara Salvestrel\n"
                                     "Color: Alberto Bandini\n"
                                     "Graphics: Marina De Iuliis\n"
-                                    "Starring: Eva Bellò, Isabel Favaretto, Irene Fedrigo, Letizia Salvati"}},
+                                    "Starring: Eva Bellò, Isabel Favaretto, Irene Fedrigo, Letizia Salvati"},
              # 29/12: via il visore delle foto di scena (04_Dio Noodo/Shooting)
-            {"kind": "polaroids", "id": "behind-the-scenes", "title": "Behind the Scenes",
-             "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
-             # 29/12: "togli dalle polaroid questa immagine, le altre lasciale tutte" → via
-             # Polaroid2.jpg (ragazza col maglione a righe seduta sul muretto); restano 12
-             "dirs": ["04_Dio Noodo/Polaroid"],
-             "exclude": ["04_Dio Noodo/Polaroid/Polaroid2.jpg"]},
+             # 29/12: "elimina questa sezione [Behind the Scenes], le polaroid verranno poste
+             # nella sezione di dio noodo" → la pila delle polaroid (senza più il titolo e il
+             # testo della vecchia sezione) passa dentro la sezione 03 Dio Noodo; sempre via
+             # Polaroid2.jpg (restano 12)
+             "polaroids": {"id": "behind-the-scenes", "dirs": ["04_Dio Noodo/Polaroid"],
+                           "exclude": ["04_Dio Noodo/Polaroid/Polaroid2.jpg"]}},
             {"kind": "cover", "id": "inri", "title": "INRI",
              "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
              "image": "02.JPG",
@@ -189,7 +189,9 @@ PROJECTS = [
              # primo (poi le altre in ordine naturale: 007, 022, 024, 025, 026)
              "dirs": ["05_INRI/Shooting"], "first": "001621680010.jpg"},
             # 29/12: "al posto di venice, l'ultima sezione la chiamiamo visuals" → titolo "Visuals"
+            # 29/12: "aggiungi i crediti per i visula: Directed & edited by: Ufficio Pupa"
             {"kind": "grid", "id": "venice", "title": "Visuals",
+             "caption": "Directed & edited by: Ufficio Pupa",
              "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
              # 29/12: "nella cartella inri vedi la cartella visual, il file all'interno è il
              # video visual di inri da inserire nella sezione venice" → il video va nella cella
@@ -203,16 +205,6 @@ PROJECTS = [
                         "video": {"src": "05_INRI/Video Visual/inri copia.mov", "bitrate": 2500, "poster_time": 1.0,
                                   "no_audio": True,
                                   "alt": "INRI — visual: a blue-tinted film with hands reaching towards the sky and Eva Bloo looking up"}}]},
-            {"kind": "credits", "id": "credits", "title": "Credits",
-             "credits": [
-                 ["Art Direction", "Pupa Office"],
-                 ["Graphics and cards", "Nic Paranoia"],
-                 ["Set design and styling", "Pupa Office"],
-                 ["Photography", "Martina Bonora"],
-                 ["Video, Corri Cavalla", "Icymira"],
-                 ["Video, Art Attack", "Icymira"],
-                 ["Video, Dio Noodo", "Simone Peluso"],
-             ]},
         ],
         "sections": [],
     },
@@ -932,6 +924,17 @@ def build():
                             job["cutout"] = True
                             job["max_dim"] = POLAROID_MAX
                         jobs.append(job)
+            # "polaroids" dentro un blocco clip/loops (es. 03 Dio Noodo): pila di polaroid
+            # senza sfondo di scansione → PNG con trasparenza (taglio dal bordo)
+            pola = blk.get("polaroids") if bk in ("clip", "loops") else None
+            if pola and pola.get("dirs"):
+                gid = pola.get("id") or f"{bid}-polaroids"
+                files = collect_images(base, pola["dirs"], pola.get("exclude"), pola.get("skip_dirs"))
+                for n, src in enumerate(files, start=1):
+                    dst = tmp / slug / f"{gid}-{n:02d}.png"
+                    jobs.append({"kind": "gallery", "slug": slug, "project": p, "src": src, "dst": dst,
+                                 "w": 0, "h": 0, "section": "", "label": "", "n": n,
+                                 "cutout": True, "max_dim": POLAROID_MAX})
             if bk == "cover":
                 isrc = base / blk["image"]
                 if not isrc.exists():
@@ -1229,6 +1232,19 @@ def build():
                         if yt:
                             item["youtube"] = {"id": yt["id"], "title": yt.get("title") or blk.get("title") or "", "caption": yt.get("caption") or None}
                         item["gallery"] = ({"images": imgs} if imgs else None)
+                        if bk == "clip":
+                            pola = blk.get("polaroids")
+                            pimgs = []
+                            if pola and pola.get("dirs"):
+                                pid = pola.get("id") or f"{bid}-polaroids"
+                                files = collect_images(SRC / p["folder"], pola["dirs"], pola.get("exclude"), pola.get("skip_dirs"))
+                                for n, _src in enumerate(files, start=1):
+                                    nm = f"{pid}-{n:02d}.png"
+                                    gj = next((j for j in jobs if j["kind"] == "gallery" and j["slug"] == slug and j["dst"].name == nm), None)
+                                    if gj:
+                                        pimgs.append({"src": f"assets/img/{slug}/{nm}", "w": gj["w"], "h": gj["h"],
+                                                      "alt": f"{p['title']} — Behind the Scenes, image {n}"})
+                            item["polaroids"] = ({"images": pimgs} if pimgs else None)
                         if bk == "loops":
                             item["caption"] = blk.get("caption") or None
                             lps = []
@@ -1262,6 +1278,7 @@ def build():
                         else:
                             gitems.append({"name": it, "image": None, "video": None})
                     item["items"] = gitems
+                    item["caption"] = blk.get("caption") or None
                 elif bk == "credits":
                     item["credits"] = [{"role": r, "name": nm} for r, nm in blk.get("credits", [])]
                 blist.append(item)
