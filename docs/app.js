@@ -228,6 +228,173 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Pagina a blocchi (dato "blocks", es. Eva Bloo / INRI): sezioni     */
+  /* numerate in stile pupa.mp3 — numero e titolo sopra la riga nera,   */
+  /* testo, poi il contenuto: schede con disco (singles), videoclip     */
+  /* YouTube, video in loop, visori a scorrimento, polaroid impilate,   */
+  /* copertina, griglia, crediti.                                       */
+  /* ------------------------------------------------------------------ */
+
+  function blockHead(b) {
+    if (!b.title && !b.num) return '';
+    return (
+      '<header class="section-head">' +
+        '<h3 class="section-title">' +
+          (b.num ? '<span class="inri-num">' + esc(b.num) + '</span> ' : '') + esc(b.title || '') +
+        '</h3>' +
+      '</header>'
+    );
+  }
+
+  function renderBlocks(blocks) {
+    if (!blocks || !blocks.length) return '';
+    return blocks.map(function (b) {
+      if (!b) return '';
+      var inner = '';
+      if (b.kind === 'singles' && b.items) {
+        inner = '<div class="inri-singles">' + b.items.map(function (it) {
+          var disc = it.disc
+            ? '<figure class="single-disc"><img src="' + esc(it.disc.src) + '" width="' + it.disc.w + '" height="' + it.disc.h + '" alt="' + esc(it.disc.alt) + '" decoding="async"></figure>'
+            : '<figure class="single-disc single-disc--missing" role="img" aria-label="CD artwork coming soon"><span>CD</span></figure>';
+          return (
+            '<section class="inri-single" aria-label="' + esc(it.title) + '">' +
+              '<header class="section-head">' +
+                '<h3 class="section-title">' + esc(it.title) + '</h3>' +
+                '<span class="section-count" aria-hidden="true">' + esc(it.n) + '</span>' +
+              '</header>' +
+              '<div class="single" data-single tabindex="0" role="group" aria-label="' + esc(it.title + ': cover and CD. Hover to roll out the CD') + '">' +
+                '<div class="single-pair">' +
+                  '<figure class="single-cover"><img src="' + esc(it.cover.src) + '" width="' + it.cover.w + '" height="' + it.cover.h + '" alt="' + esc(it.cover.alt) + '" decoding="async"></figure>' +
+                  disc +
+                '</div>' +
+              '</div>' +
+              (it.card ? '<p class="inri-card-name">' + esc(it.card) + '</p>' : '') +
+            '</section>'
+          );
+        }).join('') + '</div>';
+      } else if (b.kind === 'clip') {
+        var yt = b.youtube;
+        inner =
+          (yt && yt.id
+            ? '<figure class="inri-clip">' +
+                '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(yt.id) + '" title="' + esc(yt.title || b.title || 'Video') + '" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+                (yt.caption ? '<figcaption class="video-caption">' + esc(yt.caption) + '</figcaption>' : '') +
+              '</figure>'
+            : '') +
+          (b.gallery && b.gallery.images && b.gallery.images.length ? viewerHTML(b.gallery.images, false, (b.title || 'Images')) : '');
+      } else if (b.kind === 'loops') {
+        inner =
+          (b.loops && b.loops.length
+            ? '<div class="inri-loops" data-loops>' +
+                b.loops.map(function (v) {
+                  return (
+                    '<figure class="inri-loop">' +
+                      '<video muted loop playsinline autoplay preload="metadata" poster="' + esc(v.poster) + '" width="' + v.w + '" height="' + v.h + '" aria-label="' + esc(v.alt || 'Video') + '" tabindex="-1" disablepictureinpicture>' +
+                        '<source src="' + esc(v.src) + '" type="video/mp4">' +
+                      '</video>' +
+                    '</figure>'
+                  );
+                }).join('') +
+              '</div>'
+            : '') +
+          (b.gallery && b.gallery.images && b.gallery.images.length ? viewerHTML(b.gallery.images, false, (b.title || 'Images')) : '');
+      } else if (b.kind === 'polaroids' && b.images && b.images.length) {
+        inner =
+          '<div class="inri-polaroids" data-polaroids tabindex="0" role="button" aria-label="Polaroids: click to add the next one on top">' +
+            '<div class="inri-polaroid-pile">' +
+              b.images.map(function (im, i) {
+                return (
+                  '<figure class="inri-polaroid' + (i === 0 ? ' is-shown' : '') + '" data-polaroid>' +
+                    '<img src="' + esc(im.src) + '" width="' + im.w + '" height="' + im.h + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async">' +
+                  '</figure>'
+                );
+              }).join('') +
+            '</div>' +
+            '<div class="viewer-meta inri-polaroid-meta">' +
+              '<p class="viewer-count" data-polaroid-count aria-live="polite">01 / ' + pad2(b.images.length) + '</p>' +
+              '<p class="viewer-caption" data-polaroid-hint>Click to add the next Polaroid</p>' +
+            '</div>' +
+          '</div>';
+      } else if (b.kind === 'gallery') {
+        if (b.images && b.images.length) {
+          inner = viewerHTML(b.images, false, (b.title || 'Images'));
+        } else {
+          inner = '<div class="inri-placeholder inri-placeholder--wide" role="img" aria-label="' + esc((b.placeholder || 'Images') + ' — coming soon') + '"><span>' + esc(b.placeholder || 'Images') + '</span></div>';
+        }
+      } else if (b.kind === 'cover' && b.image) {
+        inner =
+          '<figure class="inri-epcover">' +
+            '<img src="' + esc(b.image.src) + '" width="' + b.image.w + '" height="' + b.image.h + '" alt="' + esc(b.image.alt) + '" loading="lazy" decoding="async">' +
+          '</figure>';
+      } else if (b.kind === 'grid' && b.items) {
+        inner = '<div class="inri-grid">' + b.items.map(function (it) {
+          return (
+            '<figure class="inri-grid-item">' +
+              (it.image
+                ? '<img src="' + esc(it.image.src) + '" width="' + it.image.w + '" height="' + it.image.h + '" alt="' + esc(it.image.alt) + '" loading="lazy" decoding="async">'
+                : '<div class="inri-placeholder inri-placeholder--cell" role="img" aria-label="' + esc(it.name + ' — coming soon') + '"></div>') +
+              '<figcaption class="inri-grid-name">' + esc(it.name) + '</figcaption>' +
+            '</figure>'
+          );
+        }).join('') + '</div>';
+      } else if (b.kind === 'credits' && b.credits) {
+        inner = '<dl class="inri-credits">' + b.credits.map(function (c) {
+          return '<div class="inri-credit"><dt>' + esc(c.role) + '</dt><dd>' + esc(c.name) + '</dd></div>';
+        }).join('') + '</dl>';
+      }
+      if (!inner) return '';
+      return (
+        '<section class="project-section project-section--inri' + (b.text ? ' inri-has-text' : '') + '" aria-label="' + esc(b.title || 'Section') + '">' +
+          blockHead(b) +
+          (b.text ? '<p class="inri-text">' + esc(b.text) + '</p>' : '') +
+          inner +
+        '</section>'
+      );
+    }).join('');
+  }
+
+  // Polaroid impilate (blocco "polaroids", es. INRI → 05 Behind the Scenes): all'inizio si vede
+  // la prima; ogni clic ne aggiunge un'altra sopra (leggermente ruotata), fino all'ultima; poi
+  // si ricomincia. Tasti Invio/Spazio con il focus; contatore "01 / 13".
+  function initPolaroids(el) {
+    var figs = Array.prototype.slice.call(el.querySelectorAll('[data-polaroid]'));
+    var count = el.querySelector('[data-polaroid-count]');
+    var hint = el.querySelector('[data-polaroid-hint]');
+    var n = figs.length;
+    if (!n) return null;
+    var ndx = 1;  // quante ne sono mostrate (1..n)
+    figs.forEach(function (f, i) {
+      var rot = (((i * 37) % 7) - 3) * 0.8;   // da -2,4° a +2,4°
+      var dx = (((i * 53) % 5) - 2) * 0.9;    // da -1,8% a +1,8%
+      var dy = (((i * 29) % 5) - 2) * 0.6;
+      f.style.transform = 'translate(' + dx + '%, ' + dy + '%) rotate(' + rot + 'deg)';
+    });
+    function paint() {
+      figs.forEach(function (f, i) {
+        f.classList.toggle('is-shown', i < ndx);
+        f.style.zIndex = String(i + 1);
+      });
+      if (count) count.textContent = pad2(ndx) + ' / ' + pad2(n);
+      if (hint) hint.textContent = ndx >= n ? 'Click to start again' : 'Click to add the next Polaroid';
+    }
+    function next() {
+      ndx = ndx >= n ? 1 : ndx + 1;
+      paint();
+    }
+    function onClick() { next(); }
+    function onKey(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
+    }
+    paint();
+    el.addEventListener('click', onClick);
+    el.addEventListener('keydown', onKey);
+    return function cleanup() {
+      el.removeEventListener('click', onClick);
+      el.removeEventListener('keydown', onKey);
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Sezione di solo testo con titolo (dato "notes", es. Eva Bloo /     */
   /* INRI → "Concept + Aesthetic" prima delle cover dei singoli):        */
   /* intestazione come le altre sezioni (riga sopra, titolo) e sotto i   */
@@ -376,11 +543,9 @@
     );
   }
 
-  // Visore: una foto alla volta, in dissolvenza. Usato come visore principale dei progetti "slideshow".
-  // "text" (facoltativo) è il testo di spiegazione della sezione (es. pupa.mp3:
-  // "Designed to be worn at home…"): sta dentro la sezione, sotto la riga del titolo.
-  function renderViewerSection(slides, coverInViewer, label, title, text) {
-    text = text || '';
+  // Visore: una foto alla volta, in dissolvenza (parte riutilizzabile: il visore + il contatore
+  // sotto; usato dalle sezioni showcase di pupa.mp3, dai progetti "slideshow" e dai blocchi di INRI).
+  function viewerHTML(slides, coverInViewer, label) {
     var figures = slides.map(function (m, i) {
       // diapositiva video (es. Pupa x Luigi Pensa: il video è la prima cosa che si vede):
       // si comporta come una gif — muto, in loop, senza controlli (non si può fermare), parte
@@ -404,6 +569,25 @@
       );
     }).join('');
     return (
+      '<div class="viewer" data-viewer tabindex="0" role="group" aria-label="' + esc(label || 'Images') + ': click the right or left side of the picture, or use the left and right arrow keys">' +
+        '<div class="viewer-stage">' + figures + '</div>' +
+        '<button class="viewer-zone viewer-zone--prev" type="button" data-viewer-prev aria-label="Previous image"><span aria-hidden="true">←</span></button>' +
+        '<button class="viewer-zone viewer-zone--next" type="button" data-viewer-next aria-label="Next image"><span aria-hidden="true">→</span></button>' +
+      '</div>' +
+      // Sotto il visore: contatore a sinistra, didascalia (se l'immagine ha un nome di persona) a destra
+      '<div class="viewer-meta">' +
+        '<p class="viewer-count" data-viewer-count aria-live="polite">' + pad2(1) + ' / ' + pad2(slides.length) + '</p>' +
+        '<p class="viewer-caption' + (slides[0].caption ? '' : ' is-empty') + '" data-viewer-caption>' + esc(slides[0].caption || '') + '</p>' +
+      '</div>'
+    );
+  }
+
+  // Visore con intestazione di sezione (showcase di pupa.mp3, progetti "slideshow").
+  // "text" (facoltativo) è il testo di spiegazione della sezione (es. pupa.mp3:
+  // "Designed to be worn at home…"): sta dentro la sezione, sotto la riga del titolo.
+  function renderViewerSection(slides, coverInViewer, label, title, text) {
+    text = text || '';
+    return (
       '<section class="project-section project-section--viewer' + (title ? ' project-section--titled' : '') + (text ? ' project-section--has-text' : '') + '" aria-label="' + esc(label || 'Images') + '">' +
         (title
           ? '<header class="section-head">' +
@@ -412,16 +596,7 @@
             '</header>'
           : '') +
         (text ? '<p class="project-desc project-text--plain">' + esc(text) + '</p>' : '') +
-        '<div class="viewer" data-viewer tabindex="0" role="group" aria-label="' + esc(label || 'Images') + ': click the right or left side of the picture, or use the left and right arrow keys">' +
-          '<div class="viewer-stage">' + figures + '</div>' +
-          '<button class="viewer-zone viewer-zone--prev" type="button" data-viewer-prev aria-label="Previous image"><span aria-hidden="true">←</span></button>' +
-          '<button class="viewer-zone viewer-zone--next" type="button" data-viewer-next aria-label="Next image"><span aria-hidden="true">→</span></button>' +
-        '</div>' +
-        // Sotto il visore: contatore a sinistra, didascalia (se l'immagine ha un nome di persona) a destra
-        '<div class="viewer-meta">' +
-          '<p class="viewer-count" data-viewer-count aria-live="polite">' + pad2(1) + ' / ' + pad2(slides.length) + '</p>' +
-          '<p class="viewer-caption' + (slides[0].caption ? '' : ' is-empty') + '" data-viewer-caption>' + esc(slides[0].caption || '') + '</p>' +
-        '</div>' +
+        viewerHTML(slides, coverInViewer, label) +
       '</section>'
     );
   }
@@ -602,6 +777,19 @@
     Array.prototype.forEach.call(overlayContent.querySelectorAll('[data-book]'), function (book) {
       var cleanup = initBook(book);
       if (cleanup) viewerCleanups.push(cleanup);
+    });
+    // video in loop dei blocchi (es. INRI → 03 Art Attack): muti, partono da soli (come gif)
+    Array.prototype.forEach.call(overlayContent.querySelectorAll('[data-loops] video'), function (v) {
+      try {
+        v.muted = true;
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () { /* autoplay bloccato: resta il poster */ });
+      } catch (e) { /* ignora */ }
+    });
+    // polaroid impilate (es. INRI → 05 Behind the Scenes)
+    Array.prototype.forEach.call(overlayContent.querySelectorAll('[data-polaroids]'), function (pol) {
+      var cleanupP = initPolaroids(pol);
+      if (cleanupP) viewerCleanups.push(cleanupP);
     });
   }
 
@@ -846,7 +1034,7 @@
     var slides = Array.prototype.slice.call(viewer.querySelectorAll('[data-slide]'));
     var prev = viewer.querySelector('[data-viewer-prev]');
     var next = viewer.querySelector('[data-viewer-next]');
-    var section = viewer.closest ? viewer.closest('.project-section--viewer') : null;
+    var section = viewer.closest ? viewer.closest('.project-section') : null;
     var count = section ? section.querySelector('[data-viewer-count]') : null;
     var caption = section ? section.querySelector('[data-viewer-caption]') : null;
     var meta = section ? section.querySelector('.viewer-meta') : null;
@@ -1303,7 +1491,7 @@
             '</figure>') +
         (p.gallery === 'single'
           ? renderExtras(p)
-          : '<div class="project-body">' + (p.gallery === 'booklet' ? renderBook(p) : ((p.gallery === 'slideshow' || p.gallery === 'sticker') ? renderSlideshow(p) : (renderNotes(p.notes) + renderSongs(p.songs) + textBefore(p, 'features') + ((p.features && p.features.length) ? '<div class="project-features">' + p.features.map(renderFeature).join('') + '</div>' : '') + renderVideos(p.videos, plainText(p, 'videos')) + (p.showcases || []).map(renderShowcase).join('') + p.sections.map(renderSection).join('') + (p.book && p.book.length ? renderBook(p) : '')))) + '</div>') +
+          : '<div class="project-body">' + (p.gallery === 'booklet' ? renderBook(p) : ((p.gallery === 'slideshow' || p.gallery === 'sticker') ? renderSlideshow(p) : (renderBlocks(p.blocks) + renderNotes(p.notes) + renderSongs(p.songs) + textBefore(p, 'features') + ((p.features && p.features.length) ? '<div class="project-features">' + p.features.map(renderFeature).join('') + '</div>' : '') + renderVideos(p.videos, plainText(p, 'videos')) + (p.showcases || []).map(renderShowcase).join('') + p.sections.map(renderSection).join('') + (p.book && p.book.length ? renderBook(p) : '')))) + '</div>') +
         (credits ? '<footer class="project-foot">' + credits + '</footer>' : '') +
       '</article>' +
       footerHTML();

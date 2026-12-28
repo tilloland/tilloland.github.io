@@ -75,57 +75,75 @@ PROJECTS = [
             "A project born from a friendship with Eva Bloo and our shared work within the creative group Pupa Office. "
             "Together we developed the art direction for INRI, her debut EP, from concept to visuals."
         ),
-        # Sezione di testo prima delle cover dei singoli (27/12: "prima della sezione delle
-        # cover aggiungi questa sezione: Concept + Aesthetic" + testo; poi "meno a capi nel
-        # testo in concept + aesthetic": i 3 paragrafi sono uniti in un unico paragrafo, senza
-        # interruzioni — stesse parole, solo spazi al posto degli a capo)
-        "notes": [
-            {"title": "Concept + Aesthetic", "paragraphs": [
-                "We broke INRI down into six themes: nudity, performance, passion, masks, androgyny, religion. Each one found its song. "
-                "We made up our own aesthetic. Dada breaks meaning, kitsch overdoes it. Together: chaos, deliberate ugliness, irony and provocation. "
-                # ultima frase accorciata il 27/12: "l'ultima frase mettila solo così: The album
-                # is a game and its songs are the characters. We borrowed the Italian briscola
-                # deck and rebuilt it."
-                "The album is a game and its songs are the characters. We borrowed the Italian briscola deck and rebuilt it.",
-            ]},
-        ],
-        # Sezioni per canzone (27/12: "Togliamo la sezione singoli e dedichiamone una per ogni
-        # canzone" → una sezione per Corri cavalla, Art Attack, Dio Noodo, con nome della carta
-        # e breve testo; in Art Attack anche i 3 video visual della cartella "Video Visual").
-        # Cover: i 3 PNG di "Cover/" (quadrati, alpha tutto opaco → JPG). Scelta della
-        # designer: "Solo canzone, senza foto di scena": le foto di scena di queste tre canzoni
-        # non si mostrano più; resta la sezione "INRI" (05_INRI/Shooting).
-        "songs": [
-            {"id": "corri-cavalla", "title": "Corri cavalla", "card": "Knight of Cups",
-             "text": "Passion. A garden, a crowded house, a party that has gone too far.",
-             "cover": "Cover/Corri cavalla.png",
-             "cover_alt": "Cover of the single Corri cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols",
-             # video musicale su YouTube (27/12: "per corri cavalla inserisci il video di questo link:
-             # https://youtu.be/Uyc3dqAYiao?si=…") → incorporato con iframe (youtube-nocookie)
-             "youtube": {"id": "Uyc3dqAYiao", "title": "Eva Bloo - CORRI CAVALLA"}},
-            {"id": "art-attack", "title": "Art Attack", "card": "Coins",
-             "text": "Performance. Saturated colour, feathers and green screen.",
-             "cover": "Cover/Art attack.png",
-             "cover_alt": "Cover of the single Art Attack: blue artwork with four golden coins bearing four faces (a smiling one, a drooling one, a tongue-out one and a serious one), framed by a border of small symbols",
-             "videos": [
-                 {"src": "03_Art Attack/Video Visual/evabloo - artattack_snippet_def2.mov", "bitrate": 3000, "poster_time": 1.0,
-                  "alt": "Art Attack — video visual: a retro game screen with a health bar and the words Art Attack — Play Again over a girl standing on a bed in a pink room"},
-                 {"src": "03_Art Attack/Video Visual/evabloo - artattack_snippet2_def2.mov", "bitrate": 3000, "poster_time": 1.0,
-                  "alt": "Art Attack — video visual: a hand picking rice, peas and carrots from a bowl, like a cooking video game"},
-                 {"src": "03_Art Attack/Video Visual/evabloo - artattack_teaser_def.mov", "bitrate": 3000, "poster_time": 1.0,
-                  "alt": "Art Attack — video visual teaser: a pink-tinted close-up of a leg and a screen in the dark"},
+        # Pagina ridisegnata il 28/12 (testo corretto dell'utente: "Rifai la pagina del progetto
+        # INRI (Eva Bloo)… Il riferimento è la pagina pupa.mp3: stessi font, margini, titoli di
+        # sezione numerati, riga nera, schede con disco, video e didascalie"). La pagina è una
+        # sequenza di blocchi (renderBlocks in app.js): THE SINGLES (schede con disco), 02 CORRI
+        # CAVALLA, 03 ART ATTACK, 04 DIO NOODO, 05 BEHIND THE SCENES, 06 INRI, 07 PROMO, 09
+        # VENICE, 10 CREDITS. Niente hero in cima (la copertina dell'EP va nella sezione 06).
+        # File mancanti → segnaposto: dischi dei 3 singoli, foto promo, 5 visual di Venice.
+        "no_hero": True,
+        "blocks": [
+            {"kind": "singles", "id": "singles", "title": "The Singles",
+             "text": "Six words define the world of the record (Nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own.",
+             "items": [
+                 {"id": "corri-cavalla", "title": "Corri Cavalla", "card": "Knight of Cups", "cover": "Cover/Corri cavalla.png",
+                  "cover_alt": "Cover of the single Corri Cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"},
+                 {"id": "art-attack", "title": "Art Attack", "card": "Coins", "cover": "Cover/Art attack.png",
+                  "cover_alt": "Cover of the single Art Attack: blue artwork with four golden coins bearing four faces (a smiling one, a drooling one, a tongue-out one and a serious one), framed by a border of small symbols"},
+                 {"id": "dio-noodo", "title": "Dio Noodo", "card": "King of Swords", "cover": "Cover/Dio noodo.png",
+                  "cover_alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"},
              ]},
-            {"id": "dio-noodo", "title": "Dio Noodo", "card": "King of Swords",
-             "text": "Nudity. Open land, flat sky, nothing to hide behind.",
-             "cover": "Cover/Dio noodo.png",
-             "cover_alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols",
-             # video musicale su YouTube (27/12: "per dio noodo inserisci il video di questo link:
-             # https://youtu.be/DXnO9eKufzo?si=…") → incorporato con iframe (youtube-nocookie)
-             "youtube": {"id": "DXnO9eKufzo", "title": "Eva Bloo - DIO NOODO"}},
+            {"kind": "clip", "id": "corri-cavalla", "num": "02", "title": "Corri Cavalla",
+             "text": "A study of passion, excess and ignorance. Girls from the future and from the past face one another, their aesthetics clashing until the conflict dissolves into shared play.",
+             # 27/12: "per corri cavalla inserisci il video di questo link: https://youtu.be/Uyc3dqAYiao…"
+             "youtube": {"id": "Uyc3dqAYiao", "title": "Eva Bloo - CORRI CAVALLA"},
+             "gallery": {"id": "shooting-corri-cavalla", "dirs": ["02_Corri Cavalla/Shooting"]}},
+            {"kind": "loops", "id": "art-attack", "num": "03", "title": "Art Attack",
+             "text": "Performance as compulsion. The track speaks of the permanent dissatisfaction of a hyperconnected life and of the failed effort to appear as one wishes to be seen. Three visuals for social media translate it into games, abundance and the fear of missing out. Built as seamless loops, they offer no way out.",
+             "loops": [
+                 {"src": "03_Art Attack/Video Visual/evabloo - artattack_snippet_def2.mov", "bitrate": 3000, "poster_time": 1.0,
+                  "alt": "Art Attack — loop video: a retro game screen with a health bar and the words Art Attack — Play Again over a girl standing on a bed in a pink room"},
+                 {"src": "03_Art Attack/Video Visual/evabloo - artattack_snippet2_def2.mov", "bitrate": 3000, "poster_time": 1.0,
+                  "alt": "Art Attack — loop video: a hand picking rice, peas and carrots from a bowl, like a cooking video game"},
+                 {"src": "03_Art Attack/Video Visual/evabloo - artattack_teaser_def.mov", "bitrate": 3000, "poster_time": 1.0,
+                  "alt": "Art Attack — loop video teaser: a pink-tinted close-up of a leg and a screen in the dark"},
+             ],
+             "gallery": {"id": "shooting-art-attack", "dirs": ["03_Art Attack/Shooting"]}},
+            {"kind": "clip", "id": "dio-noodo", "num": "04", "title": "Dio Noodo",
+             "text": "Nudity as total exposure. Born from a road accident and described by Eva Bloo as her manifesto, the song draws a parallel with the Passion of Christ: a love that wins by losing, needs no embellishment and is not afraid to look ridiculous. The music video was shot entirely on 35mm film.",
+             # 27/12: "per dio noodo inserisci il video di questo link: https://youtu.be/DXnO9eKufzo…"
+             "youtube": {"id": "DXnO9eKufzo", "title": "Eva Bloo - DIO NOODO",
+                         "caption": "“Dio Noodo” Music Video, directed by Simone Peluso"},
+             "gallery": {"id": "shooting-dio-noodo", "dirs": ["04_Dio Noodo/Shooting"]}},
+            {"kind": "polaroids", "id": "behind-the-scenes", "num": "05", "title": "Behind the Scenes",
+             "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
+             "dirs": ["04_Dio Noodo/Polaroid"]},
+            {"kind": "cover", "id": "inri", "num": "06", "title": "INRI",
+             "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
+             "image": "02.JPG",
+             "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols"},
+            {"kind": "gallery", "id": "promo", "num": "07", "title": "Promo",
+             # 28/12: il testo dell'utente finisce con una virgoletta chiusa ” senza apertura: lasciata fuori
+             "text": "Written on the way to university, the songs return to where they began.",
+             # file mancanti: le foto promo → segnaposto
+             "placeholder": "Promo photos"},
+            {"kind": "grid", "id": "venice", "num": "09", "title": "Venice",
+             "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
+             # file mancanti: i 5 visual → segnaposto con il nome
+             "items": ["Geppetto", "Mezza Grezza", "Pietà", "Adieu", "INRI"]},
+            {"kind": "credits", "id": "credits", "num": "10", "title": "Credits",
+             "credits": [
+                 ["Art Direction", "Pupa Office"],
+                 ["Graphics and cards", "Nic Paranoia"],
+                 ["Set design and styling", "Pupa Office"],
+                 ["Photography", "Martina Bonora"],
+                 ["Video, Corri Cavalla", "Icymira"],
+                 ["Video, Art Attack", "Icymira"],
+                 ["Video, Dio Noodo", "Simone Peluso"],
+             ]},
         ],
-        "sections": [
-            {"title": "INRI", "dirs": ["05_INRI/Shooting"]},
-        ],
+        "sections": [],
     },
     {
         "slug": "pupa",
@@ -748,6 +766,53 @@ def build():
                              "bitrate": int(vcfg.get("bitrate") or 3000),
                              "poster_time": float(vcfg.get("poster_time") or 1.0),
                              "w": 0, "h": 0, "duration": 0.0})
+        # "blocks" del progetto (es. Eva Bloo / INRI): pagina a blocchi (renderBlocks in app.js)
+        for blk in p.get("blocks", []):
+            bk = blk.get("kind")
+            bid = blk.get("id") or "block"
+            if bk == "singles":
+                for it in blk.get("items", []):
+                    iid = it.get("id") or "single"
+                    ssrc = base / it["cover"]
+                    if not ssrc.exists():
+                        sys.exit(f"Cover singolo non trovata: {ssrc}")
+                    jobs.append({"kind": "feature", "part": "cover", "slug": slug, "fid": f"blk-{iid}", "src": ssrc,
+                                 "dst": tmp / slug / f"single-{iid}-cover.jpg", "w": 0, "h": 0,
+                                 "max_dim": COVER_MAX, "quality": COVER_QUALITY})
+                    if it.get("disc"):
+                        dsrc = base / it["disc"]
+                        if dsrc.exists():
+                            jobs.append({"kind": "feature", "part": "disc", "slug": slug, "fid": f"blk-{iid}", "src": dsrc,
+                                         "dst": tmp / slug / f"single-{iid}-cd.png", "w": 0, "h": 0,
+                                         "keep_png": True, "max_png": COVER_MAX})
+            if bk == "loops":
+                for k, lp in enumerate(blk.get("loops", []), start=1):
+                    vsrc = base / lp["src"]
+                    if not vsrc.exists():
+                        sys.exit(f"Video loop non trovato: {vsrc}")
+                    vid = f"blk-{bid}-{k}"
+                    jobs.append({"kind": "video", "slug": slug, "vid": vid, "src": vsrc,
+                                 "dst": tmp / slug / f"loop-{bid}-{k}.mp4",
+                                 "poster": tmp / slug / f"loop-{bid}-{k}-poster.jpg",
+                                 "bitrate": int(lp.get("bitrate") or 3000),
+                                 "poster_time": float(lp.get("poster_time") or 1.0),
+                                 "w": 0, "h": 0, "duration": 0.0})
+            if bk in ("clip", "loops", "gallery", "polaroids"):
+                gal = blk.get("gallery") if bk in ("clip", "loops") else blk
+                if gal and gal.get("dirs"):
+                    gid = gal.get("id") or bid
+                    files = collect_images(base, gal["dirs"], gal.get("exclude"), gal.get("skip_dirs"))
+                    for n, src in enumerate(files, start=1):
+                        dst = tmp / slug / f"{gid}-{n:02d}.jpg"
+                        jobs.append({"kind": "gallery", "slug": slug, "project": p, "src": src, "dst": dst,
+                                     "w": 0, "h": 0, "section": "", "label": "", "n": n})
+            if bk == "cover":
+                isrc = base / blk["image"]
+                if not isrc.exists():
+                    sys.exit(f"Copertina EP non trovata: {isrc}")
+                jobs.append({"kind": "feature", "part": "cover", "slug": slug, "fid": f"blk-{bid}", "src": isrc,
+                             "dst": tmp / slug / "ep-cover.jpg", "w": 0, "h": 0,
+                             "max_dim": COVER_MAX, "quality": COVER_QUALITY})
         # "carousel" del progetto (es. pupa.mp3 → "Pupe pose"): la striscia lunga con le foto
         # affiancate, ottimizzata in carousel-strip.jpg (senza ridimensionarla: ogni foto resta
         # a 1082×1350, come le foto singole)
@@ -993,6 +1058,63 @@ def build():
                               "videos": vids or None,
                               "youtube": ({"id": yt["id"], "title": yt.get("title") or sg["title"]} if yt else None)})
             songs_out = slist
+        blocks_out = None
+        if p.get("blocks"):
+            blist = []
+            for blk in p["blocks"]:
+                bk = blk.get("kind")
+                bid = blk.get("id") or "block"
+                item = {"kind": bk, "id": bid, "num": blk.get("num") or None,
+                        "title": blk.get("title") or None, "text": blk.get("text") or None}
+                if bk == "singles":
+                    its = []
+                    for k, it in enumerate(blk.get("items", []), start=1):
+                        iid = it.get("id") or "single"
+                        cj = next(j for j in jobs if j["kind"] == "feature" and j["slug"] == slug and j.get("fid") == f"blk-{iid}" and j["part"] == "cover")
+                        dj = next((j for j in jobs if j["kind"] == "feature" and j["slug"] == slug and j.get("fid") == f"blk-{iid}" and j["part"] == "disc"), None)
+                        its.append({"n": f"{k:02d}", "title": it["title"], "card": it.get("card") or None,
+                                    "cover": {"src": f"assets/img/{slug}/{cj['dst'].name}", "w": cj["w"], "h": cj["h"], "alt": it.get("cover_alt") or ""},
+                                    "disc": ({"src": f"assets/img/{slug}/{dj['dst'].name}", "w": dj["w"], "h": dj["h"], "alt": it.get("disc_alt") or ""} if dj else None)})
+                    item["items"] = its
+                elif bk in ("clip", "loops", "gallery", "polaroids"):
+                    gal = blk.get("gallery") if bk in ("clip", "loops") else blk
+                    imgs = []
+                    if gal and gal.get("dirs"):
+                        gid = gal.get("id") or bid
+                        files = collect_images(SRC / p["folder"], gal["dirs"], gal.get("exclude"), gal.get("skip_dirs"))
+                        for n, _src in enumerate(files, start=1):
+                            nm = f"{gid}-{n:02d}.jpg"
+                            gj = next((j for j in jobs if j["kind"] == "gallery" and j["slug"] == slug and j["dst"].name == nm), None)
+                            if gj:
+                                imgs.append({"src": f"assets/img/{slug}/{nm}", "w": gj["w"], "h": gj["h"],
+                                             "alt": f"{p['title']} — {blk.get('title') or ''}, image {n}"})
+                    if bk in ("clip", "loops"):
+                        item["youtube"] = None
+                        yt = blk.get("youtube")
+                        if yt:
+                            item["youtube"] = {"id": yt["id"], "title": yt.get("title") or blk.get("title") or "", "caption": yt.get("caption") or None}
+                        item["gallery"] = ({"images": imgs} if imgs else None)
+                        if bk == "loops":
+                            lps = []
+                            for k, lp in enumerate(blk.get("loops", []), start=1):
+                                vid = f"blk-{bid}-{k}"
+                                vj = next(j for j in jobs if j["kind"] == "video" and j["slug"] == slug and j.get("vid") == vid)
+                                lps.append({"src": f"assets/img/{slug}/{vj['dst'].name}", "poster": poster_url(vj),
+                                            "w": vj["w"], "h": vj["h"], "alt": lp.get("alt") or ""})
+                            item["loops"] = lps
+                    else:
+                        item["images"] = imgs
+                        if bk == "gallery":
+                            item["placeholder"] = blk.get("placeholder") or None
+                elif bk == "cover":
+                    cj = next(j for j in jobs if j["kind"] == "feature" and j["slug"] == slug and j.get("fid") == f"blk-{bid}" and j["part"] == "cover")
+                    item["image"] = {"src": f"assets/img/{slug}/{cj['dst'].name}", "w": cj["w"], "h": cj["h"], "alt": blk.get("alt") or ""}
+                elif bk == "grid":
+                    item["items"] = [{"name": nm, "image": None} for nm in blk.get("items", [])]
+                elif bk == "credits":
+                    item["credits"] = [{"role": r, "name": nm} for r, nm in blk.get("credits", [])]
+                blist.append(item)
+            blocks_out = blist
         showcases_out = []
         for entry in p.get("_showcases", []):
             scw = entry["cfg"]
@@ -1034,6 +1156,7 @@ def build():
             "carousel": carousel_out,  # es. pupa.mp3 → "pupe pose": visore/carosello iniziale dopo la descrizione
             "features": features_out or None,  # es. pupa.mp3 → i singoli (cover + CD animato al passaggio del cursore)
             "songs": songs_out,  # es. Eva Bloo / INRI → una sezione per canzone: nome, carta, testo, cover, video visual
+            "blocks": blocks_out,  # pagine a blocchi (es. Eva Bloo / INRI → renderBlocks in app.js)
             "notes": ([{"title": n.get("title") or None, "paragraphs": list(n.get("paragraphs") or [])}
                        for n in p.get("notes", [])] or None),  # es. Eva Bloo / INRI → "Concept + Aesthetic" (sezione di solo testo)
             "videos": videos_out,  # es. pupa.mp3 → sezione "Video" (MP4 + poster)

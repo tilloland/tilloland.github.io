@@ -44,7 +44,7 @@ window.PORTFOLIO = {
       "discipline": "Art Direction, Photography",
       "year": "2026",
       "gallery": "grid",
-      "no_hero": false,
+      "no_hero": true,
       "tone": "full",
       "description": "A project born from a friendship with Eva Bloo and our shared work within the creative group Pupa Office. Together we developed the art direction for INRI, her debut EP, from concept to visuals.",
       "descriptionStyle": null,
@@ -57,142 +57,450 @@ window.PORTFOLIO = {
         "shape": "rect",
         "size": "sm"
       },
-      "sections": [
-        {
-          "title": "INRI",
-          "groups": [
-            {
-              "label": null,
-              "media": [
-                {
-                  "type": "image",
-                  "src": "assets/img/eva-bloo-inri/01.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "INRI — INRI, image 1"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/eva-bloo-inri/02.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "INRI — INRI, image 2"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/eva-bloo-inri/03.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "INRI — INRI, image 3"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/eva-bloo-inri/04.jpg",
-                  "w": 1193,
-                  "h": 1800,
-                  "alt": "INRI — INRI, image 4"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/eva-bloo-inri/05.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "INRI — INRI, image 5"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/eva-bloo-inri/06.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "INRI — INRI, image 6"
-                }
-              ]
-            }
-          ]
-        }
-      ],
+      "sections": [],
       "carousel": null,
       "features": null,
-      "songs": [
+      "songs": null,
+      "blocks": [
         {
-          "title": "Corri cavalla",
-          "card": "Knight of Cups",
-          "text": "Passion. A garden, a crowded house, a party that has gone too far.",
-          "cover": {
-            "src": "assets/img/eva-bloo-inri/song-corri-cavalla-cover.jpg",
-            "w": 1296,
-            "h": 1296,
-            "alt": "Cover of the single Corri cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"
-          },
-          "videos": null,
+          "kind": "singles",
+          "id": "singles",
+          "num": null,
+          "title": "The Singles",
+          "text": "Six words define the world of the record (Nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own.",
+          "items": [
+            {
+              "n": "01",
+              "title": "Corri Cavalla",
+              "card": "Knight of Cups",
+              "cover": {
+                "src": "assets/img/eva-bloo-inri/single-corri-cavalla-cover.jpg",
+                "w": 1296,
+                "h": 1296,
+                "alt": "Cover of the single Corri Cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"
+              },
+              "disc": null
+            },
+            {
+              "n": "02",
+              "title": "Art Attack",
+              "card": "Coins",
+              "cover": {
+                "src": "assets/img/eva-bloo-inri/single-art-attack-cover.jpg",
+                "w": 1284,
+                "h": 1286,
+                "alt": "Cover of the single Art Attack: blue artwork with four golden coins bearing four faces (a smiling one, a drooling one, a tongue-out one and a serious one), framed by a border of small symbols"
+              },
+              "disc": null
+            },
+            {
+              "n": "03",
+              "title": "Dio Noodo",
+              "card": "King of Swords",
+              "cover": {
+                "src": "assets/img/eva-bloo-inri/single-dio-noodo-cover.jpg",
+                "w": 1284,
+                "h": 1288,
+                "alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"
+              },
+              "disc": null
+            }
+          ]
+        },
+        {
+          "kind": "clip",
+          "id": "corri-cavalla",
+          "num": "02",
+          "title": "Corri Cavalla",
+          "text": "A study of passion, excess and ignorance. Girls from the future and from the past face one another, their aesthetics clashing until the conflict dissolves into shared play.",
           "youtube": {
             "id": "Uyc3dqAYiao",
-            "title": "Eva Bloo - CORRI CAVALLA"
+            "title": "Eva Bloo - CORRI CAVALLA",
+            "caption": null
+          },
+          "gallery": {
+            "images": [
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-01.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 1"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-02.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 2"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-03.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 3"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-04.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 4"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-05.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 5"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-06.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 6"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-07.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 7"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-08.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 8"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-09.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 9"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-corri-cavalla-10.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Corri Cavalla, image 10"
+              }
+            ]
           }
         },
         {
+          "kind": "loops",
+          "id": "art-attack",
+          "num": "03",
           "title": "Art Attack",
-          "card": "Coins",
-          "text": "Performance. Saturated colour, feathers and green screen.",
-          "cover": {
-            "src": "assets/img/eva-bloo-inri/song-art-attack-cover.jpg",
-            "w": 1284,
-            "h": 1286,
-            "alt": "Cover of the single Art Attack: blue artwork with four golden coins bearing four faces (a smiling one, a drooling one, a tongue-out one and a serious one), framed by a border of small symbols"
+          "text": "Performance as compulsion. The track speaks of the permanent dissatisfaction of a hyperconnected life and of the failed effort to appear as one wishes to be seen. Three visuals for social media translate it into games, abundance and the fear of missing out. Built as seamless loops, they offer no way out.",
+          "youtube": null,
+          "gallery": {
+            "images": [
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-art-attack-01.jpg",
+                "w": 495,
+                "h": 743,
+                "alt": "INRI — Art Attack, image 1"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-art-attack-02.jpg",
+                "w": 627,
+                "h": 940,
+                "alt": "INRI — Art Attack, image 2"
+              }
+            ]
           },
-          "videos": [
+          "loops": [
             {
-              "src": "assets/img/eva-bloo-inri/video-song-art-attack-1.mp4",
-              "poster": "assets/img/eva-bloo-inri/video-song-art-attack-1-poster.jpg?v=a5e69a31",
+              "src": "assets/img/eva-bloo-inri/loop-art-attack-1.mp4",
+              "poster": "assets/img/eva-bloo-inri/loop-art-attack-1-poster.jpg?v=a5e69a31",
               "w": 1440,
               "h": 1080,
-              "duration": 20.4,
-              "alt": "Art Attack — video visual: a retro game screen with a health bar and the words Art Attack — Play Again over a girl standing on a bed in a pink room"
+              "alt": "Art Attack — loop video: a retro game screen with a health bar and the words Art Attack — Play Again over a girl standing on a bed in a pink room"
             },
             {
-              "src": "assets/img/eva-bloo-inri/video-song-art-attack-2.mp4",
-              "poster": "assets/img/eva-bloo-inri/video-song-art-attack-2-poster.jpg?v=0cc7c8ee",
+              "src": "assets/img/eva-bloo-inri/loop-art-attack-2.mp4",
+              "poster": "assets/img/eva-bloo-inri/loop-art-attack-2-poster.jpg?v=0cc7c8ee",
               "w": 1440,
               "h": 1080,
-              "duration": 19.8,
-              "alt": "Art Attack — video visual: a hand picking rice, peas and carrots from a bowl, like a cooking video game"
+              "alt": "Art Attack — loop video: a hand picking rice, peas and carrots from a bowl, like a cooking video game"
             },
             {
-              "src": "assets/img/eva-bloo-inri/video-song-art-attack-3.mp4",
-              "poster": "assets/img/eva-bloo-inri/video-song-art-attack-3-poster.jpg?v=a3c845d9",
+              "src": "assets/img/eva-bloo-inri/loop-art-attack-3.mp4",
+              "poster": "assets/img/eva-bloo-inri/loop-art-attack-3-poster.jpg?v=a3c845d9",
               "w": 1440,
               "h": 1080,
-              "duration": 20.08,
-              "alt": "Art Attack — video visual teaser: a pink-tinted close-up of a leg and a screen in the dark"
+              "alt": "Art Attack — loop video teaser: a pink-tinted close-up of a leg and a screen in the dark"
             }
-          ],
-          "youtube": null
+          ]
         },
         {
+          "kind": "clip",
+          "id": "dio-noodo",
+          "num": "04",
           "title": "Dio Noodo",
-          "card": "King of Swords",
-          "text": "Nudity. Open land, flat sky, nothing to hide behind.",
-          "cover": {
-            "src": "assets/img/eva-bloo-inri/song-dio-noodo-cover.jpg",
-            "w": 1284,
-            "h": 1288,
-            "alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"
-          },
-          "videos": null,
+          "text": "Nudity as total exposure. Born from a road accident and described by Eva Bloo as her manifesto, the song draws a parallel with the Passion of Christ: a love that wins by losing, needs no embellishment and is not afraid to look ridiculous. The music video was shot entirely on 35mm film.",
           "youtube": {
             "id": "DXnO9eKufzo",
-            "title": "Eva Bloo - DIO NOODO"
+            "title": "Eva Bloo - DIO NOODO",
+            "caption": "“Dio Noodo” Music Video, directed by Simone Peluso"
+          },
+          "gallery": {
+            "images": [
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-01.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Dio Noodo, image 1"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-02.jpg",
+                "w": 1192,
+                "h": 1800,
+                "alt": "INRI — Dio Noodo, image 2"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-03.jpg",
+                "w": 1800,
+                "h": 1192,
+                "alt": "INRI — Dio Noodo, image 3"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-04.jpg",
+                "w": 1193,
+                "h": 1800,
+                "alt": "INRI — Dio Noodo, image 4"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-05.jpg",
+                "w": 1800,
+                "h": 1191,
+                "alt": "INRI — Dio Noodo, image 5"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-06.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Dio Noodo, image 6"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-07.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Dio Noodo, image 7"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-08.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Dio Noodo, image 8"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-09.jpg",
+                "w": 1800,
+                "h": 1192,
+                "alt": "INRI — Dio Noodo, image 9"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-10.jpg",
+                "w": 1193,
+                "h": 1800,
+                "alt": "INRI — Dio Noodo, image 10"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-11.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Dio Noodo, image 11"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-12.jpg",
+                "w": 1800,
+                "h": 1193,
+                "alt": "INRI — Dio Noodo, image 12"
+              },
+              {
+                "src": "assets/img/eva-bloo-inri/shooting-dio-noodo-13.jpg",
+                "w": 1193,
+                "h": 1800,
+                "alt": "INRI — Dio Noodo, image 13"
+              }
+            ]
           }
-        }
-      ],
-      "notes": [
+        },
         {
-          "title": "Concept + Aesthetic",
-          "paragraphs": [
-            "We broke INRI down into six themes: nudity, performance, passion, masks, androgyny, religion. Each one found its song. We made up our own aesthetic. Dada breaks meaning, kitsch overdoes it. Together: chaos, deliberate ugliness, irony and provocation. The album is a game and its songs are the characters. We borrowed the Italian briscola deck and rebuilt it."
+          "kind": "polaroids",
+          "id": "behind-the-scenes",
+          "num": "05",
+          "title": "Behind the Scenes",
+          "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
+          "images": [
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-01.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 1"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-02.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 2"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-03.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 3"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-04.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 4"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-05.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 5"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-06.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 6"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-07.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 7"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-08.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 8"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-09.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 9"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-10.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 10"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-11.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 11"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-12.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 12"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-13.jpg",
+              "w": 1514,
+              "h": 1800,
+              "alt": "INRI — Behind the Scenes, image 13"
+            }
+          ]
+        },
+        {
+          "kind": "cover",
+          "id": "inri",
+          "num": "06",
+          "title": "INRI",
+          "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
+          "image": {
+            "src": "assets/img/eva-bloo-inri/ep-cover.jpg",
+            "w": 1600,
+            "h": 1600,
+            "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols"
+          }
+        },
+        {
+          "kind": "gallery",
+          "id": "promo",
+          "num": "07",
+          "title": "Promo",
+          "text": "Written on the way to university, the songs return to where they began.",
+          "images": [],
+          "placeholder": "Promo photos"
+        },
+        {
+          "kind": "grid",
+          "id": "venice",
+          "num": "09",
+          "title": "Venice",
+          "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
+          "items": [
+            {
+              "name": "Geppetto",
+              "image": null
+            },
+            {
+              "name": "Mezza Grezza",
+              "image": null
+            },
+            {
+              "name": "Pietà",
+              "image": null
+            },
+            {
+              "name": "Adieu",
+              "image": null
+            },
+            {
+              "name": "INRI",
+              "image": null
+            }
+          ]
+        },
+        {
+          "kind": "credits",
+          "id": "credits",
+          "num": "10",
+          "title": "Credits",
+          "text": null,
+          "credits": [
+            {
+              "role": "Art Direction",
+              "name": "Pupa Office"
+            },
+            {
+              "role": "Graphics and cards",
+              "name": "Nic Paranoia"
+            },
+            {
+              "role": "Set design and styling",
+              "name": "Pupa Office"
+            },
+            {
+              "role": "Photography",
+              "name": "Martina Bonora"
+            },
+            {
+              "role": "Video, Corri Cavalla",
+              "name": "Icymira"
+            },
+            {
+              "role": "Video, Art Attack",
+              "name": "Icymira"
+            },
+            {
+              "role": "Video, Dio Noodo",
+              "name": "Simone Peluso"
+            }
           ]
         }
       ],
+      "notes": null,
       "videos": null,
       "showcases": null,
       "book": null,
@@ -314,6 +622,7 @@ window.PORTFOLIO = {
         }
       ],
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": {
         "title": "Video",
@@ -481,6 +790,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -1052,6 +1362,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -1684,6 +1995,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -1987,6 +2299,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -2171,6 +2484,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -2264,6 +2578,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -2297,6 +2612,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -2514,6 +2830,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -2621,6 +2938,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -2973,6 +3291,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
@@ -3006,6 +3325,7 @@ window.PORTFOLIO = {
       "carousel": null,
       "features": null,
       "songs": null,
+      "blocks": null,
       "notes": null,
       "videos": null,
       "showcases": null,
