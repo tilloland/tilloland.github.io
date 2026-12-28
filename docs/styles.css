@@ -2192,10 +2192,17 @@ button {
    (come tra le sezioni di pupa.mp3), citazione → schede 232px (già uguale), testo → contenuto
    112px (già uguale), da un blocco multimediale al successivo (videoclip/loop → foto) 112px. */
 .project[data-slug="eva-bloo-inri"] .project-body {
-  /* 28/12: "la scritta iniziale (six words...) me la abbassi un pochino": 24px più in basso
-     del riferimento di pupa.mp3 a 1835 (120 → 144), 20 a 1376 (118 → 138), 12 a 390
-     (72 → 84) */
-  margin-top: clamp(84px, 10vw, 144px);
+  /* 28/12: "la scritta iniziale (six words...) me la abbassi un pochino" (120 → 144 a 1835)
+     → "la scritta iniziale la fai ancora più bassa": altri 36px a 1835 (144 → 180; 138 → 171
+     a 1376, 84 → 104 a 390) */
+  margin-top: clamp(104px, 12.4vw, 180px);
+}
+
+/* citazione iniziale di INRI su 3 righe (28/12: "ti chiederi di metterla su 3 righe, così
+   risulta meno lunga"): max 960px invece di 1360 → 3 righe a 1835 e 1376, più corta e
+   compatta; su mobile resta a larghezza piena. */
+.project[data-slug="eva-bloo-inri"] .project-body > .project-text {
+  max-width: 960px;
 }
 
 .project-body .project-section--inri {
@@ -2387,10 +2394,11 @@ button {
 /* --- 05 Behind the Scenes: polaroid che al click si aggiungono una sopra l'altra --- */
 .inri-polaroids {
   /* 28/12: "le polaroid mettile al centro, togli lo sfondo e falle scorrere come sono adesso.
-     magari le ingrandiamo un poco" (340 → 440px) → "ingrandiscile ancora": 560px; pila
-     centrata, polaroid senza sfondo di scansione (PNG trasparenti, vedi
-     strumenti/polaroid.swift); il comportamento al click resta quello di prima. */
-  width: min(100%, 560px);
+     magari le ingrandiamo un poco" (340 → 440px) → "ingrandiscile ancora" (560px) →
+     "ingrandisci leggermente le polaroid": 620px; pila centrata, polaroid senza sfondo di
+     scansione (PNG trasparenti, vedi strumenti/polaroid.swift); il comportamento al click
+     resta quello di prima. */
+  width: min(100%, 620px);
   margin-left: auto;
   margin-right: auto;
   outline: none;
