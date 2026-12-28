@@ -750,11 +750,11 @@ button {
   /* Adesivo appoggiato sulla fine del titolo, come attaccato per sbaglio: il cerchio
      (alpha bbox del PNG 222..800 × 92..666 su 1024×768 → 124px di diametro
      dell'immagine da 220px, centro a 109.8, 81.4) è quasi centrato sulla riga del
-     titolo, un filo sotto il centro (centro a y=25px mentre la riga va da −4 a 44px),
-     e copre la "t" e solo la parte destra della "s" di "Podcast" (resta visibile circa
-     due terzi della "s", ~62% dell'inchiostro); non tocca "Meraviglioso", la riga
-     "Year/Discipline" né la descrizione. */
-  left: 322.2px;
+     titolo, un filo sotto il centro (centro a y=25px mentre la riga va da −4 a 44px).
+     29/12: "lo sticker del progetto meraviglioso lo spostiamo ancora più a destra":
+     left 322.2 → 386.2px (+64px): ora il cerchio dell'adesivo sta subito dopo la fine
+     di "Meraviglioso Podcast" (che finisce a x 446), senza coprirne le lettere. */
+  left: 386.2px;
   top: -56.4px;
   z-index: 2;
   display: block;
