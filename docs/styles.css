@@ -2400,6 +2400,14 @@ button {
   margin-top: clamp(14px, 1.2vw, 18px);
 }
 
+/* 29/12: "la scritta va leggermente ingrandita": crediti di INRI (sotto i video, i singoli e
+   la copertina) da 12 a 13px, sempre piccoli e grigi; le didascalie di pupa.mp3 restano 12px */
+.inri-clip .video-caption,
+.inri-loops-caption,
+.inri-credits-caption {
+  font-size: 13px;
+}
+
 /* --- 03 Art Attack: tre video in loop affiancati (muti, partenza automatica) --- */
 .inri-loops {
   display: grid;
