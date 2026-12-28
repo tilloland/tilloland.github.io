@@ -195,9 +195,12 @@ PROJECTS = [
              # 05_INRI/Shooting c'è 01.jpg (la copertina) → va per prima, poi le altre in
              # ordine naturale (007, 010, 022, 024, 025, 026): 7 foto in tutto
              # 29/12: "rimescola l'ordine delle immagini di promo, mantenendo la prima che ti
-             # ho detto": a ogni apertura della pagina le altre 6 foto si mescolano (la prima
+             # ho detto": a ogni apertura della pagina le altre foto si mescolano (la prima
              # resta 01.jpg)
-             "dirs": ["05_INRI/Shooting"], "first": "01.jpg", "shuffle": True},
+             # 29/12: "togli l'immagine: 001621680010" → esclusa (restano 6 foto: 01, 007,
+             # 022, 024, 025, 026)
+             "dirs": ["05_INRI/Shooting"], "first": "01.jpg", "shuffle": True,
+             "exclude": ["05_INRI/Shooting/001621680010.jpg"]},
             # 29/12: "al posto di venice, l'ultima sezione la chiamiamo visuals" → titolo "Visuals"
             # 29/12: "aggiungi i crediti per i visula: Directed & edited by: Ufficio Pupa"
             {"kind": "grid", "id": "venice", "title": "Visuals",

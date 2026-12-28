@@ -493,3 +493,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: tolto il simbolino audio accanto ai CD | Rimossi `.sound-hint` (markup + CSS); audio al passaggio sul CD invariato. `app.js?v=92`, `styles.css?v=222` |
 | 2026-12-29 | Eva Bloo / INRI: copertina dello shooting in `05_INRI/Shooting/01.jpg` → prima foto di Promo | Blocco `promo` `"first": "01.jpg"` → 7 foto (`promo-01…07.jpg`), contatore `01 / 07`. `progetti.js?v=133` |
 | 2026-12-29 | Eva Bloo / INRI: ordine delle foto di Promo mescolato a ogni apertura, prima ferma su 01.jpg | `promo.shuffle: True` → shuffle in `renderBlocks` (gallery) tranne il primo elemento. `progetti.js?v=134`, `app.js?v=93` |
+| 2026-12-29 | Eva Bloo / INRI: tolta la foto 001621680010 da Promo | `promo.exclude: ["05_INRI/Shooting/001621680010.jpg"]` → 6 foto, prima 01.jpg, resto mescolato. `progetti.js?v=135` |
