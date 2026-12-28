@@ -435,6 +435,10 @@ PROJECTS = [
         # ma non vengono più mostrate. Le pagine vengono dal PDF di stampa "IL RICETTARIO DA
         # VEDERE.pdf" (48 pagine), convertite con "swift strumenti/pdf_pages.swift" in libretto/.
         "gallery": "booklet",
+        # 29/12: "nel progetto del ricettario aggiungi un simbolino, qualcosa che faccia
+        # capire che quello è un libro e che si può sfogliare" → badge con icona libro/giro
+        # pagina in alto a destra sulla copertina del libretto
+        "book_hint": True,
         "sections": [
             {"title": "Libretto", "book": True, "dirs": ["libretto"]},
         ],
@@ -1437,6 +1441,7 @@ def build():
             "videos": videos_out,  # es. pupa.mp3 → sezione "Video" (MP4 + poster)
             "showcases": showcases_out or None,  # es. pupa.mp3 → "Merchandising", "Pupa x Giuseppe Zanotti": visori a scorrimento dopo i Video
             "book": book_out or None,  # pagine del libretto (gallery "booklet" oppure aggiunto a un progetto a griglia)
+            "bookHint": bool(p.get("book_hint")),  # simbolino "libro da sfogliare" (es. Ricettario)
             "credits": [],
         })
 

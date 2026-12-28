@@ -766,7 +766,15 @@
     return (
       '<section class="project-section project-section--book" aria-label="Fanzine">' +
         '<div class="book is-shut' + (hasWhite ? ' book--paper' : '') + '" data-book data-pages="' + n + '" data-leaves="' + leaves + '" style="--book-spread:' + spread.toFixed(4) + '" tabindex="0" role="group" aria-label="Libretto: click the cover or the right page to turn forward, the left page to turn back">' +
-          '<div class="book-pages">' + html + '</div>' +
+          '<div class="book-pages">' + html +
+            // 29/12: "nel progetto del ricettario aggiungi un simbolino, qualcosa che faccia
+            // capire che quello è un libro e che si può sfogliare": badge in alto a destra
+            // (libro aperto con freccia che gira la pagina), non cliccabile (i clic passano
+            // alle zone del libro)
+            (p.bookHint
+              ? '<span class="book-hint" role="img" aria-label="Open the book and flip through the pages" title="Open the book and flip through the pages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.5 6.7C9.6 5.5 7.2 5.2 4.5 5.5v11.3c2.7-.3 5.1 0 7 1.2 1.9-1.2 4.3-1.5 7-1.2V5.5c-2.7-.3-5.1 0-7 1.2z"/><path d="M11.5 6.7V18"/><path d="M14.6 3.3c2.3.1 4.3 1 5.7 2.6"/><path d="M20.4 3.7l.1 2.4-2.4.1"/></svg></span>'
+              : '') +
+          '</div>' +
           '<button class="viewer-zone viewer-zone--prev" type="button" data-book-prev aria-label="Previous pages"><span aria-hidden="true">←</span></button>' +
           '<button class="viewer-zone viewer-zone--next" type="button" data-book-next aria-label="Next pages"><span aria-hidden="true">→</span></button>' +
           // alla fine (quarta di copertina a sinistra) nello spazio libero a destra compare il tasto per ricominciare

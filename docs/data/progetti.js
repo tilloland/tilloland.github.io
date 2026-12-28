@@ -377,6 +377,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -649,6 +650,7 @@ window.PORTFOLIO = {
         }
       ],
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -1037,6 +1039,7 @@ window.PORTFOLIO = {
           "white": true
         }
       ],
+      "bookHint": true,
       "credits": []
     },
     {
@@ -1259,6 +1262,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -1894,6 +1898,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -2200,6 +2205,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -2387,6 +2393,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -2483,6 +2490,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -2519,6 +2527,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -2739,6 +2748,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -2849,6 +2859,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -3204,6 +3215,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     },
     {
@@ -3240,6 +3252,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
+      "bookHint": false,
       "credits": []
     }
   ]

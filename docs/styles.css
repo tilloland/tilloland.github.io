@@ -1854,6 +1854,47 @@ button {
   background: var(--bg);
 }
 
+/* 29/12: simbolino del Ricettario (e dei libretti con "book_hint"): badge tondo con libro
+   aperto e freccia che gira la pagina, in alto a destra sulla copertina; non intercetta i clic
+   (le zone di sfoglio restano sotto). Piccola oscillazione periodica per suggerire lo sfoglio. */
+.book-hint {
+  position: absolute;
+  top: clamp(8px, 1vw, 14px);
+  right: clamp(8px, 1vw, 14px);
+  /* sopra i fogli (che hanno z-index inline fino a 24) */
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(32px, 2.6vw, 40px);
+  height: clamp(32px, 2.6vw, 40px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.book-hint svg {
+  display: block;
+  width: clamp(17px, 1.4vw, 21px);
+  height: clamp(17px, 1.4vw, 21px);
+  transform-origin: 55% 60%;
+  animation: book-hint-turn 3.8s var(--ease) infinite;
+}
+
+@keyframes book-hint-turn {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  72% { transform: rotate(-14deg); }
+  82% { transform: rotate(4deg); }
+  90% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-hint svg { animation: none; }
+}
+
 .book-pages {
   position: relative;
   /* due pagine affiancate: rapporto dello spread = 2 × (larghezza / altezza della pagina), passato
