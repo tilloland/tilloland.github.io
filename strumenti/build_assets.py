@@ -116,10 +116,13 @@ PROJECTS = [
              # 28/12: "sotto il video di Corri cavalla metti come in dio noodo ma "Corri Cavalla"
             # Music Video, directed by Icymira"
             "youtube": {"id": "Uyc3dqAYiao", "title": "Eva Bloo - CORRI CAVALLA",
-                        "caption": "“Corri Cavalla” Music Video, directed by Icymira"},
+                        # 28/12: "sotto corri cavalla il video alla scritta aggiungi directed and edited"
+                        "caption": "“Corri Cavalla” Music Video, directed and edited by Icymira"},
              "gallery": {"id": "shooting-corri-cavalla", "dirs": ["02_Corri Cavalla/Shooting"]}},
             {"kind": "loops", "id": "art-attack", "num": "02", "title": "Art Attack",
              "text": "Performance as compulsion. The track speaks of the permanent dissatisfaction of a hyperconnected life and of the failed effort to appear as one wishes to be seen. Three visuals for social media translate it into games, abundance and the fear of missing out. Built as seamless loops, they offer no way out.",
+             # 28/12: "sotto i video di art attack scrivi Visuals, directed and edited by Icymira"
+             "caption": "Visuals, directed and edited by Icymira",
              "loops": [
                  {"src": "03_Art Attack/Video Visual/evabloo - artattack_snippet_def2.mov", "bitrate": 3000, "poster_time": 1.0,
                   "alt": "Art Attack — loop video: a retro game screen with a health bar and the words Art Attack — Play Again over a girl standing on a bed in a pink room"},
@@ -1124,6 +1127,7 @@ def build():
                             item["youtube"] = {"id": yt["id"], "title": yt.get("title") or blk.get("title") or "", "caption": yt.get("caption") or None}
                         item["gallery"] = ({"images": imgs} if imgs else None)
                         if bk == "loops":
+                            item["caption"] = blk.get("caption") or None
                             lps = []
                             for k, lp in enumerate(blk.get("loops", []), start=1):
                                 vid = f"blk-{bid}-{k}"

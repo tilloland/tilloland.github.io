@@ -299,7 +299,9 @@
                     '</figure>'
                   );
                 }).join('') +
-              '</div>'
+              '</div>' +
+              // didascalia sotto i video (es. Art Attack: "Visuals, directed and edited by Icymira")
+              (b.caption ? '<p class="video-caption inri-loops-caption">' + esc(b.caption) + '</p>' : '')
             : '') +
           (b.gallery && b.gallery.images && b.gallery.images.length ? viewerHTML(b.gallery.images, false, (b.title || 'Images')) : '');
       } else if (b.kind === 'polaroids' && b.images && b.images.length) {

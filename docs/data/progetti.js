@@ -123,7 +123,7 @@ window.PORTFOLIO = {
           "youtube": {
             "id": "Uyc3dqAYiao",
             "title": "Eva Bloo - CORRI CAVALLA",
-            "caption": "“Corri Cavalla” Music Video, directed by Icymira"
+            "caption": "“Corri Cavalla” Music Video, directed and edited by Icymira"
           },
           "gallery": {
             "images": [
@@ -213,6 +213,7 @@ window.PORTFOLIO = {
               }
             ]
           },
+          "caption": "Visuals, directed and edited by Icymira",
           "loops": [
             {
               "src": "assets/img/eva-bloo-inri/loop-art-attack-1.mp4",

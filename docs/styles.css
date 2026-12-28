@@ -2340,8 +2340,16 @@ button {
 }
 
 .inri-clip + .viewer,
-.inri-loops + .viewer {
+.inri-loops + .viewer,
+.inri-loops-caption + .viewer {
   margin-top: clamp(64px, 7.2vw, 112px);
+}
+
+/* didascalia sotto i video in loop (es. Art Attack): stesso stile di .video-caption (quella
+   dei videoclip di Corri Cavalla e Dio Noodo), a filo sinistro della fila */
+.inri-loops-caption {
+  width: auto;
+  margin: 10px 0 0;
 }
 
 /* --- 03 Art Attack: tre video in loop affiancati (muti, partenza automatica) --- */
@@ -2357,6 +2365,13 @@ button {
   margin: 0;
   min-width: 0;
 }
+
+/* ordine a schermo dei 3 video di Art Attack (28/12: "il primo fosse al centro, il secondo
+   fosse a destra e il terzo fosse a sinistra"): nel DOM restano 1, 2, 3 (così i nomi dei file
+   restano quelli), ma in fila si vedono 3 | 1 | 2 da sinistra a destra. */
+.inri-loop:nth-child(1) { order: 2; }
+.inri-loop:nth-child(2) { order: 3; }
+.inri-loop:nth-child(3) { order: 1; }
 
 .inri-loop video {
   display: block;
@@ -2509,6 +2524,11 @@ button {
 
   .inri-loops {
     row-gap: clamp(16px, 3vw, 28px);
+  }
+
+  /* su mobile in colonna i video tornano nell'ordine 1, 2, 3 */
+  .inri-loops .inri-loop {
+    order: 0;
   }
 
   .inri-grid {
