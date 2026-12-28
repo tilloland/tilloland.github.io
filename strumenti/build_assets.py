@@ -78,14 +78,21 @@ PROJECTS = [
         # Pagina ridisegnata il 28/12 (testo corretto dell'utente: "Rifai la pagina del progetto
         # INRI (Eva Bloo)… Il riferimento è la pagina pupa.mp3: stessi font, margini, titoli di
         # sezione numerati, riga nera, schede con disco, video e didascalie"). La pagina è una
-        # sequenza di blocchi (renderBlocks in app.js): THE SINGLES (schede con disco), 02 CORRI
-        # CAVALLA, 03 ART ATTACK, 04 DIO NOODO, 05 BEHIND THE SCENES, 06 INRI, 07 PROMO, 09
-        # VENICE, 10 CREDITS. Niente hero in cima (la copertina dell'EP va nella sezione 06).
+        # sequenza di blocchi (renderBlocks in app.js): citazione in corsivo (ex THE SINGLES, 28/12),
+        # schede con disco, 01 CORRI CAVALLA, 02 ART ATTACK, 03 DIO NOODO, 04 BEHIND THE SCENES,
+        # 05 INRI, 06 PROMO, 07 VENICE, 08 CREDITS (numeri aggiornati il 28/12: "numero di
+        # fianco alla sezione di corri cavalla: 01, art attack: 02, dio noodo: 03" → tutte le
+        # sezioni scalate di uno, 01–08 senza buchi). Niente hero in cima (copertina EP nella 05).
         # File mancanti → segnaposto: dischi dei 3 singoli, foto promo, 5 visual di Venice.
         "no_hero": True,
         "blocks": [
-            {"kind": "singles", "id": "singles", "title": "The Singles",
-             "text": "Six words define the world of the record (Nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own.",
+            # 28/12: "togliamo la sezione the singles e quel testo lo inseriamo nella pagina come
+            # questo per pupa.mp3" → via intestazione e testo semplice: il testo (tra « … ») è il
+            # blocco citazione in corsivo centrato come quello di pupa.mp3 prima dei CD, e sotto
+            # restano le tre schede con disco.
+            {"kind": "quote", "id": "singles-quote",
+             "text": "« Six words define the world of the record (Nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own. »"},
+            {"kind": "singles", "id": "singles",
              "items": [
                  {"id": "corri-cavalla", "title": "Corri Cavalla", "card": "Knight of Cups", "cover": "Cover/Corri cavalla.png",
                   "cover_alt": "Cover of the single Corri Cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"},
@@ -94,12 +101,12 @@ PROJECTS = [
                  {"id": "dio-noodo", "title": "Dio Noodo", "card": "King of Swords", "cover": "Cover/Dio noodo.png",
                   "cover_alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"},
              ]},
-            {"kind": "clip", "id": "corri-cavalla", "num": "02", "title": "Corri Cavalla",
+            {"kind": "clip", "id": "corri-cavalla", "num": "01", "title": "Corri Cavalla",
              "text": "A study of passion, excess and ignorance. Girls from the future and from the past face one another, their aesthetics clashing until the conflict dissolves into shared play.",
              # 27/12: "per corri cavalla inserisci il video di questo link: https://youtu.be/Uyc3dqAYiao…"
              "youtube": {"id": "Uyc3dqAYiao", "title": "Eva Bloo - CORRI CAVALLA"},
              "gallery": {"id": "shooting-corri-cavalla", "dirs": ["02_Corri Cavalla/Shooting"]}},
-            {"kind": "loops", "id": "art-attack", "num": "03", "title": "Art Attack",
+            {"kind": "loops", "id": "art-attack", "num": "02", "title": "Art Attack",
              "text": "Performance as compulsion. The track speaks of the permanent dissatisfaction of a hyperconnected life and of the failed effort to appear as one wishes to be seen. Three visuals for social media translate it into games, abundance and the fear of missing out. Built as seamless loops, they offer no way out.",
              "loops": [
                  {"src": "03_Art Attack/Video Visual/evabloo - artattack_snippet_def2.mov", "bitrate": 3000, "poster_time": 1.0,
@@ -110,29 +117,29 @@ PROJECTS = [
                   "alt": "Art Attack — loop video teaser: a pink-tinted close-up of a leg and a screen in the dark"},
              ],
              "gallery": {"id": "shooting-art-attack", "dirs": ["03_Art Attack/Shooting"]}},
-            {"kind": "clip", "id": "dio-noodo", "num": "04", "title": "Dio Noodo",
+            {"kind": "clip", "id": "dio-noodo", "num": "03", "title": "Dio Noodo",
              "text": "Nudity as total exposure. Born from a road accident and described by Eva Bloo as her manifesto, the song draws a parallel with the Passion of Christ: a love that wins by losing, needs no embellishment and is not afraid to look ridiculous. The music video was shot entirely on 35mm film.",
              # 27/12: "per dio noodo inserisci il video di questo link: https://youtu.be/DXnO9eKufzo…"
              "youtube": {"id": "DXnO9eKufzo", "title": "Eva Bloo - DIO NOODO",
                          "caption": "“Dio Noodo” Music Video, directed by Simone Peluso"},
              "gallery": {"id": "shooting-dio-noodo", "dirs": ["04_Dio Noodo/Shooting"]}},
-            {"kind": "polaroids", "id": "behind-the-scenes", "num": "05", "title": "Behind the Scenes",
+            {"kind": "polaroids", "id": "behind-the-scenes", "num": "04", "title": "Behind the Scenes",
              "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
              "dirs": ["04_Dio Noodo/Polaroid"]},
-            {"kind": "cover", "id": "inri", "num": "06", "title": "INRI",
+            {"kind": "cover", "id": "inri", "num": "05", "title": "INRI",
              "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
              "image": "02.JPG",
              "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols"},
-            {"kind": "gallery", "id": "promo", "num": "07", "title": "Promo",
+            {"kind": "gallery", "id": "promo", "num": "06", "title": "Promo",
              # 28/12: il testo dell'utente finisce con una virgoletta chiusa ” senza apertura: lasciata fuori
              "text": "Written on the way to university, the songs return to where they began.",
              # file mancanti: le foto promo → segnaposto
              "placeholder": "Promo photos"},
-            {"kind": "grid", "id": "venice", "num": "09", "title": "Venice",
+            {"kind": "grid", "id": "venice", "num": "07", "title": "Venice",
              "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
              # file mancanti: i 5 visual → segnaposto con il nome
              "items": ["Geppetto", "Mezza Grezza", "Pietà", "Adieu", "INRI"]},
-            {"kind": "credits", "id": "credits", "num": "10", "title": "Credits",
+            {"kind": "credits", "id": "credits", "num": "08", "title": "Credits",
              "credits": [
                  ["Art Direction", "Pupa Office"],
                  ["Graphics and cards", "Nic Paranoia"],

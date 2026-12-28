@@ -250,6 +250,10 @@
     if (!blocks || !blocks.length) return '';
     return blocks.map(function (b) {
       if (!b) return '';
+      // citazione in corsivo centrata come quella di pupa.mp3 prima dei CD (blocco "quote")
+      if (b.kind === 'quote') {
+        return b.text ? '<p class="project-desc project-text project-desc--italic">' + esc(b.text) + '</p>' : '';
+      }
       var inner = '';
       if (b.kind === 'singles' && b.items) {
         inner = '<div class="inri-singles">' + b.items.map(function (it) {
@@ -344,7 +348,7 @@
       }
       if (!inner) return '';
       return (
-        '<section class="project-section project-section--inri' + (b.text ? ' inri-has-text' : '') + '" aria-label="' + esc(b.title || 'Section') + '">' +
+        '<section class="project-section project-section--inri' + (b.text ? ' inri-has-text' : '') + '" aria-label="' + esc(b.title || (b.kind === 'singles' ? 'Singles' : 'Section')) + '">' +
           blockHead(b) +
           (b.text ? '<p class="inri-text">' + esc(b.text) + '</p>' : '') +
           inner +
