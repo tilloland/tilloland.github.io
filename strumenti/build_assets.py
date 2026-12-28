@@ -26,6 +26,8 @@ OUT = ROOT / "docs" / "assets" / "img"
 DATA = ROOT / "docs" / "data" / "progetti.js"
 BIN = ROOT / "strumenti" / "bin" / "ottimizza"
 VIDEO_BIN = ROOT / "strumenti" / "bin" / "video-web"
+POLAROID_BIN = ROOT / "strumenti" / "bin" / "polaroid-cutout"
+POLAROID_MAX = 1400
 VIDEO_MAX_W = 1920
 VIDEO_MAX_H = 1080
 VIDEO_AUDIO_KBPS = 128
@@ -654,6 +656,16 @@ def ensure_video_binary():
     subprocess.run(["swiftc", "-O", str(src), "-o", str(VIDEO_BIN)], check=True)
 
 
+def ensure_polaroid_binary():
+    src = ROOT / "strumenti" / "polaroid.swift"
+    # ricompila se il binario manca o se il sorgente è più recente
+    if POLAROID_BIN.exists() and (not src.exists() or POLAROID_BIN.stat().st_mtime >= src.stat().st_mtime):
+        return
+    POLAROID_BIN.parent.mkdir(parents=True, exist_ok=True)
+    print("Compilo il tool polaroid…")
+    subprocess.run(["swiftc", "-O", str(src), "-o", str(POLAROID_BIN)], check=True)
+
+
 def sips_dims(path: Path):
     out = subprocess.run(
         ["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(path)],
@@ -700,6 +712,7 @@ def collect_images(base: Path, dirs, exclude, skip_dirs=None):
 def build():
     ensure_binary()
     ensure_video_binary()
+    ensure_polaroid_binary()
     if not SRC.exists():
         sys.exit(f"Cartella non trovata: {SRC}")
     # Costruiamo in una cartella temporanea e poi la scambiamo con quella del sito:
@@ -835,9 +848,16 @@ def build():
                     gid = gal.get("id") or bid
                     files = collect_images(base, gal["dirs"], gal.get("exclude"), gal.get("skip_dirs"))
                     for n, src in enumerate(files, start=1):
-                        dst = tmp / slug / f"{gid}-{n:02d}.jpg"
-                        jobs.append({"kind": "gallery", "slug": slug, "project": p, "src": src, "dst": dst,
-                                     "w": 0, "h": 0, "section": "", "label": "", "n": n})
+                        # 28/12: polaroid senza sfondo di scansione → PNG con trasparenza
+                        # (strumenti/polaroid.swift, taglio dal bordo) invece che JPG
+                        is_pol = (bk == "polaroids")
+                        dst = tmp / slug / (f"{gid}-{n:02d}." + ("png" if is_pol else "jpg"))
+                        job = {"kind": "gallery", "slug": slug, "project": p, "src": src, "dst": dst,
+                               "w": 0, "h": 0, "section": "", "label": "", "n": n}
+                        if is_pol:
+                            job["cutout"] = True
+                            job["max_dim"] = POLAROID_MAX
+                        jobs.append(job)
             if bk == "cover":
                 isrc = base / blk["image"]
                 if not isrc.exists():
@@ -928,7 +948,14 @@ def build():
                 crop = (int(cw), int(ch))
         except Exception:
             pass
-        if job.get("keep_png"):
+        if job.get("cutout"):
+            # polaroid con sfondo di scansione rimosso → PNG con trasparenza
+            cmd = [str(POLAROID_BIN), str(job["src"]), str(job["dst"]), str(job.get("max_dim", POLAROID_MAX))]
+            res = subprocess.run(cmd, capture_output=True, text=True)
+            if res.returncode != 0:
+                raise RuntimeError(f"Ritaglio polaroid fallito: {job['src']}\n{res.stderr}")
+            w, h = (int(v) for v in res.stdout.split())
+        elif job.get("keep_png"):
             # copertina con trasparenza: resta PNG con alpha; se è molto grande si ridimensiona
             # (sips mantiene la trasparenza), altrimenti si copia così com'è
             job["dst"].parent.mkdir(parents=True, exist_ok=True)
@@ -1115,7 +1142,7 @@ def build():
                         gid = gal.get("id") or bid
                         files = collect_images(SRC / p["folder"], gal["dirs"], gal.get("exclude"), gal.get("skip_dirs"))
                         for n, _src in enumerate(files, start=1):
-                            nm = f"{gid}-{n:02d}.jpg"
+                            nm = f"{gid}-{n:02d}." + ("png" if bk == "polaroids" else "jpg")
                             gj = next((j for j in jobs if j["kind"] == "gallery" and j["slug"] == slug and j["dst"].name == nm), None)
                             if gj:
                                 imgs.append({"src": f"assets/img/{slug}/{nm}", "w": gj["w"], "h": gj["h"],

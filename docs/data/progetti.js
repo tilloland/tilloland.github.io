@@ -340,81 +340,81 @@ window.PORTFOLIO = {
           "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
           "images": [
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-01.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-01.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 1"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-02.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-02.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 2"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-03.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-03.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 3"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-04.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-04.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 4"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-05.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-05.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 5"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-06.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-06.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 6"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-07.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-07.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 7"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-08.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-08.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 8"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-09.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-09.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 9"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-10.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-10.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 10"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-11.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-11.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 11"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-12.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-12.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 12"
             },
             {
-              "src": "assets/img/eva-bloo-inri/behind-the-scenes-13.jpg",
-              "w": 1514,
-              "h": 1800,
+              "src": "assets/img/eva-bloo-inri/behind-the-scenes-13.png",
+              "w": 1177,
+              "h": 1400,
               "alt": "INRI — Behind the Scenes, image 13"
             }
           ]

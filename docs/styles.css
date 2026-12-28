@@ -2383,7 +2383,13 @@ button {
 
 /* --- 05 Behind the Scenes: polaroid che al click si aggiungono una sopra l'altra --- */
 .inri-polaroids {
-  width: min(100%, 340px);
+  /* 28/12: "le polaroid mettile al centro, togli lo sfondo e falle scorrere come sono adesso.
+     magari le ingrandiamo un poco": pila centrata nella pagina, polaroid senza sfondo di
+     scansione (PNG trasparenti, vedi strumenti/polaroid.swift) e un poco più grandi
+     (340 → 440px); il comportamento al click resta quello di prima. */
+  width: min(100%, 440px);
+  margin-left: auto;
+  margin-right: auto;
   outline: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
