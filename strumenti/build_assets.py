@@ -626,6 +626,9 @@ PROJECTS = [
         # Le pagine vengono dal PDF di stampa "Fanzine ultima.pdf" (44 pagine A5), convertite in
         # JPG con "swift strumenti/pdf_pages.swift" nella cartella fanzine/ (01.jpg … 44.jpg).
         "gallery": "booklet",
+        # 29/12: "fai la stessa cosa con amore genetliaco" → stesso simbolino del Ricettario
+        # (libro da sfogliare), visibile solo con il libro chiuso
+        "book_hint": True,
         "sections": [
             {"title": "Fanzine", "dirs": ["fanzine"]},
         ],

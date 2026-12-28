@@ -3215,7 +3215,7 @@ window.PORTFOLIO = {
       "videos": null,
       "showcases": null,
       "book": null,
-      "bookHint": false,
+      "bookHint": true,
       "credits": []
     },
     {
