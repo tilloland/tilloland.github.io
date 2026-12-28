@@ -437,8 +437,45 @@ window.PORTFOLIO = {
           "num": null,
           "title": "Promo",
           "text": "Written on the way to university, the songs return to where they began.",
-          "images": [],
-          "placeholder": "Promo photos"
+          "images": [
+            {
+              "src": "assets/img/eva-bloo-inri/promo-01.jpg",
+              "w": 1800,
+              "h": 1193,
+              "alt": "INRI — Promo, image 1"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/promo-02.jpg",
+              "w": 1800,
+              "h": 1193,
+              "alt": "INRI — Promo, image 2"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/promo-03.jpg",
+              "w": 1800,
+              "h": 1193,
+              "alt": "INRI — Promo, image 3"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/promo-04.jpg",
+              "w": 1193,
+              "h": 1800,
+              "alt": "INRI — Promo, image 4"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/promo-05.jpg",
+              "w": 1800,
+              "h": 1193,
+              "alt": "INRI — Promo, image 5"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/promo-06.jpg",
+              "w": 1800,
+              "h": 1193,
+              "alt": "INRI — Promo, image 6"
+            }
+          ],
+          "placeholder": null
         },
         {
           "kind": "grid",

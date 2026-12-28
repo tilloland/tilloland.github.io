@@ -134,8 +134,9 @@ PROJECTS = [
             {"kind": "gallery", "id": "promo", "title": "Promo",
              # 28/12: il testo dell'utente finisce con una virgoletta chiusa ” senza apertura: lasciata fuori
              "text": "Written on the way to university, the songs return to where they began.",
-             # file mancanti: le foto promo → segnaposto
-             "placeholder": "Promo photos"},
+             # 28/12: "le foto da inserire in promo sono lo shooting della cartella inri" →
+             # 05_INRI/Shooting (6 foto), visore a scorrimento al click (prima era un segnaposto)
+             "dirs": ["05_INRI/Shooting"]},
             {"kind": "grid", "id": "venice", "title": "Venice",
              "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
              # file mancanti: i 5 visual → segnaposto con il nome
