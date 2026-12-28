@@ -484,3 +484,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: crediti leggermente più in basso rispetto al contenuto | margine sopra dei crediti (video, loop, singoli, copertina EP) da 10 a clamp(14px, 1.2vw, 18px). `styles.css?v=213` |
 | 2026-12-29 | Eva Bloo / INRI: crediti leggermente più grandi | font-size 12 → 13px per i crediti INRI (video, loop, singoli, copertina EP). `styles.css?v=214` |
 | 2026-12-29 | Eva Bloo / INRI: crediti ancora più in basso | margine sopra crediti `clamp(20px, 1.8vw, 30px)` (30 / 25 / 20). `styles.css?v=215` |
+| 2026-12-29 | Eva Bloo / INRI: crediti abbassati ancora | margine sopra crediti `clamp(28px, 2.6vw, 44px)` (44 / 36 / 28). `styles.css?v=216` |
