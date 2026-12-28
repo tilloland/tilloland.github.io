@@ -960,12 +960,14 @@ button {
   margin: 0;
 }
 
+/* 29/12: "no l'immagine all'inizio lasciala orizzontale" → la foto in cima (001619490014,
+   3:2) resta orizzontale, nel suo formato naturale, senza ritaglio nel riquadro 4:5: la
+   larghezza resta quella stabilita (375px a 1835, 503 a 1720, 100% su mobile) e l'altezza
+   segue le proporzioni della foto (3:2). */
 .project-top-image img {
   display: block;
   width: 100%;
-  aspect-ratio: 1082 / 1350;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
   background: var(--placeholder);
 }
 

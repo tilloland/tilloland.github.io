@@ -168,7 +168,14 @@ PROJECTS = [
              # 29/12: "nella cartella inri vedi la cartella visual, il file all'interno è il
              # video visual di inri da inserire nella sezione venice" → il video va nella cella
              # INRI (05_INRI/Video Visual/inri copia.mov); gli altri 4 restano segnaposto
-             "items": ["Geppetto", "Mezza Grezza", "Pietà", "Adieu",
+             # 29/12: "il visual x geppetto" (WhatsApp Video 2026-12-01 at 11.45.14.mp4 →
+             # 05_INRI/Video Visual/geppetto.mp4, 640×368, 16s): come quello di INRI, senza
+             # audio, in loop e non cliccabile
+             "items": [{"name": "Geppetto",
+                        "video": {"src": "05_INRI/Video Visual/geppetto.mp4", "bitrate": 2500, "poster_time": 1.0,
+                                  "no_audio": True,
+                                  "alt": "Geppetto — visual: a yellow-green tinted film with figures on a cobbled street, a mask-like face among leaves and a woman looking up at the sky"}},
+                       "Mezza Grezza", "Pietà", "Adieu",
                        {"name": "INRI",
                         # 29/12: "senza audio e in loop, non bisogna cliccarci sopra" → niente
                         # traccia audio nel MP4 (no_audio), il video parte da solo e va in loop
