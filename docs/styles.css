@@ -2192,7 +2192,10 @@ button {
    (come tra le sezioni di pupa.mp3), citazione → schede 232px (già uguale), testo → contenuto
    112px (già uguale), da un blocco multimediale al successivo (videoclip/loop → foto) 112px. */
 .project[data-slug="eva-bloo-inri"] .project-body {
-  margin-top: clamp(72px, 8.6vw, 120px);
+  /* 28/12: "la scritta iniziale (six words...) me la abbassi un pochino": 24px più in basso
+     del riferimento di pupa.mp3 a 1835 (120 → 144), 20 a 1376 (118 → 138), 12 a 390
+     (72 → 84) */
+  margin-top: clamp(84px, 10vw, 144px);
 }
 
 .project-body .project-section--inri {
@@ -2384,10 +2387,10 @@ button {
 /* --- 05 Behind the Scenes: polaroid che al click si aggiungono una sopra l'altra --- */
 .inri-polaroids {
   /* 28/12: "le polaroid mettile al centro, togli lo sfondo e falle scorrere come sono adesso.
-     magari le ingrandiamo un poco": pila centrata nella pagina, polaroid senza sfondo di
-     scansione (PNG trasparenti, vedi strumenti/polaroid.swift) e un poco più grandi
-     (340 → 440px); il comportamento al click resta quello di prima. */
-  width: min(100%, 440px);
+     magari le ingrandiamo un poco" (340 → 440px) → "ingrandiscile ancora": 560px; pila
+     centrata, polaroid senza sfondo di scansione (PNG trasparenti, vedi
+     strumenti/polaroid.swift); il comportamento al click resta quello di prima. */
+  width: min(100%, 560px);
   margin-left: auto;
   margin-right: auto;
   outline: none;

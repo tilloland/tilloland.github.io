@@ -34,10 +34,10 @@ ctx.interpolationQuality = .high
 ctx.draw(img, in: CGRect(x: 0, y: 0, width: w, height: h))
 guard let data = ctx.data else { exit(1) }
 let buf = data.bindMemory(to: UInt8.self, capacity: w * h * 4)
-let stride = ctx.bytesPerRow
+let bpr = ctx.bytesPerRow
 
 func lum(_ x: Int, _ y: Int) -> Int {
-    let i = y * stride + x * 4
+    let i = y * bpr + x * 4
     return (Int(buf[i]) * 3 + Int(buf[i + 1]) * 6 + Int(buf[i + 2])) / 10
 }
 let thr = 236
@@ -86,9 +86,23 @@ for start in 0..<(w * h) where !bg[start] && !seen[start] {
 }
 for p in 0..<(w * h) { bg[p] = true }
 for p in best { bg[p] = false }
+// 28/12: "illuminale leggermente, perché sono un po' verdine": la carta delle scansioni è
+// grigio-verdina (circa RGB 225 230 224) → si alza un po' la luminosità e si toglie la
+// dominante verde (guadagni per canale + piccolo sollevamento). Solo sulla polaroid (dopo
+// aver tolto lo sfondo: prima della maschera la luminosità più alta mangerebbe i bordi).
+let rGain = 1.055, gGain = 1.025, bGain = 1.055, lift = 2.0
+func adj(_ v: UInt8, _ gain: Double) -> UInt8 {
+    return UInt8(max(0, min(255, (Double(v) * gain + lift).rounded())))
+}
+for p in best {
+    let i = (p / w) * bpr + (p % w) * 4
+    buf[i] = adj(buf[i], rGain)
+    buf[i + 1] = adj(buf[i + 1], gGain)
+    buf[i + 2] = adj(buf[i + 2], bGain)
+}
 // applica la trasparenza (i pixel sono premultiplied: azzerarli tutti e 4)
 for p in 0..<(w * h) where bg[p] {
-    let i = (p / w) * stride + (p % w) * 4
+    let i = (p / w) * bpr + (p % w) * 4
     buf[i] = 0; buf[i + 1] = 0; buf[i + 2] = 0; buf[i + 3] = 0
 }
 guard let outImg = ctx.makeImage() else { exit(1) }

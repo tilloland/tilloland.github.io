@@ -316,9 +316,9 @@
                 );
               }).join('') +
             '</div>' +
+            // 28/12: "togli la scritta sotto le polaroid 'click to...'" → resta solo il contatore
             '<div class="viewer-meta inri-polaroid-meta">' +
               '<p class="viewer-count" data-polaroid-count aria-live="polite">01 / ' + pad2(b.images.length) + '</p>' +
-              '<p class="viewer-caption" data-polaroid-hint>Click to add the next Polaroid</p>' +
             '</div>' +
           '</div>';
       } else if (b.kind === 'gallery') {
@@ -365,7 +365,6 @@
   function initPolaroids(el) {
     var figs = Array.prototype.slice.call(el.querySelectorAll('[data-polaroid]'));
     var count = el.querySelector('[data-polaroid-count]');
-    var hint = el.querySelector('[data-polaroid-hint]');
     var n = figs.length;
     if (!n) return null;
     var ndx = 1;  // quante ne sono mostrate (1..n)
@@ -381,7 +380,6 @@
         f.style.zIndex = String(i + 1);
       });
       if (count) count.textContent = pad2(ndx) + ' / ' + pad2(n);
-      if (hint) hint.textContent = ndx >= n ? 'Click to start again' : 'Click to add the next Polaroid';
     }
     function next() {
       ndx = ndx >= n ? 1 : ndx + 1;
