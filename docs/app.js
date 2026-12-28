@@ -1481,7 +1481,16 @@
               '<div class="project-top-text">' + headHTML + descHTML + '</div>' +
               renderCarousel(p.carousel) +
             '</div>'
-          : headHTML + descHTML) +
+          : (p.topImage
+            ? // foto in cima, di fianco a titolo e descrizione, nello stesso posto e della stessa
+              // grandezza del carosello "Pupe pose" di pupa.mp3 (es. Eva Bloo / INRI)
+              '<div class="project-top">' +
+                '<div class="project-top-text">' + headHTML + descHTML + '</div>' +
+                '<figure class="project-top-image">' +
+                  '<img src="' + esc(p.topImage.src) + '" width="' + p.topImage.w + '" height="' + p.topImage.h + '" alt="' + esc(p.topImage.alt) + '" decoding="async" fetchpriority="high">' +
+                '</figure>' +
+              '</div>'
+            : headHTML + descHTML)) +
         // Come si presenta la copertina negli altri casi:
         // - "slideshow": nessuna figura separata, la copertina è la prima diapositiva del visore
         // - "sticker": l'adesivo è dentro l'intestazione (sopra)

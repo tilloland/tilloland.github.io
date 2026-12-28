@@ -86,6 +86,14 @@ PROJECTS = [
         # successive sono senza numero). Niente hero in cima (copertina EP nella sezione INRI).
         # File mancanti → segnaposto: dischi dei 3 singoli, foto promo, 5 visual di Venice.
         "no_hero": True,
+        # 28/12: "all'inizio della sezione metti questa immagine (001619490018.jpg), posiziona
+        # l'immagine nello stesso posto della stessa grandezza di queste" (il carosello "Pupe
+        # pose" di pupa.mp3, di fianco a titolo e descrizione) → immagine in cima, riquadro 4:5
+        # a destra del testo (renderProject: .project-top > .project-top-image).
+        "top_image": {
+            "src": "04_Dio Noodo/Shooting/001619490018.jpg",
+            "alt": "Eva Bloo wearing sunglasses, a white T-shirt and a fur coat, standing in front of a stone staircase and a church cross",
+        },
         "blocks": [
             # 28/12: "togliamo la sezione the singles e quel testo lo inseriamo nella pagina come
             # questo per pupa.mp3" → via intestazione e testo semplice: il testo (tra « … ») è il
@@ -775,6 +783,15 @@ def build():
                              "bitrate": int(vcfg.get("bitrate") or 3000),
                              "poster_time": float(vcfg.get("poster_time") or 1.0),
                              "w": 0, "h": 0, "duration": 0.0})
+        # "top_image" del progetto (es. Eva Bloo / INRI): foto in cima, di fianco a titolo e
+        # descrizione, come il carosello di pupa.mp3 → top-image.jpg (max 1800px, qualità 80)
+        if p.get("top_image"):
+            tsrc = base / p["top_image"]["src"]
+            if not tsrc.exists():
+                sys.exit(f"Immagine in cima non trovata: {tsrc}")
+            jobs.append({"kind": "feature", "part": "cover", "slug": slug, "fid": "top-image", "src": tsrc,
+                         "dst": tmp / slug / "top-image.jpg", "w": 0, "h": 0,
+                         "max_dim": GALLERY_MAX, "quality": GALLERY_QUALITY})
         # "blocks" del progetto (es. Eva Bloo / INRI): pagina a blocchi (renderBlocks in app.js)
         for blk in p.get("blocks", []):
             bk = blk.get("kind")
@@ -1124,6 +1141,11 @@ def build():
                     item["credits"] = [{"role": r, "name": nm} for r, nm in blk.get("credits", [])]
                 blist.append(item)
             blocks_out = blist
+        top_image_out = None
+        if p.get("top_image"):
+            tj = next(j for j in jobs if j["kind"] == "feature" and j["slug"] == slug and j.get("fid") == "top-image" and j["part"] == "cover")
+            top_image_out = {"src": f"assets/img/{slug}/{tj['dst'].name}", "w": tj["w"], "h": tj["h"],
+                             "alt": p["top_image"].get("alt") or ""}
         showcases_out = []
         for entry in p.get("_showcases", []):
             scw = entry["cfg"]
@@ -1166,6 +1188,7 @@ def build():
             "features": features_out or None,  # es. pupa.mp3 → i singoli (cover + CD animato al passaggio del cursore)
             "songs": songs_out,  # es. Eva Bloo / INRI → una sezione per canzone: nome, carta, testo, cover, video visual
             "blocks": blocks_out,  # pagine a blocchi (es. Eva Bloo / INRI → renderBlocks in app.js)
+            "topImage": top_image_out,  # es. Eva Bloo / INRI → foto in cima, come il carosello "Pupe pose" di pupa.mp3
             "notes": ([{"title": n.get("title") or None, "paragraphs": list(n.get("paragraphs") or [])}
                        for n in p.get("notes", [])] or None),  # es. Eva Bloo / INRI → "Concept + Aesthetic" (sezione di solo testo)
             "videos": videos_out,  # es. pupa.mp3 → sezione "Video" (MP4 + poster)
