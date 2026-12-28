@@ -190,9 +190,11 @@ PROJECTS = [
              "text": "Written on the way to university, the songs return to where they began.",
              # 28/12: "le foto da inserire in promo sono lo shooting della cartella inri" →
              # 05_INRI/Shooting (6 foto), visore a scorrimento al click (prima era un segnaposto)
-             # 29/12: "la prima immagine della parte promo è 001621680010" → quel file va per
-             # primo (poi le altre in ordine naturale: 007, 022, 024, 025, 026)
-             "dirs": ["05_INRI/Shooting"], "first": "001621680010.jpg"},
+             # 29/12: "la prima immagine della parte promo è 001621680010" → 29/12: "la copertina
+             # dello shooting inri è nominata nella cartella con 01.jpg": ora in
+             # 05_INRI/Shooting c'è 01.jpg (la copertina) → va per prima, poi le altre in
+             # ordine naturale (007, 010, 022, 024, 025, 026): 7 foto in tutto
+             "dirs": ["05_INRI/Shooting"], "first": "01.jpg"},
             # 29/12: "al posto di venice, l'ultima sezione la chiamiamo visuals" → titolo "Visuals"
             # 29/12: "aggiungi i crediti per i visula: Directed & edited by: Ufficio Pupa"
             {"kind": "grid", "id": "venice", "title": "Visuals",

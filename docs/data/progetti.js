@@ -305,14 +305,14 @@ window.PORTFOLIO = {
             },
             {
               "src": "assets/img/eva-bloo-inri/promo-04.jpg",
-              "w": 1193,
-              "h": 1800,
+              "w": 1800,
+              "h": 1193,
               "alt": "INRI — Promo, image 4"
             },
             {
               "src": "assets/img/eva-bloo-inri/promo-05.jpg",
-              "w": 1800,
-              "h": 1193,
+              "w": 1193,
+              "h": 1800,
               "alt": "INRI — Promo, image 5"
             },
             {
@@ -320,6 +320,12 @@ window.PORTFOLIO = {
               "w": 1800,
               "h": 1193,
               "alt": "INRI — Promo, image 6"
+            },
+            {
+              "src": "assets/img/eva-bloo-inri/promo-07.jpg",
+              "w": 1800,
+              "h": 1193,
+              "alt": "INRI — Promo, image 7"
             }
           ],
           "placeholder": null
