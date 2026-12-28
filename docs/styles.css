@@ -949,11 +949,14 @@ button {
    cover). */
 .project-top .project-top-image {
   justify-self: center;
-  /* 28/12: "immagine iniziale eccessivamente grande, rimpicciolisci": 3/4 del carosello di
-     pupa.mp3 → 468×584 a 1835 (prima 624×779), 505×630 a 1376 (prima 674×841) */
-  width: min(100%, calc((100vh - 96px) * 1082 / 1350 * 0.75));
+  /* 28/12: "immagine iniziale eccessivamente grande, rimpicciolisci" (3/4 del carosello di
+     pupa.mp3) → "e rimpicciolire ancora" (0,6): 374×467 a 1835 (prima 468×584, all'inizio
+     624×779), 404×504 a 1376 */
+  width: min(100%, calc((100vh - 96px) * 1082 / 1350 * 0.6));
   max-width: 100%;
-  margin: clamp(-86px, -4.4vw, -64px) 0 0;
+  /* 28/12: "immagine iniziale da abbassare": via l'alzamento negativo di pupa.mp3; la foto
+     parte a filo del titolo INRI (prima stava ~81px più in alto a 1835) */
+  margin: 0;
 }
 
 .project-top-image img {
@@ -2270,10 +2273,10 @@ button {
   display: block;
   border-radius: 50%;
   background: conic-gradient(from 30deg,
-    #c9ccd4 0deg, #f2f3f5 22deg, #f2c4cf 48deg, #f5e4a6 78deg,
-    #c6e6cd 108deg, #bfdcf0 138deg, #d8c4ee 168deg, #cacdd5 200deg,
-    #f0c6d0 232deg, #f4e3ab 262deg, #c8e6cf 292deg, #c3ddf1 322deg,
-    #d6c8ec 344deg, #c9ccd4 360deg);
+    #c8ccd5 0deg, #eef0f4 26deg, #f1d0d9 52deg, #f2e6bb 80deg,
+    #cfe7d5 110deg, #c7dfef 140deg, #dcceee 170deg, #cdd0d8 202deg,
+    #eed9df 234deg, #f2e7c0 264deg, #d4e8da 294deg, #cde1ef 324deg,
+    #d9d1e8 346deg, #c8ccd5 360deg);
   transform: rotate(0deg);
   transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: transform;
