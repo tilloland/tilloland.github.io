@@ -14,7 +14,8 @@
   var overlayContent = document.getElementById('overlay-content');
   var overlayClose = overlay.querySelector('[data-close]');
   var overlayCloseLabel = overlay.querySelector('[data-close-label]');
-  var overlayNext = overlay.querySelector('[data-next]');
+  // 29/12: in alto a destra nella pagina progetto c'è il tasto "Info" (prima "Next project →")
+  var overlayInfo = overlay.querySelector('.overlay-next');
 
   var current = null; // { type: 'project', slug } | { type: 'info' } | null
 
@@ -1557,17 +1558,11 @@
     return overlayContent.querySelector('.project-hero img');
   }
 
-  function nextOf(slug) {
-    var idx = DATA.projects.findIndex(function (p) { return p.slug === slug; });
-    return DATA.projects[(idx + 1) % DATA.projects.length];
-  }
-
   /* ------------------------------------------------------------------ */
   /* Contenuti dell'overlay                                              */
   /* ------------------------------------------------------------------ */
 
   function renderProject(p) {
-    var next = nextOf(p.slug);
     var discipline = p.discipline || catLabel(p.category);
     teardownViewers();
 
@@ -1650,9 +1645,7 @@
       footerHTML();
 
     overlay.dataset.mode = 'project';
-    overlayNext.hidden = false;
-    overlayNext.dataset.nextSlug = next.slug;
-    overlayNext.setAttribute('aria-label', 'Next project: ' + next.title);
+    overlayInfo.hidden = false;
     if (overlayCloseLabel) overlayCloseLabel.textContent = 'All projects';
     setupViewers();
   }
@@ -1685,8 +1678,7 @@
       '</article>';
 
     overlay.dataset.mode = 'info';
-    overlayNext.hidden = true;
-    overlayNext.dataset.nextSlug = '';
+    overlayInfo.hidden = true;
     if (overlayCloseLabel) overlayCloseLabel.textContent = 'Close';
   }
 
@@ -1763,39 +1755,12 @@
     overlayClose.focus({ preventScroll: true });
   }
 
-  // Passa a un altro progetto senza chiudere il pannello (pulsante "Next project" in alto).
-  function goToProject(slug) {
-    var project = bySlug.get(slug);
-    if (!project) return;
-    var target = { type: 'project', slug: slug };
-    var state = history.state && history.state.facade === true ? { facade: true } : { facade: false };
-    history.replaceState(state, '', hashFor(target));
-
-    clearTransitionNames();
-    renderProject(project);
-    current = target;
-    overlayScroll.scrollTop = 0;
-
-    if (!reduceMotion.matches) {
-      overlayContent.animate([
-        { opacity: 0, transform: 'translateY(10px)' },
-        { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 380, easing: 'cubic-bezier(0.22, 0.61, 0.16, 1)' });
-    }
-    var title = overlayContent.querySelector('.project-title');
-    if (title) {
-      title.setAttribute('tabindex', '-1');
-      title.focus({ preventScroll: true });
-    }
-  }
-
   function cleanupOverlay() {
     teardownViewers();
     document.documentElement.classList.remove('is-locked');
     clearTransitionNames();
     overlayContent.innerHTML = '';
-    overlayNext.hidden = true;
-    overlayNext.dataset.nextSlug = '';
+    overlayInfo.hidden = true;
     delete overlay.dataset.mode;
     current = null;
   }
@@ -1881,11 +1846,6 @@
 
     if (e.target.closest('[data-close]')) {
       requestClose();
-      return;
-    }
-
-    if (e.target.closest('[data-next]')) {
-      if (overlayNext.dataset.nextSlug) goToProject(overlayNext.dataset.nextSlug);
       return;
     }
 

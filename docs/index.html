@@ -39,7 +39,9 @@
         <div class="overlay-bar-inner">
           <button class="text-btn overlay-close" type="button" data-close>← <span data-close-label>Close</span></button>
           <span class="overlay-brand" aria-hidden="true">Martina Bonora</span>
-          <button class="text-btn overlay-next" type="button" data-next hidden>Next project →</button>
+          <!-- 29/12: "al posto del tasto Next project, sostituiscilo con il tasto Info":
+               in alto a destra nella pagina progetto c'è "Info" (apre la pagina Info, come in home) -->
+          <button class="text-btn overlay-next" type="button" data-open-info aria-haspopup="dialog" hidden>Info</button>
         </div>
       </div>
       <div id="overlay-content"></div>
@@ -47,6 +49,6 @@
   </dialog>
 
   <script src="data/progetti.js?v=140"></script>
-  <script src="app.js?v=95"></script>
+  <script src="app.js?v=96"></script>
 </body>
 </html>

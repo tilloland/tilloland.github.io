@@ -502,3 +502,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Meraviglioso Podcast: sticker spostato più a destra | `.project--sticker .project-sticker` left 322.2 → 386.2px (non copre più il titolo). `styles.css?v=226` |
 | 2026-12-29 | Meraviglioso Podcast: sticker leggermente più a sinistra | left 386.2 → 364.2px. `styles.css?v=227` |
 | 2026-12-29 | Meraviglioso Podcast: sticker 2 mm più a destra | left 364.2 → 371.8px. `styles.css?v=228` |
+| 2026-12-29 | Tasto in alto a destra nella pagina progetto: da "Next project →" a "Info" | `index.html` `.overlay-next` → `data-open-info` "Info"; `app.js` rimossi nextOf/goToProject/ramo data-next; Info apre `#info`, Close torna al progetto. `app.js?v=96` |
