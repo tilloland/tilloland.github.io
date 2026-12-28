@@ -2481,10 +2481,12 @@ button {
 /* griglia uguale per tutti (Venice: Geppetto, Mezza Grezza, Pietà, Adieu, INRI) */
 /* 29/12: "nella sezione venice i video saranno orizzontali (del formato di inri), adatta i
    riquadri e gli spazzi": celle 16:9 (come il visual di INRI, 1920×1080) invece di 4:5, con
-   spazi un poco più ampi tra le celle per bilanciare l'altezza minore. */
+   spazi un poco più ampi tra le celle per bilanciare l'altezza minore → "i visual
+   dell'album (i video di venezia) mettili piuttosto su due righe che così si vedono poco":
+   3 colonne su desktop (3 + 2 = due righe, celle 16:9 di 548×308 a 1835), 2 su mobile. */
 .inri-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: clamp(18px, 2.4vw, 40px);
   row-gap: clamp(22px, 2.8vw, 48px);
   align-items: start;
