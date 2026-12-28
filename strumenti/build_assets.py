@@ -92,9 +92,11 @@ PROJECTS = [
         # l'immagine nello stesso posto della stessa grandezza di queste" (il carosello "Pupe
         # pose" di pupa.mp3, di fianco a titolo e descrizione) → immagine in cima, riquadro 4:5
         # a destra del testo (renderProject: .project-top > .project-top-image).
+        # 29/12: "come immagine all'inizio della pagina metti questa: 001619490014.jpg"
+        # (prima 001619490018.jpg) — stesso riquadro 4:5 in cima, a destra del testo
         "top_image": {
-            "src": "04_Dio Noodo/Shooting/001619490018.jpg",
-            "alt": "Eva Bloo wearing sunglasses, a white T-shirt and a fur coat, standing in front of a stone staircase and a church cross",
+            "src": "04_Dio Noodo/Shooting/001619490014.jpg",
+            "alt": "Eva Bloo in a white T-shirt and jeans walking along a stone ledge by the sea, under a pale cloudy sky",
         },
         "blocks": [
             # 28/12: "togliamo la sezione the singles e quel testo lo inseriamo nella pagina come

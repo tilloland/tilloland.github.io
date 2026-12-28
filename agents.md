@@ -473,3 +473,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: frase iniziale senza virgolette e senza corsivo | Tolte « » dal testo del blocco `quote`; `font-style: normal` sulla citazione INRI. `progetti.js?v=116`, `styles.css?v=205` |
 | 2026-12-29 | Eva Bloo / INRI: prima immagine Promo = 001621680010.jpg, sezione "Venice" rinominata "Visuals", testo Promo "…return to where she began." | `order_first` + `"first": "001621680010.jpg"` nel blocco `promo`; `title: "Visuals"` nel blocco `grid` `venice`; nuovo testo Promo. `progetti.js?v=117–120` |
 | 2026-12-29 | Eva Bloo / INRI: testo Promo torna a "…where they began." | `build_assets.py` blocco `promo` text aggiornato. `progetti.js?v=121` |
+| 2026-12-29 | Eva Bloo / INRI: immagine iniziale sostituita con 001619490014.jpg | `build_assets.py` `top_image.src` → `04_Dio Noodo/Shooting/001619490014.jpg` + nuovo alt; stesso slot 4:5. `progetti.js?v=122` |

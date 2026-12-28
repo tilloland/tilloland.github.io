@@ -399,9 +399,9 @@ window.PORTFOLIO = {
       ],
       "topImage": {
         "src": "assets/img/eva-bloo-inri/top-image.jpg",
-        "w": 1193,
-        "h": 1800,
-        "alt": "Eva Bloo wearing sunglasses, a white T-shirt and a fur coat, standing in front of a stone staircase and a church cross"
+        "w": 1800,
+        "h": 1192,
+        "alt": "Eva Bloo in a white T-shirt and jeans walking along a stone ledge by the sea, under a pale cloudy sky"
       },
       "notes": null,
       "videos": null,
