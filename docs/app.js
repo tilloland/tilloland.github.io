@@ -259,7 +259,7 @@
         inner = '<div class="inri-singles">' + b.items.map(function (it) {
           var disc = it.disc
             ? '<figure class="single-disc"><img src="' + esc(it.disc.src) + '" width="' + it.disc.w + '" height="' + it.disc.h + '" alt="' + esc(it.disc.alt) + '" decoding="async"></figure>'
-            : '<figure class="single-disc single-disc--missing" role="img" aria-label="CD artwork coming soon"><span>CD</span></figure>';
+            : '<figure class="single-disc single-disc--blue" role="img" aria-label="Blue CD"><span class="cd"><span class="cd-shine"></span><span class="cd-hub"></span></span></figure>';
           return (
             '<section class="inri-single" aria-label="' + esc(it.title) + '">' +
               '<header class="section-head">' +

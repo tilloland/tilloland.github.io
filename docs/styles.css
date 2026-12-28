@@ -2201,7 +2201,9 @@ button {
 }
 
 .inri-card-name {
-  margin-top: 12px;
+  /* scrittina sotto il CD un po' più in basso (28/12: "le scrittine sotto i cd vanno
+     abbassate leggermente"): 12 → 22px a 1835 (14 su mobile) */
+  margin-top: clamp(14px, 1.2vw, 22px);
   font-size: 12px;
   line-height: 1.3;
   letter-spacing: 0.01em;
@@ -2209,25 +2211,82 @@ button {
   text-align: center;
 }
 
-/* disco segnaposto (manca il PNG del CD): cerchio grigio con "CD" */
-.single-disc--missing {
+/* CD blu con riflessi (28/12: "il cd fallo tutto blu, tipo questi che sono blu con riflessi ecc,
+   magari quando il cd scorre fuori cambiano anche i riflessi per farlo sembrare reale"):
+   disco segnaposto in CSS — blu metallizzato con raggi di luce (conic-gradient) e mozzo
+   chiaro con foro al centro; quando il CD esce dalla cover (hover/focus su .single) i
+   riflessi ruotano (1,3s), come il CD di pupa.mp3. */
+.single-disc--blue {
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
 }
 
-.single-disc--missing span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.single-disc--blue .cd {
+  position: relative;
+  display: block;
   width: 84.3%;
   height: 84.3%;
   border-radius: 50%;
-  background: #efefef;
-  color: var(--muted);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
+  overflow: hidden;
+  background: #1b43b8;
+  box-shadow: inset 0 0 0 1px rgba(8, 24, 90, 0.45), inset 0 0 3px 1px rgba(255, 255, 255, 0.4);
+}
+
+.single-disc--blue .cd-shine {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+    #14318f 0deg, #4d86ff 16deg, #d7e7ff 32deg, #2c5fd8 48deg, #10287a 64deg,
+    #5f97ff 80deg, #eef5ff 96deg, #3a6fe4 112deg, #0f2a84 128deg, #6ea4ff 144deg,
+    #cfe2ff 160deg, #2452c8 176deg, #0d2370 192deg, #5a92ff 208deg, #e3efff 224deg,
+    #3366dc 240deg, #102b86 256deg, #78adff 272deg, #d9e8ff 288deg, #2b5bd4 304deg,
+    #0e267c 320deg, #639bff 336deg, #c9deff 352deg, #14318f 360deg);
+  transform: rotate(0deg);
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+/* bordo del disco: leggero alone chiaro + orlo scuro */
+.single-disc--blue .cd::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side at 50% 50%,
+    rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.12) 86%,
+    rgba(214, 232, 255, 0.45) 95%, rgba(8, 24, 90, 0.5) 100%);
+  pointer-events: none;
+}
+
+/* mozzo del CD: anello chiaro e foro al centro (bianco, come lo sfondo della pagina) */
+.single-disc--blue .cd-hub {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side at 50% 50%,
+    #ffffff 0 11%,
+    #cfd9e6 11% 12.6%,
+    #eef2f7 12.6% 18.5%,
+    #d3dce8 18.5% 20.5%,
+    #e9eef5 20.5% 30.5%,
+    #c5d1e0 30.5% 32.5%,
+    #edf1f6 32.5% 34%,
+    rgba(12, 30, 96, 0.55) 34.2% 34.8%,
+    rgba(255, 255, 255, 0) 35%);
+}
+
+/* quando il CD esce dalla cover, i riflessi ruotano (come il CD di pupa.mp3) */
+@media (min-width: 640px) {
+  .single:hover .single-disc--blue .cd-shine,
+  .single:focus-visible .single-disc--blue .cd-shine {
+    transform: rotate(220deg);
+    transition-duration: 1.3s;
+  }
 }
 
 /* --- videoclip YouTube (02 Corri Cavalla, 04 Dio Noodo) --- */
