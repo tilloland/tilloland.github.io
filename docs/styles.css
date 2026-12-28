@@ -949,7 +949,9 @@ button {
    cover). */
 .project-top .project-top-image {
   justify-self: center;
-  width: min(100%, calc((100vh - 96px) * 1082 / 1350));
+  /* 28/12: "immagine iniziale eccessivamente grande, rimpicciolisci": 3/4 del carosello di
+     pupa.mp3 → 468×584 a 1835 (prima 624×779), 505×630 a 1376 (prima 674×841) */
+  width: min(100%, calc((100vh - 96px) * 1082 / 1350 * 0.75));
   max-width: 100%;
   margin: clamp(-86px, -4.4vw, -64px) 0 0;
 }
@@ -2239,9 +2241,11 @@ button {
 
 /* CD in CSS (28/12: "il cd fallo tutto blu, tipo questi che sono blu con riflessi ecc, magari
    quando il cd scorre fuori cambiano anche i riflessi" → "i cd sono troppo riflessati falli
-   più semplici e meno blu" → "più reali proprio"): disco argentato con pochi riflessi tenui
-   e una lieve tinta azzurra (conic-gradient), mozzo chiaro con foro al centro; quando il CD
-   esce dalla cover (hover/focus su .single) i riflessi ruotano (1,3s), come il CD di pupa.mp3. */
+   più semplici e meno blu" → "più reali proprio" → "per i cd vorrei i riflessi un poco
+   arcobaleno, così sono troppo bianchi, non esagerato eh"): disco argentato con riflessi
+   tenui dai colori pastello dell'arcobaleno (rosa, giallo, verde menta, azzurro, lilla) e
+   mozzo chiaro con foro al centro; quando il CD esce dalla cover (hover/focus su .single) i
+   riflessi ruotano (1,3s), come il CD di pupa.mp3. */
 .single-disc--blue {
   display: flex;
   align-items: center;
@@ -2256,8 +2260,8 @@ button {
   height: 84.3%;
   border-radius: 50%;
   overflow: hidden;
-  background: #b9c8dc;
-  box-shadow: inset 0 0 0 1px rgba(60, 75, 100, 0.35), inset 0 0 3px 1px rgba(255, 255, 255, 0.4);
+  background: #c2c6cf;
+  box-shadow: inset 0 0 0 1px rgba(60, 70, 90, 0.35), inset 0 0 3px 1px rgba(255, 255, 255, 0.4);
 }
 
 .single-disc--blue .cd-shine {
@@ -2266,9 +2270,10 @@ button {
   display: block;
   border-radius: 50%;
   background: conic-gradient(from 30deg,
-    #c3d0e2 0deg, #eef3fa 40deg, #a9bbd4 86deg, #dbe4f0 126deg,
-    #b3c4dc 176deg, #e8eef6 214deg, #a4b7d1 262deg, #e4ebf4 302deg,
-    #c3d0e2 360deg);
+    #c9ccd4 0deg, #f2f3f5 22deg, #f2c4cf 48deg, #f5e4a6 78deg,
+    #c6e6cd 108deg, #bfdcf0 138deg, #d8c4ee 168deg, #cacdd5 200deg,
+    #f0c6d0 232deg, #f4e3ab 262deg, #c8e6cf 292deg, #c3ddf1 322deg,
+    #d6c8ec 344deg, #c9ccd4 360deg);
   transform: rotate(0deg);
   transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: transform;
