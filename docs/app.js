@@ -275,7 +275,9 @@
               (it.card ? '<p class="inri-card-name">' + esc(it.card) + '</p>' : '') +
             '</section>'
           );
-        }).join('') + '</div>';
+        }).join('') + '</div>' +
+          // crediti sotto le cover dei tre singoli, una volta sola sotto tutto il blocco
+          (b.caption ? '<p class="video-caption inri-credits-caption">' + esc(b.caption) + '</p>' : '');
       } else if (b.kind === 'clip') {
         var yt = b.youtube;
         inner =
@@ -331,6 +333,8 @@
         inner =
           '<figure class="inri-epcover">' +
             '<img src="' + esc(b.image.src) + '" width="' + b.image.w + '" height="' + b.image.h + '" alt="' + esc(b.image.alt) + '" loading="lazy" decoding="async">' +
+            // crediti sotto la copertina dell'EP, a filo sinistro della copertina
+            (b.caption ? '<figcaption class="video-caption inri-credits-caption">' + esc(b.caption) + '</figcaption>' : '') +
           '</figure>';
       } else if (b.kind === 'grid' && b.items) {
         // celle della griglia (es. Venice): immagine, video (autoplay muto in loop, come i

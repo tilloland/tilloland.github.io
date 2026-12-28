@@ -2373,6 +2373,24 @@ button {
   margin: 10px 0 0;
 }
 
+/* crediti sotto i video (29/12: "una voce per riga, allineato al bordo sinistro del video"):
+   una riga per ogni voce, come le didascalie di pupa.mp3 (12px, grigio, a filo sinistro) */
+.inri-clip .video-caption,
+.inri-loops-caption {
+  white-space: pre-line;
+  text-align: left;
+}
+
+/* crediti sotto le cover dei tre singoli e sotto la copertina dell'EP (29/12): stesso stile
+   delle didascalie dei video (12px, grigio, una voce per riga), a filo sinistro del blocco /
+   della copertina, 10px sotto */
+.inri-credits-caption {
+  width: auto;
+  margin: 10px 0 0;
+  white-space: pre-line;
+  text-align: left;
+}
+
 /* --- 03 Art Attack: tre video in loop affiancati (muti, partenza automatica) --- */
 .inri-loops {
   display: grid;

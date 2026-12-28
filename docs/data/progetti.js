@@ -112,7 +112,8 @@ window.PORTFOLIO = {
               },
               "disc": null
             }
-          ]
+          ],
+          "caption": "Graphics: Nic Paranoia\nArt direction: Ufficio Pupa"
         },
         {
           "kind": "clip",
@@ -123,7 +124,7 @@ window.PORTFOLIO = {
           "youtube": {
             "id": "Uyc3dqAYiao",
             "title": "Eva Bloo - CORRI CAVALLA",
-            "caption": "“Corri Cavalla” Music Video, directed and edited by Icymira"
+            "caption": "Directed & edited by: Mario Tedesco\nCreative direction: Ufficio Pupa\nDOP: Whoslazza\nSet photography: Martina Bonora\nSet design & styling: Ufficio Pupa\nStarring: Eva Bellò, Cecilia Bounous, Nice Benelli, Chiara Borri, Sara Bellò, Anna Marrocchesi Marzi"
           },
           "gallery": null
         },
@@ -135,7 +136,7 @@ window.PORTFOLIO = {
           "text": "Performance as compulsion. The track speaks of the permanent dissatisfaction of a hyperconnected life and of the failed effort to appear as one wishes to be seen. Three visuals for social media translate it into games, abundance and the fear of missing out. Built as seamless loops, they offer no way out.",
           "youtube": null,
           "gallery": null,
-          "caption": "Visuals, directed and edited by Icymira",
+          "caption": "Directed & edited by: Mario Tedesco\nCreative direction: Ufficio Pupa\nSet design & styling: Ufficio Pupa",
           "loops": [
             {
               "src": "assets/img/eva-bloo-inri/loop-art-attack-1.mp4",
@@ -169,7 +170,7 @@ window.PORTFOLIO = {
           "youtube": {
             "id": "DXnO9eKufzo",
             "title": "Eva Bloo - DIO NOODO",
-            "caption": "“Dio Noodo” Music Video, directed by Simone Peluso"
+            "caption": "Directed by: Simone Peluso\nDOP: Alessandro Ressia\nProduction: borotalco.tv\nStyling & set photography: Ufficio Pupa\nMUA: Sara Salvestrel\nColor: Alberto Bandini\nGraphics: Marina De Iuliis\nStarring: Eva Bellò, Isabel Favaretto, Irene Fedrigo, Letizia Salvati"
           },
           "gallery": null
         },
@@ -271,7 +272,8 @@ window.PORTFOLIO = {
             "w": 1600,
             "h": 1600,
             "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols"
-          }
+          },
+          "caption": "Graphics: Nic Paranoia\nArt direction: Ufficio Pupa"
         },
         {
           "kind": "gallery",

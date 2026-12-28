@@ -108,6 +108,10 @@ PROJECTS = [
              # via le virgolette caporali « … » dal testo (l'italic è tolto via CSS)
              "text": "Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own."},
             {"kind": "singles", "id": "singles",
+             # 29/12: "aggiungi i crediti sotto le cover dei tre singoli (una volta sola, sotto
+             # tutto il blocco) e sotto la copertina dell'EP, nello stesso stile dei crediti
+             # dei video"
+             "caption": "Graphics: Nic Paranoia\nArt direction: Ufficio Pupa",
              "items": [
                  {"id": "corri-cavalla", "title": "Corri Cavalla", "card": "Knight of Cups", "cover": "Cover/Corri cavalla.png",
                   "cover_alt": "Cover of the single Corri Cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"},
@@ -122,14 +126,24 @@ PROJECTS = [
              # 28/12: "sotto il video di Corri cavalla metti come in dio noodo ma "Corri Cavalla"
             # Music Video, directed by Icymira"
             "youtube": {"id": "Uyc3dqAYiao", "title": "Eva Bloo - CORRI CAVALLA",
-                        # 28/12: "sotto corri cavalla il video alla scritta aggiungi directed and edited"
-                        "caption": "“Corri Cavalla” Music Video, directed and edited by Icymira"}},
+                        # 29/12: "nella pagina INRI cambia solo i crediti ... mettili sotto ogni
+                        # video, al posto di quelli che ci sono, nello stile delle didascalie di
+                        # pupa.mp3: testo piccolo e grigio, una voce per riga, allineato al bordo
+                        # sinistro del video. Copia nomi e ruoli esattamente."
+                        "caption": "Directed & edited by: Mario Tedesco\n"
+                                   "Creative direction: Ufficio Pupa\n"
+                                   "DOP: Whoslazza\n"
+                                   "Set photography: Martina Bonora\n"
+                                   "Set design & styling: Ufficio Pupa\n"
+                                   "Starring: Eva Bellò, Cecilia Bounous, Nice Benelli, Chiara Borri, Sara Bellò, Anna Marrocchesi Marzi"}},
              # 29/12: "togli dalla sezione corricavalla, art attack, dio noodo le immagino" →
              # via il visore delle foto di scena (02_Corri Cavalla/Shooting)
             {"kind": "loops", "id": "art-attack", "num": "02", "title": "Art Attack",
              "text": "Performance as compulsion. The track speaks of the permanent dissatisfaction of a hyperconnected life and of the failed effort to appear as one wishes to be seen. Three visuals for social media translate it into games, abundance and the fear of missing out. Built as seamless loops, they offer no way out.",
-             # 28/12: "sotto i video di art attack scrivi Visuals, directed and edited by Icymira"
-             "caption": "Visuals, directed and edited by Icymira",
+             # 29/12: crediti sotto i video di Art Attack (una volta sola, sotto tutti e tre)
+             "caption": "Directed & edited by: Mario Tedesco\n"
+                        "Creative direction: Ufficio Pupa\n"
+                        "Set design & styling: Ufficio Pupa",
              "loops": [
                  {"src": "03_Art Attack/Video Visual/evabloo - artattack_snippet_def2.mov", "bitrate": 3000, "poster_time": 1.0,
                   "alt": "Art Attack — loop video: a retro game screen with a health bar and the words Art Attack — Play Again over a girl standing on a bed in a pink room"},
@@ -143,7 +157,15 @@ PROJECTS = [
              "text": "Nudity as total exposure. Born from a road accident and described by Eva Bloo as her manifesto, the song draws a parallel with the Passion of Christ: a love that wins by losing, needs no embellishment and is not afraid to look ridiculous. The music video was shot entirely on 35mm film.",
              # 27/12: "per dio noodo inserisci il video di questo link: https://youtu.be/DXnO9eKufzo…"
              "youtube": {"id": "DXnO9eKufzo", "title": "Eva Bloo - DIO NOODO",
-                         "caption": "“Dio Noodo” Music Video, directed by Simone Peluso"}},
+                         # 29/12: crediti sotto il video di Dio Noodo
+                         "caption": "Directed by: Simone Peluso\n"
+                                    "DOP: Alessandro Ressia\n"
+                                    "Production: borotalco.tv\n"
+                                    "Styling & set photography: Ufficio Pupa\n"
+                                    "MUA: Sara Salvestrel\n"
+                                    "Color: Alberto Bandini\n"
+                                    "Graphics: Marina De Iuliis\n"
+                                    "Starring: Eva Bellò, Isabel Favaretto, Irene Fedrigo, Letizia Salvati"}},
              # 29/12: via il visore delle foto di scena (04_Dio Noodo/Shooting)
             {"kind": "polaroids", "id": "behind-the-scenes", "title": "Behind the Scenes",
              "text": "The making of the video, documented from start to finish: a process as compelling as its outcome.",
@@ -151,7 +173,8 @@ PROJECTS = [
             {"kind": "cover", "id": "inri", "title": "INRI",
              "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
              "image": "02.JPG",
-             "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols"},
+             "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols",
+             "caption": "Graphics: Nic Paranoia\nArt direction: Ufficio Pupa"},
             {"kind": "gallery", "id": "promo", "title": "Promo",
              # 29/12: "il testo di promo cambia in : written on the way to university, the
              # songs return to where she began" → "il testo della promo torna ad essere
@@ -1183,6 +1206,7 @@ def build():
                                     "cover": {"src": f"assets/img/{slug}/{cj['dst'].name}", "w": cj["w"], "h": cj["h"], "alt": it.get("cover_alt") or ""},
                                     "disc": ({"src": f"assets/img/{slug}/{dj['dst'].name}", "w": dj["w"], "h": dj["h"], "alt": it.get("disc_alt") or ""} if dj else None)})
                     item["items"] = its
+                    item["caption"] = blk.get("caption") or None
                 elif bk in ("clip", "loops", "gallery", "polaroids"):
                     gal = blk.get("gallery") if bk in ("clip", "loops") else blk
                     imgs = []
@@ -1218,6 +1242,7 @@ def build():
                 elif bk == "cover":
                     cj = next(j for j in jobs if j["kind"] == "feature" and j["slug"] == slug and j.get("fid") == f"blk-{bid}" and j["part"] == "cover")
                     item["image"] = {"src": f"assets/img/{slug}/{cj['dst'].name}", "w": cj["w"], "h": cj["h"], "alt": blk.get("alt") or ""}
+                    item["caption"] = blk.get("caption") or None
                 elif bk == "grid":
                     gitems = []
                     for k, it in enumerate(blk.get("items", []), start=1):
