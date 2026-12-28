@@ -500,3 +500,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Il Ricettario: simbolino visibile solo con il libro chiuso (come "Read again" che appare solo alla fine) | `.book-hint` hidden di default, mostrato da `.book.is-shut .book-hint` con fade 0,45s. `styles.css?v=225` |
 | 2026-12-29 | Amore Genetliaco: stesso simbolino "libro da sfogliare" del Ricettario (solo a libro chiuso) | `amore-genetliaco.book_hint: True` → `p.bookHint`. `progetti.js?v=140` |
 | 2026-12-29 | Meraviglioso Podcast: sticker spostato più a destra | `.project--sticker .project-sticker` left 322.2 → 386.2px (non copre più il titolo). `styles.css?v=226` |
+| 2026-12-29 | Meraviglioso Podcast: sticker leggermente più a sinistra | left 386.2 → 364.2px. `styles.css?v=227` |
