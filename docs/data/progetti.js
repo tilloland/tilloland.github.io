@@ -67,7 +67,7 @@ window.PORTFOLIO = {
           "id": "singles-quote",
           "num": null,
           "title": null,
-          "text": "« Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own. »"
+          "text": "Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own."
         },
         {
           "kind": "singles",

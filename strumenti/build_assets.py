@@ -102,7 +102,9 @@ PROJECTS = [
             # blocco citazione in corsivo centrato come quello di pupa.mp3 prima dei CD, e sotto
             # restano le tre schede con disco.
             {"kind": "quote", "id": "singles-quote",
-             "text": "« Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own. »"},
+             # 29/12: "nella frase all'inizio della pagina togli le virgolette e l'italic" →
+             # via le virgolette caporali « … » dal testo (l'italic è tolto via CSS)
+             "text": "Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own."},
             {"kind": "singles", "id": "singles",
              "items": [
                  {"id": "corri-cavalla", "title": "Corri Cavalla", "card": "Knight of Cups", "cover": "Cover/Corri cavalla.png",

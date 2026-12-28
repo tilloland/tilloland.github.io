@@ -2203,6 +2203,9 @@ button {
    compatta; su mobile resta a larghezza piena. */
 .project[data-slug="eva-bloo-inri"] .project-body > .project-text {
   max-width: 960px;
+  /* 29/12: "nella frase all'inizio della pagina togli le virgolette e l'italic" → tondo,
+     non più in corsivo (resta peso 500, centrato, 3 righe) */
+  font-style: normal;
 }
 
 .project-body .project-section--inri {

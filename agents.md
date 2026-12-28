@@ -470,3 +470,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: sezione Venice con celle orizzontali 16:9 (formato del visual di INRI) e spazi adattati | `.inri-placeholder--cell`, `.inri-grid-item--video video`, `.inri-grid-item img` → `aspect-ratio: 16 / 9`; `.inri-grid` gap 40/48px desktop, 14–20 / 18–26px mobile. `styles.css?v=202` |
 | 2026-12-29 | Eva Bloo / INRI: copertina EP un po' più piccola | `.inri-epcover` width `min(100%, calc((100vh - 96px) * 0.8))` → 837 a 1720, 623 a 1835, 673 a 1376. `styles.css?v=203` |
 | 2026-12-29 | Eva Bloo / INRI: visual di Venice su due righe (3 + 2) | `.inri-grid` 3 colonne su desktop (celle 16:9 509×286 a 1720, 548×308 a 1835), 2 colonne su mobile. `styles.css?v=204` |
+| 2026-12-29 | Eva Bloo / INRI: frase iniziale senza virgolette e senza corsivo | Tolte « » dal testo del blocco `quote`; `font-style: normal` sulla citazione INRI. `progetti.js?v=116`, `styles.css?v=205` |
