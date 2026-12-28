@@ -2267,11 +2267,37 @@ button {
   /* scrittina sotto il CD un po' più in basso (28/12: "le scrittine sotto i cd vanno
      abbassate leggermente"): 12 → 22px a 1835 (14 su mobile) */
   margin-top: clamp(14px, 1.2vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-size: 12px;
   line-height: 1.3;
   letter-spacing: 0.01em;
   color: var(--muted);
   text-align: center;
+}
+
+/* simbolino dell'audio (29/12: "metti da qualche parte un simbolino per far capire che in
+   questa zona del video c'è un audio che parte"): piccolo altoparlante accanto al nome della
+   carta; al passaggio del cursore sulla scheda si scurisce */
+.sound-hint {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  opacity: 0.8;
+  transition: color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.sound-hint svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+
+.inri-single:hover .sound-hint {
+  color: var(--ink);
+  opacity: 1;
 }
 
 /* CD in CSS (28/12: "il cd fallo tutto blu..." → "più reali proprio" → "riflessi un poco

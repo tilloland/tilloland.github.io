@@ -297,7 +297,16 @@
                   disc +
                 '</div>' +
               '</div>' +
-              (it.card ? '<p class="inri-card-name">' + esc(it.card) + '</p>' : '') +
+              // 29/12: "metti da qualche parte un simbolino per far capire che in questa zona
+              // del video c'è un audio che parte": accanto al nome della carta, un piccolo
+              // altoparlante (con tooltip) se la scheda ha lo spezzone audio al passaggio
+              (it.card
+                ? '<p class="inri-card-name">' + esc(it.card) +
+                    (it.audio
+                      ? '<span class="sound-hint" title="Hover over the CD to play a preview" aria-label="Hover over the CD to play a preview"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>'
+                      : '') +
+                  '</p>'
+                : '') +
             '</section>'
           );
         }).join('') + '</div>' +
