@@ -2447,7 +2447,9 @@ button {
 
 /* --- 06 INRI: copertina dell'EP --- */
 .inri-epcover {
-  width: min(100%, calc(100vh - 96px));
+  /* 29/12: "la coperina dell'album è un po' troppo grande": 80% di prima (100vh - 96px) →
+     837×837 a 1720×1142 (prima 1046), 623 a 1835 (prima 779), 673 a 1376 (prima 841) */
+  width: min(100%, calc((100vh - 96px) * 0.8));
   margin: 0 auto;
 }
 
