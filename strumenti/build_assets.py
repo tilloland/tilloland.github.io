@@ -152,8 +152,9 @@ PROJECTS = [
              "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols"},
             {"kind": "gallery", "id": "promo", "title": "Promo",
              # 29/12: "il testo di promo cambia in : written on the way to university, the
-             # songs return to where she began" (prima versione con "begans", corretta)
-             "text": "Written on the way to university, the songs return to where she began.",
+             # songs return to where she began" → "il testo della promo torna ad essere
+             # '... where they began'"
+             "text": "Written on the way to university, the songs return to where they began.",
              # 28/12: "le foto da inserire in promo sono lo shooting della cartella inri" →
              # 05_INRI/Shooting (6 foto), visore a scorrimento al click (prima era un segnaposto)
              # 29/12: "la prima immagine della parte promo è 001621680010" → quel file va per

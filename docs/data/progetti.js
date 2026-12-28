@@ -278,7 +278,7 @@ window.PORTFOLIO = {
           "id": "promo",
           "num": null,
           "title": "Promo",
-          "text": "Written on the way to university, the songs return to where she began.",
+          "text": "Written on the way to university, the songs return to where they began.",
           "images": [
             {
               "src": "assets/img/eva-bloo-inri/promo-01.jpg",

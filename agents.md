@@ -472,3 +472,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: visual di Venice su due righe (3 + 2) | `.inri-grid` 3 colonne su desktop (celle 16:9 509×286 a 1720, 548×308 a 1835), 2 colonne su mobile. `styles.css?v=204` |
 | 2026-12-29 | Eva Bloo / INRI: frase iniziale senza virgolette e senza corsivo | Tolte « » dal testo del blocco `quote`; `font-style: normal` sulla citazione INRI. `progetti.js?v=116`, `styles.css?v=205` |
 | 2026-12-29 | Eva Bloo / INRI: prima immagine Promo = 001621680010.jpg, sezione "Venice" rinominata "Visuals", testo Promo "…return to where she began." | `order_first` + `"first": "001621680010.jpg"` nel blocco `promo`; `title: "Visuals"` nel blocco `grid` `venice`; nuovo testo Promo. `progetti.js?v=117–120` |
+| 2026-12-29 | Eva Bloo / INRI: testo Promo torna a "…where they began." | `build_assets.py` blocco `promo` text aggiornato. `progetti.js?v=121` |
