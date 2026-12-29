@@ -3493,6 +3493,20 @@ button {
     margin-right: auto;
   }
 
+  /* 29/12: "nella sezione Visuals, i nomi delle canzoni li mettiamo sopra i video": su
+     mobile il nome di ogni cella (Geppetto, Mezza Grezza, Pietà, Adieu, INRI) sta sopra
+     l'immagine/video, con 10px di spazio; da desktop resta sotto. */
+  .project[data-slug="eva-bloo-inri"] .inri-grid-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-grid-name {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
   /* 5. polaroid e copertina EP più piccole */
   .project[data-slug="eva-bloo-inri"] .inri-polaroids {
     width: 66%;
