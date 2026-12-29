@@ -3053,10 +3053,12 @@ button {
      desktop restano com'erano. Su telefono (≤720px):
      - descrizioni, citazioni, testi introduttivi, note, canzoni, testi INRI 14 → 13px
      - sottotitolo 15 → 14px; kicker 10 → 9,5px; meta 11 → 10px
-     - crediti inizio pagina e didascalie video 12 → 10,5px
-     - contatori di sezione, etichette di gruppo, crediti, nomi griglia INRI 11 → 10px
+     - crediti inizio pagina e didascalie video 12 → 10,5 → 9px (29/12: "rendi i crediti
+       più piccoli")
+     - contatori di sezione, etichette di gruppo, nomi griglia INRI 11 → 10px; crediti 9px
      - numeri di pagina dei visori e didascalie delle foto (01 / 26, 01 / 48, polaroid,
-       nomi sotto le foto) 10 → 9px, con spaziatura ridotta
+       nomi sotto le foto) 10 → 9 → 8px (29/12: "e anche i numerini delle foto che
+       scorrono"), con spaziatura ridotta
      - pagina About: testo 16 → 14px, ruolo 13 → 12px, contatti 14 → 13px (etichette 10px) */
   .project-kicker {
     font-size: 9.5px;
@@ -3078,7 +3080,7 @@ button {
 
   .project-intro-credits,
   .video-caption {
-    font-size: 10.5px;
+    font-size: 9px;
   }
 
   /* titoli principali delle sezioni: dimensione invariata */
@@ -3088,14 +3090,17 @@ button {
 
   .section-count,
   .group-label,
-  .credits-list,
   .inri-grid-name {
     font-size: 10px;
   }
 
+  .credits-list {
+    font-size: 9px;
+  }
+
   .viewer-count,
   .viewer-caption {
-    font-size: 9px;
+    font-size: 8px;
     letter-spacing: 0.04em;
   }
 
@@ -3361,7 +3366,7 @@ button {
   .project[data-slug="eva-bloo-inri"] .inri-clip .video-caption,
   .project[data-slug="eva-bloo-inri"] .inri-loops-caption,
   .project[data-slug="eva-bloo-inri"] .inri-credits-caption {
-    font-size: 10.5px;
+    font-size: 9px;
   }
 
   /* 2. cover dei singoli: elenco verticale di righe (29/12: "una serie di righe orizzontali,
