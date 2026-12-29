@@ -3274,12 +3274,15 @@ button {
     margin-top: 32px;
   }
 
+  /* 29/12: "centriamo l'immagine tra i due testi": la foto in cima (descrizione sopra,
+     citazione sotto) ha lo stesso spazio sopra e sotto — 64px + 64px (prima 32 sopra e 96
+     sotto); l'immagine scende di 32px, il resto della pagina resta dov'era. */
   .project[data-slug="eva-bloo-inri"] .project-top-image {
-    margin-top: 32px;
+    margin-top: 64px;
   }
 
   .project[data-slug="eva-bloo-inri"] .project-body {
-    margin-top: 96px;
+    margin-top: 64px;
   }
 
   .project[data-slug="eva-bloo-inri"] .project-body > .project-text + .project-section,
