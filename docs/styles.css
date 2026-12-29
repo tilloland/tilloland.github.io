@@ -2715,6 +2715,24 @@ button {
   }
 }
 
+/* Prova tipografica sulla pagina di pupa.mp3 (29/12: "facciamo una prova con la pagina del
+   progetto di pupa.mp3: Titoli dei progetti da 10px a 13px, Scritte piccole da 11px a 12px" —
+   solo questa pagina, il resto del sito resta com'è): titoli di sezione (PU PA, BABY LOONEY
+   TUNES, RENZO PIANO, COLPETTI, Video, Merchandising, …) da 11 a 13px; scrittine piccole
+   (Year/Discipline, contatori di sezione 01/02/…, contatori dei visori, didascalie dei nomi)
+   da 11/10,5/9,5 a 12px. */
+.project[data-slug="pupa"] .section-title {
+  font-size: 13px;
+}
+
+.project[data-slug="pupa"] .project-meta,
+.project[data-slug="pupa"] .section-count,
+.project[data-slug="pupa"] .group-label,
+.project[data-slug="pupa"] .viewer-count,
+.project[data-slug="pupa"] .viewer-caption {
+  font-size: 12px;
+}
+
 /* --------------------------------------------------------------------------
    Mobile
    -------------------------------------------------------------------------- */
