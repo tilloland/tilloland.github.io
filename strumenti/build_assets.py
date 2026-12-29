@@ -119,15 +119,15 @@ PROJECTS = [
              # dei video"
              "caption": "Graphics: Nic Paranoia\nArt direction: Ufficio Pupa",
              "items": [
-                 # 29/12: "quando l'utente passa con il cursore sopra i cd parte la traccia
-                 # della canzone ... te prendi solo uno spezzone": l'anteprima di 30 secondi
-                 # arriva da Spotify (audioPreview della pagina embed dell'album); se ne
-                 # ascoltano i primi 10 secondi al passaggio del cursore
-                 {"id": "corri-cavalla", "title": "Corri Cavalla", "card": "Knight of Cups", "spotify": "7MrFES0Ixm7zrn3PUmsWY8", "cover": "Cover/Corri cavalla.png",
+                 # 29/12: "dai cd di eva blu togli l'audio che parte quando arrivi con il
+                 # cursore sopra ai cd, il resto lascialo indentico" → niente più anteprima
+                 # Spotify su questi tre CD (via il campo "spotify"; l'audio dei CD di pupa.mp3
+                 # resta invariato)
+                 {"id": "corri-cavalla", "title": "Corri Cavalla", "card": "Knight of Cups", "cover": "Cover/Corri cavalla.png",
                   "cover_alt": "Cover of the single Corri Cavalla: blue artwork with a mirrored jester in a red and blue costume, a white horse and a goblet, framed by a border of small symbols"},
-                 {"id": "art-attack", "title": "Art Attack", "card": "Coins", "spotify": "1c5SeRoIgLzP12kcT7thZk", "cover": "Cover/Art attack.png",
+                 {"id": "art-attack", "title": "Art Attack", "card": "Coins", "cover": "Cover/Art attack.png",
                   "cover_alt": "Cover of the single Art Attack: blue artwork with four golden coins bearing four faces (a smiling one, a drooling one, a tongue-out one and a serious one), framed by a border of small symbols"},
-                 {"id": "dio-noodo", "title": "Dio Noodo", "card": "King of Swords", "spotify": "1NaYiOVfN4Vkvjx37QxH64", "cover": "Cover/Dio noodo.png",
+                 {"id": "dio-noodo", "title": "Dio Noodo", "card": "King of Swords", "cover": "Cover/Dio noodo.png",
                   "cover_alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"},
              ]},
             {"kind": "clip", "id": "corri-cavalla", "num": "01", "title": "Corri Cavalla",

@@ -508,3 +508,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione INRI ("The EP cover represents the Ace of Clubs…") | `build_assets.py` blocco `cover` text aggiornato. `progetti.js?v=144` |
 | 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione Promo ("The EP was written during her university years…") | `build_assets.py` blocco `promo` text aggiornato. `progetti.js?v=145` |
 | 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione Visuals ("…short visual content for social media, set in Venice, a city dear to the artist.") | `build_assets.py` blocco `venice` (`grid`) text aggiornato. `progetti.js?v=146` |
+| 2026-12-29 | Eva Bloo / INRI: tolto l'audio al passaggio del cursore sui CD (resto invariato); audio CD di pupa.mp3 invariato | Rimossi i campi `spotify` dai singoli INRI → `audio: None`, 0 `<audio>` in pagina. `progetti.js?v=147` |
