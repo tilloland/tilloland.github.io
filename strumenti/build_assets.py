@@ -76,7 +76,9 @@ PROJECTS = [
         # descrizione aggiornata il 27/12 (testo fornito dalla designer: "il testo della
         # descrizione cambia in …")
         "description": (
-            "A project born from a friendship with Eva Bloo and our shared work within the creative group Pupa Office. "
+            # 29/12: "il testo iniziale del progetto di inri cambia in: A collaboration born from
+            # a friendship with Eva Bloo ..."
+            "A collaboration born from a friendship with Eva Bloo and our shared work within the creative group Pupa Office. "
             "Together we developed the art direction for INRI, her debut EP, from concept to visuals."
         ),
         # Pagina ridisegnata il 28/12 (testo corretto dell'utente: "Rifai la pagina del progetto
@@ -108,7 +110,9 @@ PROJECTS = [
             {"kind": "quote", "id": "singles-quote",
              # 29/12: "nella frase all'inizio della pagina togli le virgolette e l'italic" →
              # via le virgolette caporali « … » dal testo (l'italic è tolto via CSS)
-             "text": "Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own."},
+             # 29/12: "il secondo testo della sezione cambia in: Six words define ... each single,
+             # as well as the EP itself, has been associated with a specific card."
+             "text": "Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single, as well as the EP itself, has been associated with a specific card."},
             {"kind": "singles", "id": "singles",
              # 29/12: "aggiungi i crediti sotto le cover dei tre singoli (una volta sola, sotto
              # tutto il blocco) e sotto la copertina dell'EP, nello stesso stile dei crediti

@@ -503,3 +503,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Meraviglioso Podcast: sticker leggermente più a sinistra | left 386.2 → 364.2px. `styles.css?v=227` |
 | 2026-12-29 | Meraviglioso Podcast: sticker 2 mm più a destra | left 364.2 → 371.8px. `styles.css?v=228` |
 | 2026-12-29 | Tasto in alto a destra nella pagina progetto: da "Next project →" a "Info" | `index.html` `.overlay-next` → `data-open-info` "Info"; `app.js` rimossi nextOf/goToProject/ramo data-next; Info apre `#info`, Close torna al progetto. `app.js?v=96` |
+| 2026-12-29 | Eva Bloo / INRI: nuova descrizione iniziale ("A collaboration born…") e nuovo testo della citazione ("…each single, as well as the EP itself, has been associated with a specific card.") | `build_assets.py` `eva-bloo-inri`: `description` e blocco `quote.text` aggiornati. `progetti.js?v=142` |

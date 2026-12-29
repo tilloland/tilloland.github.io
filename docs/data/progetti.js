@@ -46,7 +46,7 @@ window.PORTFOLIO = {
       "gallery": "grid",
       "no_hero": true,
       "tone": "full",
-      "description": "A project born from a friendship with Eva Bloo and our shared work within the creative group Pupa Office. Together we developed the art direction for INRI, her debut EP, from concept to visuals.",
+      "description": "A collaboration born from a friendship with Eva Bloo and our shared work within the creative group Pupa Office. Together we developed the art direction for INRI, her debut EP, from concept to visuals.",
       "descriptionStyle": null,
       "introCredits": null,
       "texts": null,
@@ -68,7 +68,7 @@ window.PORTFOLIO = {
           "id": "singles-quote",
           "num": null,
           "title": null,
-          "text": "Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single preceding the EP is assigned a card of its own."
+          "text": "Six words define the world of the record (nudity, performance, passion, masks, androgyny, religion). Rooted in Italian popular culture, the project reads its masks and characters through the briscola, a traditional card game: each single, as well as the EP itself, has been associated with a specific card."
         },
         {
           "kind": "singles",
