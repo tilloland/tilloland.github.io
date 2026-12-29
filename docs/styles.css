@@ -3440,14 +3440,15 @@ button {
     height: 100%;
   }
 
-  /* 29/12: "le scrittine in grigio portale in alto, sotto la linea": il nome della carta
-     sta in cima alla riga 2, subito sotto la riga nera (14px, come l'inizio della cover),
-     non più centrato verticalmente rispetto alla copertina */
+  /* 29/12: "le scrittine in grigio portale in alto, sotto la linea" → "più vicino alla
+     riga": il nome della carta sta in cima alla riga 2 a 8px dalla riga nera (14px della
+     riga meno 6px di margin-top), mentre la cover resta a 14px; non è più centrato
+     verticalmente rispetto alla copertina */
   .project[data-slug="eva-bloo-inri"] .inri-card-name {
     grid-column: 1;
     grid-row: 2;
     align-self: start;
-    margin-top: 0;
+    margin-top: -6px;
     font-size: 10px;
     line-height: 1.3;
     text-align: left;
