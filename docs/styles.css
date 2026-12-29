@@ -2850,9 +2850,19 @@ button {
 
   .cell-caption {
     width: 84%;
-    height: calc(1.28em * 2);
-    font-size: 10px;
+    /* 29/12: "rendilo più user friendly da mobile" → titoli e anni dei progetti 10 → 12px;
+       titolo sopra e anno sotto (colonna): con l'anno lungo ("2026 – present") affiancati
+       si sovrapponevano ("Meraviglioso" + "2026 – present"); 3 righe di spazio */
+    height: calc(1.28em * 3);
+    font-size: 12px;
     line-height: 1.28;
+  }
+
+  .cell-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
   }
 
   .site-footer-inner {
@@ -2892,6 +2902,86 @@ button {
   .viewer-meta {
     /* 8px sotto l'immagine (meno --meta-y se la foto non riempie il riquadro, es. orizzontale) */
     margin-top: calc(8px - var(--meta-y, 0px));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile: tocchi comodi (29/12: "rendilo più user friendly da mobile")
+   - barra in alto (nome, Info, ← All projects / ← Close) con area toccabile ≥ 44px e testo 12px
+   - link del footer e contatti (pagina Info) con area toccabile ≥ 44px e testo più leggibile
+   - niente ritardo del doppio tocco (touch-action: manipulation)
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .brand,
+  .site-header .text-btn,
+  .overlay-bar .text-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  .site-header .text-btn,
+  .overlay-bar .text-btn {
+    font-size: 12px;
+    padding: 0 8px;
+    margin: 0 -8px;
+  }
+
+  .overlay-bar-inner {
+    gap: 8px;
+  }
+
+  .overlay-bar .overlay-close {
+    justify-self: start;
+  }
+
+  .overlay-bar .overlay-next {
+    justify-self: end;
+  }
+
+  /* footer: © e link su una riga, ma ogni link con area toccabile alta 44px */
+  .site-footer-inner {
+    align-items: center;
+    padding-bottom: 8px;
+  }
+
+  .footer-links {
+    gap: 0 18px;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 12px;
+    touch-action: manipulation;
+  }
+
+  .footer-name {
+    font-size: 11px;
+  }
+
+  /* pagina Info: contatti più grandi e righe comode da toccare */
+  .contact-row {
+    padding: 12px 0;
+    align-items: center;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    touch-action: manipulation;
+  }
+
+  .contact-label {
+    font-size: 11px;
+  }
+
+  .cell-link {
+    touch-action: manipulation;
   }
 }
 
