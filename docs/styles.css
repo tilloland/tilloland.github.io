@@ -3314,8 +3314,9 @@ html.using-keyboard .inri-polaroids:focus-visible .inri-polaroid-pile {
    Le immagini nei visori sono larghe al massimo il 90% del riquadro (5% di
    margine per lato: ~18px a 390, ~14px a 320): una piccola freccia a angolo
    (chevron) di 7×7px con 3px di padding sta tutta in quel margine, fuori
-   dall'immagine. I libretti (.book) e il carosello a striscia (.viewer--strip,
-   già senza frecce) restano com'erano.
+   dall'immagine. Il carosello a striscia (.viewer--strip) resta senza frecce.
+   29/12: "cambia le frecce anche della sezione dei libri": gli stessi chevron
+   piccoli valgono anche per i libretti (.book, che non stanno dentro .viewer).
    -------------------------------------------------------------------------- */
 @media (max-width: 720px) {
   .viewer:not(.viewer--strip) .viewer-zone {
@@ -3341,6 +3342,33 @@ html.using-keyboard .inri-polaroids:focus-visible .inri-polaroid-pile {
 
   .viewer:not(.viewer--strip) .viewer-zone:hover span,
   html.using-keyboard .viewer:not(.viewer--strip) .viewer-zone:focus-visible span {
+    opacity: 0.9;
+  }
+
+  /* libretti (.book): stessi chevron piccoli e sottili dei visori, con padding 3px */
+  .book .viewer-zone {
+    padding: 0 3px;
+  }
+
+  .book .viewer-zone span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    font-size: 0;
+    line-height: 0;
+    opacity: 0.6;
+    border: solid currentColor;
+    border-width: 0 1.25px 1.25px 0;
+    transform: rotate(-45deg);
+    transition: opacity 0.3s var(--ease);
+  }
+
+  .book .viewer-zone--prev span {
+    transform: rotate(135deg);
+  }
+
+  .book .viewer-zone:hover span,
+  html.using-keyboard .book .viewer-zone:focus-visible span {
     opacity: 0.9;
   }
 }
