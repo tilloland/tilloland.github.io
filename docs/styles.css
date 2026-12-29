@@ -663,7 +663,8 @@ button {
   align-items: baseline;
   gap: 4px 26px;
   margin-top: clamp(12px, 1.4vw, 18px);
-  font-size: 11px;
+  /* 29/12: tipo di pupa.mp3 esteso a tutti i progetti: scrittine piccole 11 → 12px */
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -1041,7 +1042,8 @@ button {
 }
 
 .section-title {
-  font-size: 11px;
+  /* 29/12: tipo di pupa.mp3 esteso a tutti i progetti: titoli di sezione 11 → 13px */
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.055em;
   line-height: 1.2;
@@ -1049,7 +1051,8 @@ button {
 }
 
 .section-count {
-  font-size: 10.5px;
+  /* 29/12: contatori di sezione 10,5 → 12px (come pupa.mp3) */
+  font-size: 12px;
   line-height: 1.2;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -1061,7 +1064,8 @@ button {
 
 .group-label {
   margin-bottom: 10px;
-  font-size: 11px;
+  /* 29/12: 11 → 12px (come pupa.mp3) */
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.055em;
   line-height: 1.2;
@@ -1831,7 +1835,8 @@ button {
   /* sotto l'immagine, allineato al suo bordo sinistro: initViewer passa --count-x
      (26/12: "i numerini delle immagini che scorrono mettili sotto l'immagine a sinistra") */
   transform: translateX(var(--count-x, 0px));
-  font-size: 9.5px;
+  /* 29/12: contatori dei visori 9,5 → 12px (come pupa.mp3) */
+  font-size: 12px;
   letter-spacing: 0.05em;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -1840,7 +1845,8 @@ button {
 .viewer-caption {
   grid-column: 2;
   justify-self: center;
-  font-size: 9.5px;
+  /* 29/12: 9,5 → 12px (come pupa.mp3) */
+  font-size: 12px;
   letter-spacing: 0.05em;
   color: var(--muted);
   text-align: center;
@@ -2715,24 +2721,6 @@ button {
   }
 }
 
-/* Prova tipografica sulla pagina di pupa.mp3 (29/12: "facciamo una prova con la pagina del
-   progetto di pupa.mp3: Titoli dei progetti da 10px a 13px, Scritte piccole da 11px a 12px" —
-   solo questa pagina, il resto del sito resta com'è): titoli di sezione (PU PA, BABY LOONEY
-   TUNES, RENZO PIANO, COLPETTI, Video, Merchandising, …) da 11 a 13px; scrittine piccole
-   (Year/Discipline, contatori di sezione 01/02/…, contatori dei visori, didascalie dei nomi)
-   da 11/10,5/9,5 a 12px. */
-.project[data-slug="pupa"] .section-title {
-  font-size: 13px;
-}
-
-.project[data-slug="pupa"] .project-meta,
-.project[data-slug="pupa"] .section-count,
-.project[data-slug="pupa"] .group-label,
-.project[data-slug="pupa"] .viewer-count,
-.project[data-slug="pupa"] .viewer-caption {
-  font-size: 12px;
-}
-
 /* --------------------------------------------------------------------------
    Mobile
    -------------------------------------------------------------------------- */
@@ -2782,7 +2770,8 @@ button {
   .project-meta {
     gap: 4px 20px;
     margin-top: 12px;
-    font-size: 10px;
+    /* 29/12: 10 → 12px (come la prova su pupa.mp3, ora per tutti i progetti) */
+    font-size: 12px;
   }
 
   .project-desc {
