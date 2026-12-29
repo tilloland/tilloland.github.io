@@ -2782,18 +2782,20 @@ button {
     height: calc(clamp(260px, 96vw, 520px) * 0.9);
   }
 
-  /* 29/12: M:A,M,M,A di Marcello Pipitone — layout stabile con foto verticali e orizzontali.
-     Il visore ha già un'altezza fissa; prima contatore e didascalia seguivano il bordo
-     inferiore della foto attiva (--meta-y, --count-x calcolati in initViewer), così con una
-     foto verticale la meta scendeva di ~60px e spingeva più in basso il footer (Martina
-     Bonora, Email, Instagram, LinkedIn). Qui la meta resta sempre 8px sotto il riquadro del
-     visore, a filo sinistro: cambia solo la foto dentro il visore, il resto della pagina non
-     si muove. Solo mobile (≤720px) e solo questo progetto; desktop invariato. */
-  .project[data-slug="mamma"] .viewer-meta {
+  /* 29/12: visori con diapositive di formati diversi (orizzontali + verticali, o proporzioni
+     differenti; initViewer aggiunge .viewer-meta--stable): su mobile contatore e didascalia
+     restano sempre 8px sotto il riquadro del visore, a filo sinistro. Prima seguivano il bordo
+     inferiore della foto attiva (--meta-y, --count-x): con una foto verticale la meta scendeva
+     di ~60px, allungando la sezione e spostando più in basso il footer (Martina Bonora, Email,
+     Instagram, LinkedIn). Così cambia solo la foto dentro il visore, il resto della pagina non
+     si muove. Vale per tutti i progetti (es. M:A,M,M,A di Marcello Pipitone, Archivio 01/02,
+     Cici, NSS x IED, showcase e Promo); i visori con un solo formato restano com'erano, i
+     libretti hanno le loro regole, desktop (>720px) invariato. */
+  .viewer-meta.viewer-meta--stable {
     margin-top: 8px;
   }
 
-  .project[data-slug="mamma"] .viewer-count {
+  .viewer-meta.viewer-meta--stable .viewer-count {
     transform: none;
   }
 

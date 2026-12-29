@@ -1259,6 +1259,32 @@
     var index = 0;
     var suppressClickUntil = 0;
 
+    // Diapositive con formati diversi (es. orizzontali 3:2 + verticali 2:3, o proporzioni
+    // differenti): su mobile contatore e didascalia non devono seguire il bordo della foto
+    // attiva (--meta-y cambierebbe l'altezza della sezione e sposterebbe il footer). Il CSS
+    // (≤720px) stabilizza la meta solo con questa classe; se il formato è lo stesso per tutte
+    // le diapositive (o i video, sempre 3:4 nel visore) resta tutto com'è. Desktop invariato.
+    (function () {
+      if (!meta) return;
+      var firstRatio = 0;
+      var mixedFormats = false;
+      slides.forEach(function (slide) {
+        var ratio = 0;
+        if (slide.classList.contains('viewer-slide--video')) {
+          ratio = 75; // i video nel visore riempiono un riquadro 3:4 (object-fit: cover)
+        } else {
+          var im = slide.querySelector('img');
+          var w = im ? parseFloat(im.getAttribute('width')) : 0;
+          var h = im ? parseFloat(im.getAttribute('height')) : 0;
+          if (w && h) ratio = Math.round((w / h) * 100);
+        }
+        if (!ratio) return;
+        if (!firstRatio) firstRatio = ratio;
+        else if (ratio !== firstRatio) mixedFormats = true;
+      });
+      meta.classList.toggle('viewer-meta--stable', mixedFormats);
+    })();
+
     // Contatore e didascalia stanno sotto l'immagine: il contatore allineato al bordo
     // sinistro della foto attiva, la meta 10px sotto il bordo inferiore della foto (26/12:
     // "i numerini delle immagini che scorrono mettili sotto l'immagine a sinistra"). La foto
