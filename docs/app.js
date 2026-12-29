@@ -9,6 +9,22 @@
   var bySlug = new Map(DATA.projects.map(function (p) { return [p.slug, p]; }));
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // 29/12: "ogni tanto la pagina fa così, in alcuni posti su alcuni elementi" (riquadro nero
+  // di focus attorno a "← All projects"/"← Close" o ad altre cose): gli stili :focus-visible
+  // nel CSS valgono solo quando si naviga da tastiera (`html.using-keyboard`). Dopo un
+  // tocco/clic, o quando il focus viene spostato via script (apertura da link #hash, ritorno
+  // alla card in home), alcuni browser mostrano lo stesso l'anello di focus: così non
+  // succede più. Il primo tasto premuto (Tab, frecce, Invio…) riaccende gli anelli.
+  (function () {
+    var root = document.documentElement;
+    function fromKeyboard() { root.classList.add('using-keyboard'); }
+    function fromPointer() { root.classList.remove('using-keyboard'); }
+    window.addEventListener('keydown', fromKeyboard, true);
+    window.addEventListener('pointerdown', fromPointer, true);
+    window.addEventListener('touchstart', fromPointer, true);
+    window.addEventListener('mousedown', fromPointer, true);
+  })();
+
   var overlay = document.getElementById('overlay');
   var overlayScroll = document.getElementById('overlay-scroll');
   var overlayContent = document.getElementById('overlay-content');

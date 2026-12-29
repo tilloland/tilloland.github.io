@@ -103,9 +103,17 @@ button {
   color: var(--bg);
 }
 
-:focus-visible {
+/* 29/12: gli stili :focus-visible valgono solo dopo un tasto premuto (html.using-keyboard,
+   vedi app.js): niente anelli o sottolineature di focus "fantasma" dopo tocchi/clic o focus
+   spostato via script; quando l'ultimo input non è la tastiera l'outline è soppresso anche
+   rispetto a quello di default del browser. */
+html.using-keyboard :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+html:not(.using-keyboard) :focus-visible {
+  outline: none !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -153,7 +161,7 @@ button {
 }
 
 .text-btn:hover::after,
-.text-btn:focus-visible::after {
+html.using-keyboard .text-btn:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -379,21 +387,21 @@ button {
 }
 
 /* Focus da tastiera (qualsiasi dispositivo): stesso effetto del cursore */
-.cell-link:focus-visible .cell-num {
+html.using-keyboard .cell-link:focus-visible .cell-num {
   opacity: 0;
 }
 
-.cell-link:focus-visible .cell-meta {
+html.using-keyboard .cell-link:focus-visible .cell-meta {
   opacity: 1;
 }
 
-.cell-link:focus-visible .cell-media img {
+html.using-keyboard .cell-link:focus-visible .cell-media img {
   transform: scale(1.08);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
 }
 
 /* icone "cutout": al focus l'ombra segue la sagoma (drop-shadow) invece del rettangolo */
-.cell-link:focus-visible .cell-media.cell-media--cutout img {
+html.using-keyboard .cell-link:focus-visible .cell-media.cell-media--cutout img {
   box-shadow: none;
   filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.16));
 }
@@ -439,11 +447,11 @@ button {
   }
 }
 
-.cell-link:focus-visible {
+html.using-keyboard .cell-link:focus-visible {
   outline-offset: 5px;
 }
 
-.cell-link:focus-visible .cell-title {
+html.using-keyboard .cell-link:focus-visible .cell-title {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -512,7 +520,7 @@ button {
 }
 
 .footer-links a:hover::after,
-.footer-links a:focus-visible::after {
+html.using-keyboard .footer-links a:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -1226,7 +1234,7 @@ button {
   display: none;
 }
 
-.video-pick:focus-visible {
+html.using-keyboard .video-pick:focus-visible {
   outline: 1px solid var(--ink);
   outline-offset: 4px;
 }
@@ -1526,24 +1534,24 @@ button {
    perché da aperta la composizione è larga 1,99 × il lato (sotto resta a riposo) */
 @media (min-width: 640px) {
   .single:hover .single-pair,
-  .single:focus-visible .single-pair {
+  html.using-keyboard .single:focus-visible .single-pair {
     transform: translateX(calc(var(--s) * -0.324));
     transition-duration: 1.3s;
   }
 
   .single:hover .single-disc,
-  .single:focus-visible .single-disc {
+  html.using-keyboard .single:focus-visible .single-disc {
     transform: translateY(-50%) translateX(0);
     transition-duration: 1.3s;
   }
 
   .single:hover .single-disc img,
-  .single:focus-visible .single-disc img {
+  html.using-keyboard .single:focus-visible .single-disc img {
     transform: rotate(360deg);
     transition-duration: 1.3s;
   }
 
-  .single:focus-visible {
+  html.using-keyboard .single:focus-visible {
     outline: 1px solid var(--ink);
     outline-offset: 12px;
   }
@@ -1632,7 +1640,7 @@ button {
 }
 
 .contact-link:hover,
-.contact-link:focus-visible {
+html.using-keyboard .contact-link:focus-visible {
   text-decoration-color: currentColor;
 }
 
@@ -1787,21 +1795,21 @@ button {
 }
 
 .viewer-zone:hover span,
-.viewer-zone:focus-visible span {
+html.using-keyboard .viewer-zone:focus-visible span {
   opacity: 0.7;
 }
 
 .viewer-zone--prev:hover span,
-.viewer-zone--prev:focus-visible span {
+html.using-keyboard .viewer-zone--prev:focus-visible span {
   transform: translateX(-4px);
 }
 
 .viewer-zone--next:hover span,
-.viewer-zone--next:focus-visible span {
+html.using-keyboard .viewer-zone--next:focus-visible span {
   transform: translateX(4px);
 }
 
-.viewer-zone:focus-visible {
+html.using-keyboard .viewer-zone:focus-visible {
   outline-offset: -4px;
 }
 
@@ -2183,7 +2191,7 @@ button {
   visibility: visible;
 }
 
-.book-restart:focus-visible {
+html.using-keyboard .book-restart:focus-visible {
   outline-offset: 4px;
 }
 
@@ -2201,7 +2209,7 @@ button {
 }
 
 .book .viewer-zone:disabled:hover span,
-.book .viewer-zone:disabled:focus-visible span {
+html.using-keyboard .book .viewer-zone:disabled:focus-visible span {
   opacity: 0;
 }
 
@@ -2429,7 +2437,7 @@ button {
 /* quando il CD esce dalla cover, i riflessi ruotano (come il CD di pupa.mp3) */
 @media (min-width: 640px) {
   .single:hover .single-disc--blue .cd-shine,
-  .single:focus-visible .single-disc--blue .cd-shine {
+  html.using-keyboard .single:focus-visible .single-disc--blue .cd-shine {
     transform: rotate(220deg);
     transition-duration: 1.3s;
   }
@@ -2585,7 +2593,7 @@ button {
   margin-top: 10px;
 }
 
-.inri-polaroids:focus-visible .inri-polaroid-pile {
+html.using-keyboard .inri-polaroids:focus-visible .inri-polaroid-pile {
   outline: 1px solid var(--ink);
   outline-offset: 6px;
 }
@@ -3243,12 +3251,12 @@ button {
   }
 
   .project[data-slug="pupa"] .project-features .single:hover .single-pair,
-  .project[data-slug="pupa"] .project-features .single:focus-visible .single-pair {
+  html.using-keyboard .project[data-slug="pupa"] .project-features .single:focus-visible .single-pair {
     transform: none;
   }
 
   .project[data-slug="pupa"] .project-features .single:hover .single-disc,
-  .project[data-slug="pupa"] .project-features .single:focus-visible .single-disc {
+  html.using-keyboard .project[data-slug="pupa"] .project-features .single:focus-visible .single-disc {
     transform: translateY(-50%) translateX(calc(var(--s) * -0.648));
   }
 
@@ -3304,7 +3312,7 @@ button {
   }
 
   .viewer:not(.viewer--strip) .viewer-zone:hover span,
-  .viewer:not(.viewer--strip) .viewer-zone:focus-visible span {
+  html.using-keyboard .viewer:not(.viewer--strip) .viewer-zone:focus-visible span {
     opacity: 0.9;
   }
 }
@@ -3439,7 +3447,7 @@ button {
   }
 
   .project[data-slug="eva-bloo-inri"] .inri-single .single:hover .single-pair,
-  .project[data-slug="eva-bloo-inri"] .inri-single .single:focus-visible .single-pair {
+  html.using-keyboard .project[data-slug="eva-bloo-inri"] .inri-single .single:focus-visible .single-pair {
     transform: none;
   }
 
