@@ -3177,10 +3177,13 @@ button {
   }
 
   /* 3) quattro CD in griglia 2×2: ogni cella ha la sua intestazione (titolo + numero) e la
-     composizione copertina + CD a riposo riempie la colonna (cover = 100cqw / 1,338 →
-     126px a 390, 101px a 320, 141px a 430). Titoli su una riga, dimensioni uguali in tutte
-     le celle; l'uscita del disco all'hover (da 640px) resta disattivata su mobile perché
-     sborderebbe nella colonna accanto. */
+     composizione copertina + CD a riposo è centrata nella colonna. Titoli su una riga,
+     dimensioni uguali in tutte le celle; l'uscita del disco all'hover (da 640px) resta
+     disattivata su mobile perché sborderebbe nella colonna accanto.
+     29/12: "le copertine dei singoli sono troppo grandi (solo da mobile), rimpicciolisci":
+     cover all'80% di prima (prima riempiva la colonna: 126px a 390) → clamp(84px, 0.8 ×
+     100cqw / 1,338, 140px): 101px a 390, 84 a 320, 113 a 430, 140 da 560 in su; la
+     composizione copertina + CD (1,338 × cover) resta centrata e dentro la cella. */
   .project[data-slug="pupa"] .project-features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(16px, 4vw, 28px);
@@ -3208,7 +3211,7 @@ button {
   }
 
   .project[data-slug="pupa"] .project-features .single {
-    --s: calc(100cqw / 1.338);
+    --s: clamp(84px, calc(100cqw / 1.338 * 0.8), 140px);
     width: calc(var(--s) * 1.338);
     height: var(--s);
     margin: 22px auto 0;
