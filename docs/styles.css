@@ -2213,6 +2213,26 @@ html.using-keyboard .book .viewer-zone:disabled:focus-visible span {
   opacity: 0;
 }
 
+/* 29/12: "cambia le frecce anche della sezione dei libri" → "modifica anche da web":
+   da computer le frecce dei libretti sono gli stessi piccoli chevron sottili del mobile
+   (7×7px, bordo 1,25px, ruotati -45°/135°; 9,9px effettivi invece di ← → 26px). Restano
+   nascosti a riposo e compaiono all'hover/focus (opacità 0,7), come prima. Su telefono
+   (≤720px) il blocco “Frecce dei visori su mobile” aggiunge padding 3px e opacità 0,6. */
+.book .viewer-zone span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  font-size: 0;
+  line-height: 0;
+  border: solid currentColor;
+  border-width: 0 1.25px 1.25px 0;
+  transform: rotate(-45deg);
+}
+
+.book .viewer-zone--prev span {
+  transform: rotate(135deg);
+}
+
 /* --------------------------------------------------------------------------
    Transizioni di vista (l'immagine del progetto che si ingrandisce)
    -------------------------------------------------------------------------- */
