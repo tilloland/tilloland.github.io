@@ -133,7 +133,7 @@ window.PORTFOLIO = {
           "id": "corri-cavalla",
           "num": "01",
           "title": "Corri Cavalla",
-          "text": "A study of passion, excess and ignorance. Girls from the future and from the past face one another, their aesthetics clashing until the conflict dissolves into shared play.",
+          "text": "A blend of passion, excess and ignorance. Girls from the future and from the past face one another, their aesthetics clashing until the conflict dissolves into shared play.",
           "youtube": {
             "id": "Uyc3dqAYiao",
             "title": "Eva Bloo - CORRI CAVALLA",

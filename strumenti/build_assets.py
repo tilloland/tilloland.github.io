@@ -131,7 +131,9 @@ PROJECTS = [
                   "cover_alt": "Cover of the single Dio Noodo: blue artwork with a mirrored long-haired figure wearing a crown and a laurel wreath crossed by two swords, framed by a border of small symbols"},
              ]},
             {"kind": "clip", "id": "corri-cavalla", "num": "01", "title": "Corri Cavalla",
-             "text": "A study of passion, excess and ignorance. Girls from the future and from the past face one another, their aesthetics clashing until the conflict dissolves into shared play.",
+             # 29/12: "Il testo della sezione di corri cavalla cambia in: A blend of passion,
+             # excess and ignorance. Girls from the future and from the past face one another…"
+             "text": "A blend of passion, excess and ignorance. Girls from the future and from the past face one another, their aesthetics clashing until the conflict dissolves into shared play.",
              # 27/12: "per corri cavalla inserisci il video di questo link: https://youtu.be/Uyc3dqAYiao…"
              # 28/12: "sotto il video di Corri cavalla metti come in dio noodo ma "Corri Cavalla"
             # Music Video, directed by Icymira"
