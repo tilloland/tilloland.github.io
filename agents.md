@@ -522,3 +522,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Mobile più user friendly | `@media (max-width: 720px)`: tocchi ≥44px su brand/Info/barra overlay/footer/contatti (contatti 15px), `touch-action: manipulation`; `@media (max-width: 560px)`: didascalie home 12px in colonna (titolo sopra, anno sotto), altezza 3 righe. `styles.css?v=235` |
 | 2026-12-29 | Home mobile: icone dei progetti più piccole | `@media (max-width: 560px)` `.cell-media` 62% / clamp(80px, 23vw, 112px) (prima 84% / clamp(100px, 30vw, 156px)). `styles.css?v=236` |
 | 2026-12-29 | Pagina Info mobile: contatti più compatti | `.contact-row` padding 3px 0, `.contact-link` min-height 34px, 14px → riga 41px (prima 68). `styles.css?v=237` |
+| 2026-12-29 | Info mobile: contatti abbassati leggermente | `.info { padding-bottom: 16px }` in `@media (max-width: 720px)` (prima 36px). `styles.css?v=238` |

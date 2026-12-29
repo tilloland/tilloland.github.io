@@ -2985,6 +2985,12 @@ button {
     font-size: 11px;
   }
 
+  /* 29/12: "i contatti da telefono abbassali leggermente": la pagina Info ha meno respiro
+     sotto i contatti (36 → 16px), così la lista sta un po' più in basso */
+  .info {
+    padding-bottom: 16px;
+  }
+
   .cell-link {
     touch-action: manipulation;
   }
