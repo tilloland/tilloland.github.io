@@ -506,3 +506,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: nuova descrizione iniziale ("A collaboration born…") e nuovo testo della citazione ("…each single, as well as the EP itself, has been associated with a specific card.") | `build_assets.py` `eva-bloo-inri`: `description` e blocco `quote.text` aggiornati. `progetti.js?v=142` |
 | 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione 01 Corri Cavalla ("A blend of passion…") | `build_assets.py` blocco `corri-cavalla` text aggiornato. `progetti.js?v=143` |
 | 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione INRI ("The EP cover represents the Ace of Clubs…") | `build_assets.py` blocco `cover` text aggiornato. `progetti.js?v=144` |
+| 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione Promo ("The EP was written during her university years…") | `build_assets.py` blocco `promo` text aggiornato. `progetti.js?v=145` |

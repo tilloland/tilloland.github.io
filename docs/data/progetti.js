@@ -283,7 +283,7 @@ window.PORTFOLIO = {
           "id": "promo",
           "num": null,
           "title": "Promo",
-          "text": "Written on the way to university, the songs return to where they began.",
+          "text": "The EP was written during her university years. For the announcement of its release, Eva returns to the place where the songs were conceived.",
           "images": [
             {
               "src": "assets/img/eva-bloo-inri/promo-01.jpg",

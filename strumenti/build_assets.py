@@ -194,10 +194,10 @@ PROJECTS = [
              "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols",
              "caption": "Graphics: Nic Paranoia\nArt direction: Ufficio Pupa"},
             {"kind": "gallery", "id": "promo", "title": "Promo",
-             # 29/12: "il testo di promo cambia in : written on the way to university, the
-             # songs return to where she began" → "il testo della promo torna ad essere
-             # '... where they began'"
-             "text": "Written on the way to university, the songs return to where they began.",
+             # 29/12: "il testo della sezione promo cambia in: The EP was written during her
+             # university years. For the announcement of its release, Eva returns to the place
+             # where the songs were conceived."
+             "text": "The EP was written during her university years. For the announcement of its release, Eva returns to the place where the songs were conceived.",
              # 28/12: "le foto da inserire in promo sono lo shooting della cartella inri" →
              # 05_INRI/Shooting (6 foto), visore a scorrimento al click (prima era un segnaposto)
              # 29/12: "la prima immagine della parte promo è 001621680010" → 29/12: "la copertina
