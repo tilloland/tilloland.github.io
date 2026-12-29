@@ -492,7 +492,9 @@ PROJECTS = [
         # Nome lungo precedente: "Archivio: Il dolce ricordo della nostra disperata gioventù"
         "slug": "archivio-il-dolce-ricordo",
         "title": "Archivio 01",
-        "subtitle": "Il Dolce Ricordo della Nostra Disperata Gioventù",
+        # 29/12: "il sottotitolo di archivio 01 diventa: Whatever became of us, in these
+        # images, we're still there" + "togli inoltre il testo di descrizione da archivio 01"
+        "subtitle": "Whatever became of us, in these images, we're still there",
         "category": "photography",
         "discipline": "Documentary Photography",  # etichetta mostrata sotto il titolo ("Discipline")
         "year": "2022–2025",
@@ -503,9 +505,7 @@ PROJECTS = [
         "folder": "Archivio, Il dolce ricordo della nostra disperata gioventù",
         "cover": "DSC05197.jpg",
         "cover_alt": "Flash photograph of two friends in dark coats standing in a street at night",
-        "description": (
-            "Whatever became of us, in these images, we’re still there."
-        ),
+        "description": "",  # 29/12: "togli inoltre il testo di descrizione da archivio 01"
         "sections": [
             {"title": "", "dirs": ["."], "exclude": ["DSC05197.jpg"]},
         ],
@@ -514,7 +514,8 @@ PROJECTS = [
         # Nome precedente: "Archivio: In giro"
         "slug": "archivio-in-giro",
         "title": "Archivio 02",
-        "subtitle": "Somewhere in Sri Lanka",
+        # 29/12: "Il sottotitolo di archivio 02 cambia in: Sri Lanka: an archive of first encounters"
+        "subtitle": "Sri Lanka: an archive of first encounters",
         "category": "photography",
         "discipline": "Reportage",  # etichetta mostrata sotto il titolo ("Discipline")
         "year": "2024",
@@ -524,7 +525,7 @@ PROJECTS = [
         "folder": "Archivio, in giro",
         "cover": "001.jpg",  # nuova copertina scelta dalla designer il 25/12 (mercato del pesce, 3:2)
         "cover_alt": "Fresh fish laid out in rows on the ground at a market, with a red plastic crate and the legs of people standing around",
-        "description": "An archive of first encounters.",
+        "description": "",  # 29/12: "inoltre togli il testo di descrizione da archivio 02"
         "sections": [
             # la vecchia copertina 01.jpg (mercato in strada) resta nella galleria
             {"title": "", "dirs": ["."], "exclude": ["001.jpg"]},

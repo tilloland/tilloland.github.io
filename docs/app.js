@@ -1588,9 +1588,12 @@
     // le righe vuote (\n\n) nel testo della descrizione diventano paragrafi separati (es.
     // pupa.mp3, manifesto in 4 paragrafi); gli altri progetti restano con un unico paragrafo
     var descClass = 'project-desc' + (p.descriptionStyle ? ' project-desc--' + esc(p.descriptionStyle) : '');
-    var descHTML = String(p.description).split(/\n{2,}/).map(function (par) {
-      return '<p class="' + descClass + '">' + esc(par) + '</p>';
-    }).join('');
+    // se il progetto non ha descrizione (29/12: es. Archivio 01) non si crea nessun <p>
+    var descHTML = p.description
+      ? String(p.description).split(/\n{2,}/).map(function (par) {
+          return '<p class="' + descClass + '">' + esc(par) + '</p>';
+        }).join('')
+      : '';
     // crediti sotto la descrizione iniziale (29/12: es. pupa.mp3 → stile dei crediti: 13px
     // grigio, una voce per riga, a filo sinistro della descrizione)
     var introCreditsHTML = p.introCredits
