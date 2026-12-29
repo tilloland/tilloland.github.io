@@ -11,7 +11,7 @@
   <meta property="og:description" content="Portfolio of Martina Bonora, Art Director and photographer based in Milan.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=240">
+  <link rel="stylesheet" href="styles.css?v=241">
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -21,7 +21,8 @@
       <a class="brand" href="#" data-top aria-label="Martina Bonora — back to top">Martina Bonora</a>
       <div class="header-side">
         <span class="header-role">Art Director &amp; Photographer</span>
-        <button class="text-btn" type="button" data-open-info aria-haspopup="dialog">Info</button>
+        <!-- 29/12: "al posto di info metti about" → il tasto in alto a destra dice "About" -->
+        <button class="text-btn" type="button" data-open-info aria-haspopup="dialog">About</button>
       </div>
     </div>
   </header>
@@ -41,7 +42,7 @@
           <span class="overlay-brand" aria-hidden="true">Martina Bonora</span>
           <!-- 29/12: "al posto del tasto Next project, sostituiscilo con il tasto Info":
                in alto a destra nella pagina progetto c'è "Info" (apre la pagina Info, come in home) -->
-          <button class="text-btn overlay-next" type="button" data-open-info aria-haspopup="dialog" hidden>Info</button>
+          <button class="text-btn overlay-next" type="button" data-open-info aria-haspopup="dialog" hidden>About</button>
         </div>
       </div>
       <div id="overlay-content"></div>
@@ -49,6 +50,6 @@
   </dialog>
 
   <script src="data/progetti.js?v=157"></script>
-  <script src="app.js?v=99"></script>
+  <script src="app.js?v=100"></script>
 </body>
 </html>

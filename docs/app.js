@@ -1701,13 +1701,15 @@
     var raw = location.hash.replace(/^#/, '');
     var key = raw;
     try { key = decodeURIComponent(raw); } catch (e) { /* ignora */ }
-    if (key === 'info') return { type: 'info' };
+    // 29/12: "al posto di info metti about": la pagina ora si chiama #about (il vecchio
+    // #info continua a funzionare, per i link già condivisi)
+    if (key === 'about' || key === 'info') return { type: 'info' };
     if (bySlug.has(key)) return { type: 'project', slug: key };
     return null;
   }
 
   function hashFor(target) {
-    return '#' + (target.type === 'info' ? 'info' : target.slug);
+    return '#' + (target.type === 'info' ? 'about' : target.slug);
   }
 
   function sameOverlay(a, b) {
