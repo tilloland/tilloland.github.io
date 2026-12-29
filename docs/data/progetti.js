@@ -645,8 +645,231 @@ window.PORTFOLIO = {
       "credits": []
     },
     {
-      "slug": "il-ricettario-del-fuorisede",
+      "slug": "mamma",
       "index": "03",
+      "title": "M:A,M,M,A di Marcello Pipitone",
+      "home_title": "M:A,M,M,A",
+      "subtitle": null,
+      "category": "photography",
+      "discipline": "Event Photography",
+      "year": "2025",
+      "gallery": "slideshow",
+      "no_hero": false,
+      "tone": "full",
+      "description": "M:A,M,M,A (Moda, arte, materiali, musica, azione) is the platform conceived by Marcello Pipitone to bring together collections, collaborations and different artistic languages. The event was held at Fondazione Sozzani during Milan Men’s Fashion Week.",
+      "descriptionStyle": null,
+      "introCredits": null,
+      "texts": null,
+      "cover": {
+        "src": "assets/img/mamma/cover.jpg",
+        "w": 1800,
+        "h": 1200,
+        "alt": "Close-up of layered, colourful sportswear jerseys in white, yellow, blue and red",
+        "shape": "rect",
+        "size": null
+      },
+      "sections": [
+        {
+          "title": null,
+          "groups": [
+            {
+              "label": null,
+              "media": [
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/01.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 1"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/02.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 2"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/03.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 3"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/04.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 4"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/05.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 5"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/06.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 6"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/07.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 7"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/08.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 8"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/09.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 9"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/10.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 10"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/11.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 11"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/12.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 12"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/13.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 13"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/14.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 14"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/15.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 15"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/16.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 16"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/17.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 17"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/18.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 18"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/19.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 19"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/20.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 20"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/21.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 21"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/22.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 22"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/23.jpg",
+                  "w": 1800,
+                  "h": 1199,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 23"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/24.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 24"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/mamma/25.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "M:A,M,M,A di Marcello Pipitone, image 25"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "carousel": null,
+      "features": null,
+      "songs": null,
+      "blocks": null,
+      "topImage": null,
+      "notes": null,
+      "videos": null,
+      "showcases": null,
+      "book": null,
+      "bookHint": false,
+      "credits": []
+    },
+    {
+      "slug": "il-ricettario-del-fuorisede",
+      "index": "04",
       "title": "Il Ricettario del Fuorisede",
       "home_title": null,
       "subtitle": null,
@@ -1031,229 +1254,6 @@ window.PORTFOLIO = {
         }
       ],
       "bookHint": true,
-      "credits": []
-    },
-    {
-      "slug": "mamma",
-      "index": "04",
-      "title": "M:A,M,M,A di Marcello Pipitone",
-      "home_title": "M:A,M,M,A",
-      "subtitle": null,
-      "category": "photography",
-      "discipline": "Event Photography",
-      "year": "2025",
-      "gallery": "slideshow",
-      "no_hero": false,
-      "tone": "full",
-      "description": "M:A,M,M,A (Moda, arte, materiali, musica, azione) is the platform conceived by Marcello Pipitone to bring together collections, collaborations and different artistic languages. The event was held at Fondazione Sozzani during Milan Men’s Fashion Week.",
-      "descriptionStyle": null,
-      "introCredits": null,
-      "texts": null,
-      "cover": {
-        "src": "assets/img/mamma/cover.jpg",
-        "w": 1800,
-        "h": 1200,
-        "alt": "Close-up of layered, colourful sportswear jerseys in white, yellow, blue and red",
-        "shape": "rect",
-        "size": null
-      },
-      "sections": [
-        {
-          "title": null,
-          "groups": [
-            {
-              "label": null,
-              "media": [
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/01.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 1"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/02.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 2"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/03.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 3"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/04.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 4"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/05.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 5"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/06.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 6"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/07.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 7"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/08.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 8"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/09.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 9"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/10.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 10"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/11.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 11"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/12.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 12"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/13.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 13"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/14.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 14"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/15.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 15"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/16.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 16"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/17.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 17"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/18.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 18"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/19.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 19"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/20.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 20"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/21.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 21"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/22.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 22"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/23.jpg",
-                  "w": 1800,
-                  "h": 1199,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 23"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/24.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 24"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/mamma/25.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "M:A,M,M,A di Marcello Pipitone, image 25"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "carousel": null,
-      "features": null,
-      "songs": null,
-      "blocks": null,
-      "topImage": null,
-      "notes": null,
-      "videos": null,
-      "showcases": null,
-      "book": null,
-      "bookHint": false,
       "credits": []
     },
     {
@@ -1858,969 +1858,8 @@ window.PORTFOLIO = {
       "credits": []
     },
     {
-      "slug": "archivio-in-giro",
-      "index": "06",
-      "title": "Archivio 02",
-      "home_title": null,
-      "subtitle": "Sri Lanka: an archive of first encounters",
-      "category": "photography",
-      "discipline": "Reportage",
-      "year": "2024",
-      "gallery": "slideshow",
-      "no_hero": false,
-      "tone": "left",
-      "description": "",
-      "descriptionStyle": null,
-      "introCredits": null,
-      "texts": null,
-      "cover": {
-        "src": "assets/img/archivio-in-giro/cover.jpg",
-        "w": 1800,
-        "h": 1193,
-        "alt": "Fresh fish laid out in rows on the ground at a market, with a red plastic crate and the legs of people standing around",
-        "shape": "rect",
-        "size": null
-      },
-      "sections": [
-        {
-          "title": null,
-          "groups": [
-            {
-              "label": null,
-              "media": [
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/01.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 1"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/02.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 2"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/03.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 3"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/04.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "Archivio 02, image 4"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/05.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 5"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/06.jpg",
-                  "w": 1800,
-                  "h": 1199,
-                  "alt": "Archivio 02, image 6"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/07.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 7"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/08.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 8"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/09.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "Archivio 02, image 9"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/10.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 10"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/11.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "Archivio 02, image 11"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/12.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Archivio 02, image 12"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/13.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Archivio 02, image 13"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/14.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 14"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/15.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 15"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/16.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "Archivio 02, image 16"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/17.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Archivio 02, image 17"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/18.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Archivio 02, image 18"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/19.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Archivio 02, image 19"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/20.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 20"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/21.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 21"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/22.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 22"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/23.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 23"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/24.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 24"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/25.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 25"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/26.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 26"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/27.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 27"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/28.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 28"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/29.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 29"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/30.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 30"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/31.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 31"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/32.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Archivio 02, image 32"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/33.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 33"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/34.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 34"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/35.jpg",
-                  "w": 1199,
-                  "h": 1800,
-                  "alt": "Archivio 02, image 35"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/36.jpg",
-                  "w": 1800,
-                  "h": 1193,
-                  "alt": "Archivio 02, image 36"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-in-giro/37.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "Archivio 02, image 37"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "carousel": null,
-      "features": null,
-      "songs": null,
-      "blocks": null,
-      "topImage": null,
-      "notes": null,
-      "videos": null,
-      "showcases": null,
-      "book": null,
-      "bookHint": false,
-      "credits": []
-    },
-    {
-      "slug": "nss-x-ied",
-      "index": "07",
-      "title": "NSS x IED",
-      "home_title": null,
-      "subtitle": null,
-      "category": "photography",
-      "discipline": "Event Photography",
-      "year": "2025",
-      "gallery": "slideshow",
-      "no_hero": false,
-      "tone": "full",
-      "description": "IED Milano and NSS Magazine came together to create a moment of connection and exchange, made up of a talk followed by an event.",
-      "descriptionStyle": null,
-      "introCredits": null,
-      "texts": null,
-      "cover": {
-        "src": "assets/img/nss-x-ied/cover.jpg",
-        "w": 1800,
-        "h": 1200,
-        "alt": "Night event crowd singing and dancing, with raised hands and a person in sunglasses in the foreground",
-        "shape": "rect",
-        "size": null
-      },
-      "sections": [
-        {
-          "title": null,
-          "groups": [
-            {
-              "label": null,
-              "media": [
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/01.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 1"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/02.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 2"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/03.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "NSS x IED, image 3"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/04.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 4"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/05.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 5"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/06.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 6"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/07.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 7"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/08.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 8"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/09.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 9"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/10.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "NSS x IED, image 10"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/11.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "NSS x IED, image 11"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/12.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 12"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/13.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 13"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/14.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "NSS x IED, image 14"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/15.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 15"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/16.jpg",
-                  "w": 1800,
-                  "h": 1199,
-                  "alt": "NSS x IED, image 16"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/17.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "NSS x IED, image 17"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/18.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 18"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/19.jpg",
-                  "w": 1800,
-                  "h": 1200,
-                  "alt": "NSS x IED, image 19"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/nss-x-ied/20.jpg",
-                  "w": 1800,
-                  "h": 1199,
-                  "alt": "NSS x IED, image 20"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "carousel": null,
-      "features": null,
-      "songs": null,
-      "blocks": null,
-      "topImage": null,
-      "notes": null,
-      "videos": null,
-      "showcases": null,
-      "book": null,
-      "bookHint": false,
-      "credits": []
-    },
-    {
-      "slug": "ascend-di-cristiana-conte",
-      "index": "08",
-      "title": "Ascend di Cristiana Conte",
-      "home_title": "Ascend",
-      "subtitle": null,
-      "category": "photography",
-      "discipline": "Editorial Photography",
-      "year": "2025",
-      "gallery": "slideshow",
-      "no_hero": false,
-      "tone": "full",
-      "description": "Cristiana Conte is a young Sicilian designer who presents her debut collection through this photographic series.",
-      "descriptionStyle": null,
-      "introCredits": null,
-      "texts": null,
-      "cover": {
-        "src": "assets/img/ascend-di-cristiana-conte/cover.jpg",
-        "w": 1200,
-        "h": 1800,
-        "alt": "Model with orange-lit hair in a black outfit, standing in a dark doorway",
-        "shape": "rect",
-        "size": null
-      },
-      "sections": [
-        {
-          "title": null,
-          "groups": [
-            {
-              "label": null,
-              "media": [
-                {
-                  "type": "image",
-                  "src": "assets/img/ascend-di-cristiana-conte/01.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Ascend di Cristiana Conte, image 1"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/ascend-di-cristiana-conte/02.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Ascend di Cristiana Conte, image 2"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/ascend-di-cristiana-conte/03.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Ascend di Cristiana Conte, image 3"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/ascend-di-cristiana-conte/04.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Ascend di Cristiana Conte, image 4"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/ascend-di-cristiana-conte/05.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Ascend di Cristiana Conte, image 5"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/ascend-di-cristiana-conte/06.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Ascend di Cristiana Conte, image 6"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/ascend-di-cristiana-conte/07.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Ascend di Cristiana Conte, image 7"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "carousel": null,
-      "features": null,
-      "songs": null,
-      "blocks": null,
-      "topImage": null,
-      "notes": null,
-      "videos": null,
-      "showcases": null,
-      "book": null,
-      "bookHint": false,
-      "credits": []
-    },
-    {
-      "slug": "simbiosi",
-      "index": "09",
-      "title": "Simbiosi",
-      "home_title": null,
-      "subtitle": null,
-      "category": "photography",
-      "discipline": "Photography",
-      "year": "2025",
-      "gallery": "single",
-      "no_hero": false,
-      "tone": "full",
-      "description": "Sherine is a friend and an emerging artist. Our collaboration began as she was preparing her first exhibition at Fondazione Paolina Brugnatelli in Milan, for which we created Simbiosi: a work made up of 63 images that documents the making of one of hers pieces and captures more than a month of collaboration and complicity.",
-      "descriptionStyle": null,
-      "introCredits": null,
-      "texts": null,
-      "cover": {
-        "src": "assets/img/simbiosi/cover.jpg",
-        "w": 1285,
-        "h": 1800,
-        "alt": "Black-and-white contact sheet of 63 photographs documenting the making of Sherine’s artwork, arranged in a 7 by 9 grid on a white poster",
-        "shape": "rect",
-        "size": null
-      },
-      "sections": [],
-      "carousel": null,
-      "features": null,
-      "songs": null,
-      "blocks": null,
-      "topImage": null,
-      "notes": null,
-      "videos": null,
-      "showcases": null,
-      "book": null,
-      "bookHint": false,
-      "credits": []
-    },
-    {
-      "slug": "meraviglioso-podcast",
-      "index": "10",
-      "title": "Meraviglioso Podcast",
-      "home_title": "Meraviglioso",
-      "subtitle": null,
-      "category": "photography",
-      "discipline": "Photography",
-      "year": "2026 – present",
-      "gallery": "sticker",
-      "no_hero": false,
-      "tone": "full",
-      "description": "Meraviglioso is a podcast by Lorenzo Casadei, in which he interviews some of his favourite singers, exploring the songs that have been part of their lives and personal journeys.",
-      "descriptionStyle": null,
-      "introCredits": null,
-      "texts": null,
-      "cover": {
-        "src": "assets/img/meraviglioso-podcast/cover.png",
-        "w": 1024,
-        "h": 768,
-        "alt": "Meraviglioso podcast logo: a round ornamental emblem in blue and gold with the word Meraviglioso",
-        "shape": "cutout",
-        "size": null
-      },
-      "sections": [
-        {
-          "title": null,
-          "groups": [
-            {
-              "label": null,
-              "media": [
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/01.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 1"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/02.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 2",
-                  "caption": "Alan Sorrenti"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/03.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 3",
-                  "caption": "Arisa"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/04.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 4",
-                  "caption": "Arisa"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/05.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 5",
-                  "caption": "Carl Brave"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/06.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 6",
-                  "caption": "Cristiano De André"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/07.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 7",
-                  "caption": "Cristiano De André"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/08.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 8"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/09.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 9"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/10.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 10",
-                  "caption": "Emis Killa"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/11.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 11",
-                  "caption": "Emis Killa"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/12.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 12",
-                  "caption": "Emis Killa"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/13.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 13",
-                  "caption": "Francesco Renga"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/14.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 14",
-                  "caption": "Francesco Renga"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/15.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 15",
-                  "caption": "Francesco Renga"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/16.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 16",
-                  "caption": "Johnson Righeira"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/17.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 17",
-                  "caption": "Malika Ayane"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/18.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 18",
-                  "caption": "Malika Ayane"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/19.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 19",
-                  "caption": "Noemi"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/20.jpg",
-                  "w": 1199,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 20",
-                  "caption": "Noemi"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/21.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 21",
-                  "caption": "Noemi"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/meraviglioso-podcast/22.jpg",
-                  "w": 1199,
-                  "h": 1800,
-                  "alt": "Meraviglioso Podcast, image 22",
-                  "caption": "Tony Pitony"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "carousel": null,
-      "features": null,
-      "songs": null,
-      "blocks": null,
-      "topImage": null,
-      "notes": null,
-      "videos": null,
-      "showcases": null,
-      "book": null,
-      "bookHint": false,
-      "credits": []
-    },
-    {
-      "slug": "cici",
-      "index": "11",
-      "title": "Cici",
-      "home_title": null,
-      "subtitle": null,
-      "category": "photography",
-      "discipline": "Editorial Photography",
-      "year": "2025",
-      "gallery": "slideshow",
-      "no_hero": false,
-      "tone": "full",
-      "description": "Cecilia Bounous is an art director and artist, also part of the creative group Ufficio Pupa. This photoshoot was created for one of her personal styling and art direction projects.",
-      "descriptionStyle": null,
-      "introCredits": null,
-      "texts": null,
-      "cover": {
-        "src": "assets/img/cici/cover.jpg",
-        "w": 1800,
-        "h": 1199,
-        "alt": "A woman lying on white sheets in a white long-sleeve top, olive cargo trousers, a woven belt and a black cap",
-        "shape": "rect",
-        "size": null
-      },
-      "sections": [
-        {
-          "title": null,
-          "groups": [
-            {
-              "label": null,
-              "media": [
-                {
-                  "type": "image",
-                  "src": "assets/img/cici/01.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Cici, image 1"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/cici/02.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Cici, image 2"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/cici/03.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Cici, image 3"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/cici/04.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Cici, image 4"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/cici/05.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Cici, image 5"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/cici/06.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Cici, image 6"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/cici/07.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Cici, image 7"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/cici/08.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Cici, image 8"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/cici/09.jpg",
-                  "w": 1200,
-                  "h": 1800,
-                  "alt": "Cici, image 9"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "carousel": null,
-      "features": null,
-      "songs": null,
-      "blocks": null,
-      "topImage": null,
-      "notes": null,
-      "videos": null,
-      "showcases": null,
-      "book": null,
-      "bookHint": false,
-      "credits": []
-    },
-    {
       "slug": "amore-genetliaco",
-      "index": "12",
+      "index": "06",
       "title": "Amore Genetliaco",
       "home_title": null,
       "subtitle": null,
@@ -3175,8 +2214,872 @@ window.PORTFOLIO = {
       "credits": []
     },
     {
+      "slug": "cici",
+      "index": "07",
+      "title": "Cici",
+      "home_title": null,
+      "subtitle": null,
+      "category": "photography",
+      "discipline": "Editorial Photography",
+      "year": "2025",
+      "gallery": "slideshow",
+      "no_hero": false,
+      "tone": "full",
+      "description": "Cecilia Bounous is an art director and artist, also part of the creative group Ufficio Pupa. This photoshoot was created for one of her personal styling and art direction projects.",
+      "descriptionStyle": null,
+      "introCredits": null,
+      "texts": null,
+      "cover": {
+        "src": "assets/img/cici/cover.jpg",
+        "w": 1800,
+        "h": 1199,
+        "alt": "A woman lying on white sheets in a white long-sleeve top, olive cargo trousers, a woven belt and a black cap",
+        "shape": "rect",
+        "size": null
+      },
+      "sections": [
+        {
+          "title": null,
+          "groups": [
+            {
+              "label": null,
+              "media": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cici/01.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Cici, image 1"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cici/02.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Cici, image 2"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cici/03.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Cici, image 3"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cici/04.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Cici, image 4"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cici/05.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Cici, image 5"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cici/06.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Cici, image 6"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cici/07.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Cici, image 7"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cici/08.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Cici, image 8"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cici/09.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Cici, image 9"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "carousel": null,
+      "features": null,
+      "songs": null,
+      "blocks": null,
+      "topImage": null,
+      "notes": null,
+      "videos": null,
+      "showcases": null,
+      "book": null,
+      "bookHint": false,
+      "credits": []
+    },
+    {
+      "slug": "meraviglioso-podcast",
+      "index": "08",
+      "title": "Meraviglioso Podcast",
+      "home_title": "Meraviglioso",
+      "subtitle": null,
+      "category": "photography",
+      "discipline": "Photography",
+      "year": "2026 – present",
+      "gallery": "sticker",
+      "no_hero": false,
+      "tone": "full",
+      "description": "Meraviglioso is a podcast by Lorenzo Casadei, in which he interviews some of his favourite singers, exploring the songs that have been part of their lives and personal journeys.",
+      "descriptionStyle": null,
+      "introCredits": null,
+      "texts": null,
+      "cover": {
+        "src": "assets/img/meraviglioso-podcast/cover.png",
+        "w": 1024,
+        "h": 768,
+        "alt": "Meraviglioso podcast logo: a round ornamental emblem in blue and gold with the word Meraviglioso",
+        "shape": "cutout",
+        "size": null
+      },
+      "sections": [
+        {
+          "title": null,
+          "groups": [
+            {
+              "label": null,
+              "media": [
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/01.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 1"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/02.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 2",
+                  "caption": "Alan Sorrenti"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/03.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 3",
+                  "caption": "Arisa"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/04.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 4",
+                  "caption": "Arisa"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/05.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 5",
+                  "caption": "Carl Brave"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/06.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 6",
+                  "caption": "Cristiano De André"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/07.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 7",
+                  "caption": "Cristiano De André"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/08.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 8"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/09.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 9"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/10.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 10",
+                  "caption": "Emis Killa"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/11.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 11",
+                  "caption": "Emis Killa"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/12.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 12",
+                  "caption": "Emis Killa"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/13.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 13",
+                  "caption": "Francesco Renga"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/14.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 14",
+                  "caption": "Francesco Renga"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/15.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 15",
+                  "caption": "Francesco Renga"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/16.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 16",
+                  "caption": "Johnson Righeira"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/17.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 17",
+                  "caption": "Malika Ayane"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/18.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 18",
+                  "caption": "Malika Ayane"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/19.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 19",
+                  "caption": "Noemi"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/20.jpg",
+                  "w": 1199,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 20",
+                  "caption": "Noemi"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/21.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 21",
+                  "caption": "Noemi"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/meraviglioso-podcast/22.jpg",
+                  "w": 1199,
+                  "h": 1800,
+                  "alt": "Meraviglioso Podcast, image 22",
+                  "caption": "Tony Pitony"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "carousel": null,
+      "features": null,
+      "songs": null,
+      "blocks": null,
+      "topImage": null,
+      "notes": null,
+      "videos": null,
+      "showcases": null,
+      "book": null,
+      "bookHint": false,
+      "credits": []
+    },
+    {
+      "slug": "archivio-in-giro",
+      "index": "09",
+      "title": "Archivio 02",
+      "home_title": null,
+      "subtitle": "Sri Lanka: an archive of first encounters",
+      "category": "photography",
+      "discipline": "Reportage",
+      "year": "2024",
+      "gallery": "slideshow",
+      "no_hero": false,
+      "tone": "left",
+      "description": "",
+      "descriptionStyle": null,
+      "introCredits": null,
+      "texts": null,
+      "cover": {
+        "src": "assets/img/archivio-in-giro/cover.jpg",
+        "w": 1800,
+        "h": 1193,
+        "alt": "Fresh fish laid out in rows on the ground at a market, with a red plastic crate and the legs of people standing around",
+        "shape": "rect",
+        "size": null
+      },
+      "sections": [
+        {
+          "title": null,
+          "groups": [
+            {
+              "label": null,
+              "media": [
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/01.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 1"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/02.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 2"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/03.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 3"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/04.jpg",
+                  "w": 1800,
+                  "h": 1193,
+                  "alt": "Archivio 02, image 4"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/05.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 5"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/06.jpg",
+                  "w": 1800,
+                  "h": 1199,
+                  "alt": "Archivio 02, image 6"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/07.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 7"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/08.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 8"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/09.jpg",
+                  "w": 1800,
+                  "h": 1193,
+                  "alt": "Archivio 02, image 9"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/10.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 10"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/11.jpg",
+                  "w": 1800,
+                  "h": 1193,
+                  "alt": "Archivio 02, image 11"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/12.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Archivio 02, image 12"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/13.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Archivio 02, image 13"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/14.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 14"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/15.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 15"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/16.jpg",
+                  "w": 1800,
+                  "h": 1193,
+                  "alt": "Archivio 02, image 16"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/17.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Archivio 02, image 17"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/18.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Archivio 02, image 18"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/19.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Archivio 02, image 19"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/20.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 20"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/21.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 21"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/22.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 22"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/23.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 23"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/24.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 24"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/25.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 25"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/26.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 26"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/27.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 27"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/28.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 28"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/29.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 29"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/30.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 30"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/31.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 31"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/32.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Archivio 02, image 32"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/33.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 33"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/34.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 34"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/35.jpg",
+                  "w": 1199,
+                  "h": 1800,
+                  "alt": "Archivio 02, image 35"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/36.jpg",
+                  "w": 1800,
+                  "h": 1193,
+                  "alt": "Archivio 02, image 36"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/archivio-in-giro/37.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "Archivio 02, image 37"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "carousel": null,
+      "features": null,
+      "songs": null,
+      "blocks": null,
+      "topImage": null,
+      "notes": null,
+      "videos": null,
+      "showcases": null,
+      "book": null,
+      "bookHint": false,
+      "credits": []
+    },
+    {
+      "slug": "simbiosi",
+      "index": "10",
+      "title": "Simbiosi",
+      "home_title": null,
+      "subtitle": null,
+      "category": "photography",
+      "discipline": "Photography",
+      "year": "2025",
+      "gallery": "single",
+      "no_hero": false,
+      "tone": "full",
+      "description": "Sherine is a friend and an emerging artist. Our collaboration began as she was preparing her first exhibition at Fondazione Paolina Brugnatelli in Milan, for which we created Simbiosi: a work made up of 63 images that documents the making of one of hers pieces and captures more than a month of collaboration and complicity.",
+      "descriptionStyle": null,
+      "introCredits": null,
+      "texts": null,
+      "cover": {
+        "src": "assets/img/simbiosi/cover.jpg",
+        "w": 1285,
+        "h": 1800,
+        "alt": "Black-and-white contact sheet of 63 photographs documenting the making of Sherine’s artwork, arranged in a 7 by 9 grid on a white poster",
+        "shape": "rect",
+        "size": null
+      },
+      "sections": [],
+      "carousel": null,
+      "features": null,
+      "songs": null,
+      "blocks": null,
+      "topImage": null,
+      "notes": null,
+      "videos": null,
+      "showcases": null,
+      "book": null,
+      "bookHint": false,
+      "credits": []
+    },
+    {
+      "slug": "nss-x-ied",
+      "index": "11",
+      "title": "NSS x IED",
+      "home_title": null,
+      "subtitle": null,
+      "category": "photography",
+      "discipline": "Event Photography",
+      "year": "2025",
+      "gallery": "slideshow",
+      "no_hero": false,
+      "tone": "full",
+      "description": "IED Milano and NSS Magazine came together to create a moment of connection and exchange, made up of a talk followed by an event.",
+      "descriptionStyle": null,
+      "introCredits": null,
+      "texts": null,
+      "cover": {
+        "src": "assets/img/nss-x-ied/cover.jpg",
+        "w": 1800,
+        "h": 1200,
+        "alt": "Night event crowd singing and dancing, with raised hands and a person in sunglasses in the foreground",
+        "shape": "rect",
+        "size": null
+      },
+      "sections": [
+        {
+          "title": null,
+          "groups": [
+            {
+              "label": null,
+              "media": [
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/01.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 1"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/02.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 2"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/03.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "NSS x IED, image 3"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/04.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 4"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/05.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 5"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/06.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 6"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/07.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 7"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/08.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 8"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/09.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 9"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/10.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "NSS x IED, image 10"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/11.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "NSS x IED, image 11"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/12.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 12"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/13.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 13"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/14.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "NSS x IED, image 14"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/15.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 15"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/16.jpg",
+                  "w": 1800,
+                  "h": 1199,
+                  "alt": "NSS x IED, image 16"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/17.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "NSS x IED, image 17"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/18.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 18"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/19.jpg",
+                  "w": 1800,
+                  "h": 1200,
+                  "alt": "NSS x IED, image 19"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/nss-x-ied/20.jpg",
+                  "w": 1800,
+                  "h": 1199,
+                  "alt": "NSS x IED, image 20"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "carousel": null,
+      "features": null,
+      "songs": null,
+      "blocks": null,
+      "topImage": null,
+      "notes": null,
+      "videos": null,
+      "showcases": null,
+      "book": null,
+      "bookHint": false,
+      "credits": []
+    },
+    {
       "slug": "pinhole-studies",
-      "index": "13",
+      "index": "12",
       "title": "Pinhole Studies",
       "home_title": null,
       "subtitle": null,
@@ -3199,6 +3102,103 @@ window.PORTFOLIO = {
         "size": "ml"
       },
       "sections": [],
+      "carousel": null,
+      "features": null,
+      "songs": null,
+      "blocks": null,
+      "topImage": null,
+      "notes": null,
+      "videos": null,
+      "showcases": null,
+      "book": null,
+      "bookHint": false,
+      "credits": []
+    },
+    {
+      "slug": "ascend-di-cristiana-conte",
+      "index": "13",
+      "title": "Ascend di Cristiana Conte",
+      "home_title": "Ascend",
+      "subtitle": null,
+      "category": "photography",
+      "discipline": "Editorial Photography",
+      "year": "2025",
+      "gallery": "slideshow",
+      "no_hero": false,
+      "tone": "full",
+      "description": "Cristiana Conte is a young Sicilian designer who presents her debut collection through this photographic series.",
+      "descriptionStyle": null,
+      "introCredits": null,
+      "texts": null,
+      "cover": {
+        "src": "assets/img/ascend-di-cristiana-conte/cover.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": "Model with orange-lit hair in a black outfit, standing in a dark doorway",
+        "shape": "rect",
+        "size": null
+      },
+      "sections": [
+        {
+          "title": null,
+          "groups": [
+            {
+              "label": null,
+              "media": [
+                {
+                  "type": "image",
+                  "src": "assets/img/ascend-di-cristiana-conte/01.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Ascend di Cristiana Conte, image 1"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/ascend-di-cristiana-conte/02.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Ascend di Cristiana Conte, image 2"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/ascend-di-cristiana-conte/03.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Ascend di Cristiana Conte, image 3"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/ascend-di-cristiana-conte/04.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Ascend di Cristiana Conte, image 4"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/ascend-di-cristiana-conte/05.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Ascend di Cristiana Conte, image 5"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/ascend-di-cristiana-conte/06.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Ascend di Cristiana Conte, image 6"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/ascend-di-cristiana-conte/07.jpg",
+                  "w": 1200,
+                  "h": 1800,
+                  "alt": "Ascend di Cristiana Conte, image 7"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "carousel": null,
       "features": null,
       "songs": null,

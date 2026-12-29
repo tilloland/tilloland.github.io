@@ -437,6 +437,28 @@ PROJECTS = [
         "sections": [],
     },
     {
+        "slug": "mamma",
+        "title": "M:A,M,M,A di Marcello Pipitone",
+        "home_title": "M:A,M,M,A",  # titolo mostrato solo in home (senza "di Marcello Pipitone")
+        "category": "photography",
+        "discipline": "Event Photography",  # etichetta mostrata sotto il titolo ("Discipline")
+        "year": "2025",
+        "gallery": "slideshow",  # una foto alla volta sotto la copertina: clic a destra = successiva, a sinistra = precedente
+        "uniform_cover": "3:2",  # solo la copertina viene portata a 3:2 (ritaglio centrale in fase di build)
+        "tone": "full",
+        "folder": "Marcello Pipitone, MAMMA",
+        "cover": "01.jpg",
+        "cover_alt": "Close-up of layered, colourful sportswear jerseys in white, yellow, blue and red",
+        "description": (
+            "M:A,M,M,A (Moda, arte, materiali, musica, azione) is the platform conceived by Marcello Pipitone to "
+            "bring together collections, collaborations and different artistic languages. The event was held at "
+            "Fondazione Sozzani during Milan Men’s Fashion Week."
+        ),
+        "sections": [
+            {"title": "", "dirs": ["."], "exclude": ["01.jpg"]},
+        ],
+    },
+    {
         "slug": "il-ricettario-del-fuorisede",
         "title": "Il Ricettario del Fuorisede",
         "category": "art-direction",
@@ -467,28 +489,6 @@ PROJECTS = [
         ],
     },
     {
-        "slug": "mamma",
-        "title": "M:A,M,M,A di Marcello Pipitone",
-        "home_title": "M:A,M,M,A",  # titolo mostrato solo in home (senza "di Marcello Pipitone")
-        "category": "photography",
-        "discipline": "Event Photography",  # etichetta mostrata sotto il titolo ("Discipline")
-        "year": "2025",
-        "gallery": "slideshow",  # una foto alla volta sotto la copertina: clic a destra = successiva, a sinistra = precedente
-        "uniform_cover": "3:2",  # solo la copertina viene portata a 3:2 (ritaglio centrale in fase di build)
-        "tone": "full",
-        "folder": "Marcello Pipitone, MAMMA",
-        "cover": "01.jpg",
-        "cover_alt": "Close-up of layered, colourful sportswear jerseys in white, yellow, blue and red",
-        "description": (
-            "M:A,M,M,A (Moda, arte, materiali, musica, azione) is the platform conceived by Marcello Pipitone to "
-            "bring together collections, collaborations and different artistic languages. The event was held at "
-            "Fondazione Sozzani during Milan Men’s Fashion Week."
-        ),
-        "sections": [
-            {"title": "", "dirs": ["."], "exclude": ["01.jpg"]},
-        ],
-    },
-    {
         # Nome lungo precedente: "Archivio: Il dolce ricordo della nostra disperata gioventù"
         "slug": "archivio-il-dolce-ricordo",
         "title": "Archivio 01",
@@ -508,126 +508,6 @@ PROJECTS = [
         "description": "",  # 29/12: "togli inoltre il testo di descrizione da archivio 01"
         "sections": [
             {"title": "", "dirs": ["."], "exclude": ["DSC05197.jpg"]},
-        ],
-    },
-    {
-        # Nome precedente: "Archivio: In giro"
-        "slug": "archivio-in-giro",
-        "title": "Archivio 02",
-        # 29/12: "Il sottotitolo di archivio 02 cambia in: Sri Lanka: an archive of first encounters"
-        "subtitle": "Sri Lanka: an archive of first encounters",
-        "category": "photography",
-        "discipline": "Reportage",  # etichetta mostrata sotto il titolo ("Discipline")
-        "year": "2024",
-        "gallery": "slideshow",  # visore come M:A,M,M,A e Archivio 01: copertina + immagini cliccando
-        "shuffle_gallery": True,  # ordine delle immagini della galleria mescolato (deterministico, seed = slug)
-        "tone": "left",
-        "folder": "Archivio, in giro",
-        "cover": "001.jpg",  # nuova copertina scelta dalla designer il 25/12 (mercato del pesce, 3:2)
-        "cover_alt": "Fresh fish laid out in rows on the ground at a market, with a red plastic crate and the legs of people standing around",
-        "description": "",  # 29/12: "inoltre togli il testo di descrizione da archivio 02"
-        "sections": [
-            # la vecchia copertina 01.jpg (mercato in strada) resta nella galleria
-            {"title": "", "dirs": ["."], "exclude": ["001.jpg"]},
-        ],
-    },
-    {
-        "slug": "nss-x-ied",
-        "title": "NSS x IED",
-        "category": "photography",
-        "discipline": "Event Photography",  # etichetta mostrata sotto il titolo ("Discipline")
-        "year": "2025",
-        "folder": "NSS x IED",
-        "cover": "01.jpg",  # rinominata dalla designer (prima DSCF1975.jpg)
-        "cover_alt": "Night event crowd singing and dancing, with raised hands and a person in sunglasses in the foreground",
-        "description": (
-            "IED Milano and NSS Magazine came together to create a moment of connection and exchange, "
-            "made up of a talk followed by an event."
-        ),
-        "gallery": "slideshow",  # visore come M:A,M,M,A, Archivio 01 e Archivio 02: copertina + immagini cliccando
-        "shuffle_gallery": True,  # ordine delle immagini della galleria mescolato (deterministico, seed = slug)
-        "sections": [
-            {"title": "", "dirs": ["."], "exclude": ["01.jpg"]},
-        ],
-    },
-    {
-        "slug": "ascend-di-cristiana-conte",
-        "title": "Ascend di Cristiana Conte",
-        "home_title": "Ascend",  # titolo mostrato solo in home (senza "di Cristiana Conte")
-        "category": "photography",
-        "discipline": "Editorial Photography",  # etichetta mostrata sotto il titolo ("Discipline")
-        "year": "2025",
-        "folder": "Ascend di Cristiana Conte",
-        "cover": "01.jpg",
-        "cover_alt": "Model with orange-lit hair in a black outfit, standing in a dark doorway",
-        "description": (
-            "Cristiana Conte is a young Sicilian designer who presents her debut collection through this photographic series."
-        ),
-        "gallery": "slideshow",  # visore come gli altri progetti fotografici: copertina + immagini cliccando
-        "sections": [
-            {"title": "", "dirs": ["."], "exclude": ["01.jpg"]},
-        ],
-    },
-    {
-        "slug": "simbiosi",
-        "title": "Simbiosi",
-        "category": "photography",
-        "discipline": "Photography",  # etichetta mostrata sotto il titolo ("Discipline")
-        "year": "2025",
-        "folder": "Simbiosi",
-        "cover": "Simbiosi.jpg",  # unica immagine disponibile: il poster/tavola con le 63 fotografie
-        "cover_alt": "Black-and-white contact sheet of 63 photographs documenting the making of Sherine’s artwork, arranged in a 7 by 9 grid on a white poster",
-        "description": (
-            "Sherine is a friend and an emerging artist. Our collaboration began as she was preparing her first exhibition at "
-            "Fondazione Paolina Brugnatelli in Milan, for which we created Simbiosi: a work made up of 63 images that documents "
-            "the making of one of hers pieces and captures more than a month of collaboration and complicity."
-        ),
-        # Nessun visore e nessuna immagine extra: solo la tavola d'insieme (copertina), a larghezza ridotta.
-        # (La foto dell'opera in mostra DSCF5593.jpg resta nella cartella lavori/ ma non viene mostrata.)
-        "gallery": "single",
-        "sections": [],
-    },
-    {
-        "slug": "meraviglioso-podcast",
-        "title": "Meraviglioso Podcast",
-        "home_title": "Meraviglioso",  # titolo mostrato solo in home (senza "Podcast")
-        "category": "photography",
-        "discipline": "Photography",  # etichetta mostrata sotto il titolo ("Discipline")
-        "year": "2026 – present",
-        "folder": "Meraviglioso Podcast",
-        "cover": "01.png",  # logo rotondo del podcast, PNG con trasparenza (resta PNG: niente rettangolo bianco)
-        "cover_shape": "cutout",  # in home l'ombra segue la sagoma del logo (filter: drop-shadow, niente box-shadow)
-        "cover_alt": "Meraviglioso podcast logo: a round ornamental emblem in blue and gold with the word Meraviglioso",
-        "description": (
-            "Meraviglioso is a podcast by Lorenzo Casadei, in which he interviews some of his favourite singers, "
-            "exploring the songs that have been part of their lives and personal journeys."
-        ),
-        # "sticker": la copertina (logo PNG trasparente) sta da sola come adesivo sopra il visore;
-        # nel visore scorrono solo le 22 fotografie della galleria (niente logo tra le diapositive).
-        "gallery": "sticker",
-        # niente uniform_cover: il logo è rotondo, un ritaglio a 3:2 lo taglierebbe
-        "sections": [
-            {"title": "", "dirs": ["."], "exclude": ["01.png"]},
-        ],
-    },
-    {
-        "slug": "cici",
-        "title": "Cici",
-        "category": "photography",
-        "discipline": "Editorial Photography",  # etichetta mostrata sotto il titolo ("Discipline")
-        "year": "2025",
-        "folder": "Cici",
-        "cover": "01.jpg",  # orizzontale 3:2 (4586×3057): perfetta com'è, niente ritaglio
-        "cover_alt": "A woman lying on white sheets in a white long-sleeve top, olive cargo trousers, a woven belt and a black cap",
-        "description": (
-            "Cecilia Bounous is an art director and artist, also part of the creative group Ufficio Pupa. "
-            "This photoshoot was created for one of her personal styling and art direction projects."
-        ),
-        # visore come gli altri progetti fotografici: copertina + immagini cliccando a destra/sinistra.
-        # Ordine naturale (01→10 già in ordine di racconto), niente mescolamento.
-        "gallery": "slideshow",
-        "sections": [
-            {"title": "", "dirs": ["."], "exclude": ["01.jpg"]},
         ],
     },
     {
@@ -658,6 +538,108 @@ PROJECTS = [
         ],
     },
     {
+        "slug": "cici",
+        "title": "Cici",
+        "category": "photography",
+        "discipline": "Editorial Photography",  # etichetta mostrata sotto il titolo ("Discipline")
+        "year": "2025",
+        "folder": "Cici",
+        "cover": "01.jpg",  # orizzontale 3:2 (4586×3057): perfetta com'è, niente ritaglio
+        "cover_alt": "A woman lying on white sheets in a white long-sleeve top, olive cargo trousers, a woven belt and a black cap",
+        "description": (
+            "Cecilia Bounous is an art director and artist, also part of the creative group Ufficio Pupa. "
+            "This photoshoot was created for one of her personal styling and art direction projects."
+        ),
+        # visore come gli altri progetti fotografici: copertina + immagini cliccando a destra/sinistra.
+        # Ordine naturale (01→10 già in ordine di racconto), niente mescolamento.
+        "gallery": "slideshow",
+        "sections": [
+            {"title": "", "dirs": ["."], "exclude": ["01.jpg"]},
+        ],
+    },
+    {
+        "slug": "meraviglioso-podcast",
+        "title": "Meraviglioso Podcast",
+        "home_title": "Meraviglioso",  # titolo mostrato solo in home (senza "Podcast")
+        "category": "photography",
+        "discipline": "Photography",  # etichetta mostrata sotto il titolo ("Discipline")
+        "year": "2026 – present",
+        "folder": "Meraviglioso Podcast",
+        "cover": "01.png",  # logo rotondo del podcast, PNG con trasparenza (resta PNG: niente rettangolo bianco)
+        "cover_shape": "cutout",  # in home l'ombra segue la sagoma del logo (filter: drop-shadow, niente box-shadow)
+        "cover_alt": "Meraviglioso podcast logo: a round ornamental emblem in blue and gold with the word Meraviglioso",
+        "description": (
+            "Meraviglioso is a podcast by Lorenzo Casadei, in which he interviews some of his favourite singers, "
+            "exploring the songs that have been part of their lives and personal journeys."
+        ),
+        # "sticker": la copertina (logo PNG trasparente) sta da sola come adesivo sopra il visore;
+        # nel visore scorrono solo le 22 fotografie della galleria (niente logo tra le diapositive).
+        "gallery": "sticker",
+        # niente uniform_cover: il logo è rotondo, un ritaglio a 3:2 lo taglierebbe
+        "sections": [
+            {"title": "", "dirs": ["."], "exclude": ["01.png"]},
+        ],
+    },
+    {
+        # Nome precedente: "Archivio: In giro"
+        "slug": "archivio-in-giro",
+        "title": "Archivio 02",
+        # 29/12: "Il sottotitolo di archivio 02 cambia in: Sri Lanka: an archive of first encounters"
+        "subtitle": "Sri Lanka: an archive of first encounters",
+        "category": "photography",
+        "discipline": "Reportage",  # etichetta mostrata sotto il titolo ("Discipline")
+        "year": "2024",
+        "gallery": "slideshow",  # visore come M:A,M,M,A e Archivio 01: copertina + immagini cliccando
+        "shuffle_gallery": True,  # ordine delle immagini della galleria mescolato (deterministico, seed = slug)
+        "tone": "left",
+        "folder": "Archivio, in giro",
+        "cover": "001.jpg",  # nuova copertina scelta dalla designer il 25/12 (mercato del pesce, 3:2)
+        "cover_alt": "Fresh fish laid out in rows on the ground at a market, with a red plastic crate and the legs of people standing around",
+        "description": "",  # 29/12: "inoltre togli il testo di descrizione da archivio 02"
+        "sections": [
+            # la vecchia copertina 01.jpg (mercato in strada) resta nella galleria
+            {"title": "", "dirs": ["."], "exclude": ["001.jpg"]},
+        ],
+    },
+    {
+        "slug": "simbiosi",
+        "title": "Simbiosi",
+        "category": "photography",
+        "discipline": "Photography",  # etichetta mostrata sotto il titolo ("Discipline")
+        "year": "2025",
+        "folder": "Simbiosi",
+        "cover": "Simbiosi.jpg",  # unica immagine disponibile: il poster/tavola con le 63 fotografie
+        "cover_alt": "Black-and-white contact sheet of 63 photographs documenting the making of Sherine’s artwork, arranged in a 7 by 9 grid on a white poster",
+        "description": (
+            "Sherine is a friend and an emerging artist. Our collaboration began as she was preparing her first exhibition at "
+            "Fondazione Paolina Brugnatelli in Milan, for which we created Simbiosi: a work made up of 63 images that documents "
+            "the making of one of hers pieces and captures more than a month of collaboration and complicity."
+        ),
+        # Nessun visore e nessuna immagine extra: solo la tavola d'insieme (copertina), a larghezza ridotta.
+        # (La foto dell'opera in mostra DSCF5593.jpg resta nella cartella lavori/ ma non viene mostrata.)
+        "gallery": "single",
+        "sections": [],
+    },
+    {
+        "slug": "nss-x-ied",
+        "title": "NSS x IED",
+        "category": "photography",
+        "discipline": "Event Photography",  # etichetta mostrata sotto il titolo ("Discipline")
+        "year": "2025",
+        "folder": "NSS x IED",
+        "cover": "01.jpg",  # rinominata dalla designer (prima DSCF1975.jpg)
+        "cover_alt": "Night event crowd singing and dancing, with raised hands and a person in sunglasses in the foreground",
+        "description": (
+            "IED Milano and NSS Magazine came together to create a moment of connection and exchange, "
+            "made up of a talk followed by an event."
+        ),
+        "gallery": "slideshow",  # visore come M:A,M,M,A, Archivio 01 e Archivio 02: copertina + immagini cliccando
+        "shuffle_gallery": True,  # ordine delle immagini della galleria mescolato (deterministico, seed = slug)
+        "sections": [
+            {"title": "", "dirs": ["."], "exclude": ["01.jpg"]},
+        ],
+    },
+    {
         "slug": "pinhole-studies",
         "title": "Pinhole Studies",
         "category": "photography",
@@ -676,6 +658,25 @@ PROJECTS = [
         "gallery": "single",
         "sections": [],
     },
+    {
+        "slug": "ascend-di-cristiana-conte",
+        "title": "Ascend di Cristiana Conte",
+        "home_title": "Ascend",  # titolo mostrato solo in home (senza "di Cristiana Conte")
+        "category": "photography",
+        "discipline": "Editorial Photography",  # etichetta mostrata sotto il titolo ("Discipline")
+        "year": "2025",
+        "folder": "Ascend di Cristiana Conte",
+        "cover": "01.jpg",
+        "cover_alt": "Model with orange-lit hair in a black outfit, standing in a dark doorway",
+        "description": (
+            "Cristiana Conte is a young Sicilian designer who presents her debut collection through this photographic series."
+        ),
+        "gallery": "slideshow",  # visore come gli altri progetti fotografici: copertina + immagini cliccando
+        "sections": [
+            {"title": "", "dirs": ["."], "exclude": ["01.jpg"]},
+        ],
+    },
+
 ]
 
 
