@@ -2852,21 +2852,21 @@ button {
   }
 
   .cell-caption {
-    width: 84%;
-    /* 29/12: "rendilo più user friendly da mobile" → titoli e anni dei progetti 10 → 12px;
-       titolo sopra e anno sotto (colonna): con l'anno lungo ("2026 – present") affiancati
-       si sovrapponevano ("Meraviglioso" + "2026 – present"); 3 righe di spazio.
-       Poi "le scritte da telefono rimpiccioliscile" (intendo le scritte della home) → 11px */
+    /* 29/12: "da telefono le scritte dela home le farei ancora più piccine e centrate con
+       l'icona del progetto": stessa larghezza dell'icona (62%), testo centrato, 11 → 10px */
+    width: 62%;
     height: calc(1.28em * 3);
-    font-size: 11px;
+    font-size: 10px;
     line-height: 1.28;
+    text-align: center;
   }
 
   .cell-meta {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: flex-start;
     gap: 0;
+    text-align: center;
   }
 
   .site-footer-inner {

@@ -524,3 +524,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Pagina Info mobile: contatti più compatti | `.contact-row` padding 3px 0, `.contact-link` min-height 34px, 14px → riga 41px (prima 68). `styles.css?v=237` |
 | 2026-12-29 | Info mobile: contatti abbassati leggermente | `.info { padding-bottom: 16px }` in `@media (max-width: 720px)` (prima 36px). `styles.css?v=238` |
 | 2026-12-29 | Home mobile: scritte più piccole (didascalie 11px, Info 11px, brand 12px, footer 10/11px) | `@media (max-width: 720px)` + `(max-width: 560px)` in `styles.css`. `styles.css?v=239` |
+| 2026-12-29 | Home mobile: didascalie ancora più piccole (10px) e centrate con l'icona (larghezza 62%) | `@media (max-width: 560px)`: `.cell-caption` 62%, 10px, centrato; `.cell-meta` centrato. `styles.css?v=240` |
