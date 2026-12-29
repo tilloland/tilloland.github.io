@@ -2965,17 +2965,19 @@ button {
     font-size: 11px;
   }
 
-  /* pagina Info: contatti più grandi e righe comode da toccare */
+  /* pagina Info: contatti leggibili ma righe compatte (29/12: "i contatto sotto occupano
+     troppo spazio": prima padding 12px + link alto 44px = riga 68px → ora padding 3px +
+     link alto 34px = riga 40px, ~40% in meno) */
   .contact-row {
-    padding: 12px 0;
+    padding: 3px 0;
     align-items: center;
   }
 
   .contact-link {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    font-size: 15px;
+    min-height: 34px;
+    font-size: 14px;
     touch-action: manipulation;
   }
 
