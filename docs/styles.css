@@ -2288,6 +2288,32 @@ html.using-keyboard .book .viewer-zone:disabled:focus-visible span {
 }
 
 /* --------------------------------------------------------------------------
+   Home da computer (29/12: "da computer rimpicciolisci leggermente le icone
+   della home"): solo da 1000px in su (griglie a 5, 4 e 3 colonne). Icone e
+   didascalie passano dal 54% al 50% della cella e in altezza da 126 a 114px
+   (da 1260px) e da 124–141 a 110–126px (1000–1259px): circa il 10% in meno,
+   così restano allineate e la griglia respira di più. Tablet (561–999px) e
+   telefono (≤560px) invariati; su desktop anche i modificatori di copertina
+   (sm/md/lg/ml) scalano con l'area.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1000px) {
+  .cell-media {
+    width: 50%;
+    height: clamp(98px, 8.4vw, 114px);
+  }
+
+  .cell-caption {
+    width: 50%;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1259px) {
+  .cell-media {
+    height: clamp(110px, 10vw, 126px);
+  }
+}
+
+/* --------------------------------------------------------------------------
    Pagina INRI (Eva Bloo) — pagina a blocchi (dato "blocks", renderBlocks in
    app.js): sezioni con numero + titolo sopra la riga nera come in pupa.mp3,
    testo, poi schede con disco, videoclip, video in loop, visori, polaroid,
