@@ -2766,8 +2766,9 @@ button {
   .project-meta {
     gap: 4px 20px;
     margin-top: 12px;
-    /* 29/12: 10 → 12px (come la prova su pupa.mp3, ora per tutti i progetti) */
-    font-size: 12px;
+    /* 29/12: 10 → 12px (come la prova su pupa.mp3, ora per tutti i progetti) → poi 11px
+       ("su tutti i progetti le scritte fossero più piccole") */
+    font-size: 11px;
   }
 
   .project-desc {
@@ -2963,7 +2964,7 @@ button {
 
   .site-header .text-btn,
   .overlay-bar .text-btn {
-    font-size: 12px;
+    font-size: 11px;
     padding: 0 8px;
     margin: 0 -8px;
   }
@@ -3040,15 +3041,71 @@ button {
   }
 
   /* 29/12: "da mobile vorrei che le scritte interne dei progetti fossero leggermente più
-     piccole": descrizioni e testi dei progetti da 16 a 15px (la pagina About resta 16px;
-     su desktop restano 16–19px) */
+     piccole" (16 → 15px), poi "su tutti i progetti le scritte fossero più piccole. tutte
+     quante ma soprattutto i numeri di pagina che scorrono, sono troppo grandi e invasivi":
+     scala tipografica dei progetti su telefono (≤720px; la pagina About resta 16px, home e
+     desktop invariati):
+     - testi (descrizione, citazioni, note, canzoni, testi INRI) 15 → 14px
+     - titoli di sezione 13 → 12px; contatori di sezione, etichette, crediti 12 → 11px
+     - crediti inizio pagina e didascalie video 13 → 12px; kicker 10,5 → 10px; sottotitolo 15px
+     - numeri di pagina dei visori e didascalie delle foto (01 / 26, 01 / 48, polaroid,
+       nomi sotto le foto) 12 → 10px, con spaziatura ridotta; nomi griglia INRI 11px */
+  .project-kicker {
+    font-size: 10px;
+  }
+
+  .project-subtitle {
+    font-size: 15px;
+  }
+
   .project-desc,
   .project-text--plain,
   .project-text,
   .note-text,
   .song-text,
+  .song-card,
   .inri-text {
-    font-size: 15px;
+    font-size: 14px;
+  }
+
+  .project-intro-credits,
+  .video-caption {
+    font-size: 12px;
+  }
+
+  .section-title {
+    font-size: 12px;
+  }
+
+  .section-count,
+  .group-label,
+  .credits-list,
+  .inri-grid-name {
+    font-size: 11px;
+  }
+
+  .viewer-count,
+  .viewer-caption {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  /* 29/12: "da mobile togli dalla pagina interna lo sticker, nel progetto meraviglioso":
+     su telefono l'adesivo non c'è (resta solo da desktop); la pagina parte da titolo,
+     descrizione e visore. */
+  .project--sticker .project-sticker {
+    display: none;
+  }
+
+  /* 29/12: Simbiosi — "l'immagine dell'opera è troppo piccola, non voglio che arrivi ai
+     bordi del telefono ma ingrandiscila un po' e staccala di più dal testo di descrizione":
+     la tavola si allarga di 16px oltre il margine del contenuto restando a 10px dai bordi
+     del telefono (a 390: 370px, prima 354) e si allontana dalla descrizione (28 → 48px).
+     Solo mobile; desktop invariato (780px, 50px). */
+  .project[data-slug="simbiosi"] .project-hero--single {
+    width: calc(100% + 16px);
+    max-width: none;
+    margin: 48px -8px 0;
   }
 
   .cell-link {
@@ -3109,9 +3166,7 @@ button {
     font-size: 12px;
   }
 
-  .project[data-slug="eva-bloo-inri"] .section-count,
-  .project[data-slug="eva-bloo-inri"] .viewer-count,
-  .project[data-slug="eva-bloo-inri"] .viewer-caption {
+  .project[data-slug="eva-bloo-inri"] .section-count {
     font-size: 11px;
   }
 
