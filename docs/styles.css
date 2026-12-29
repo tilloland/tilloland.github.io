@@ -2843,8 +2843,11 @@ button {
   }
 
   .cell-media {
-    width: 84%;
-    height: clamp(100px, 30vw, 156px);
+    /* 29/12: "la home da telefono ha le icone dei progetti troppo grandi" → icone più piccole
+       (prima 84% × clamp(100px, 30vw, 156px) → 142×117 a 390): 62% × clamp(80px, 23vw, 112px)
+       → ~105×90 a 390; la didascalia resta all'84% per non spezzare troppo i titoli */
+    width: 62%;
+    height: clamp(80px, 23vw, 112px);
     margin-bottom: 10px;
   }
 
