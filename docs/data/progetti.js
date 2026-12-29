@@ -390,7 +390,7 @@ window.PORTFOLIO = {
         {
           "before": "features",
           "text": "Born at university and later turned into a real project, Pupa is a collective alter-ego: a fictional band with no releases, no official appearances and no songs. A mask, a uniform to put on and take off. Everything is self-produced, from brand identity to musical style, from styling to photography, through the overlapping personalities of its members.",
-          "style": "italic"
+          "style": "center"
         },
         {
           "before": "videos",

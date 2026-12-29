@@ -279,8 +279,11 @@ PROJECTS = [
         # italic)"). Altri testi (video, merch, …) si aggiungono qui con "before": "videos",
         # "showcases", "sections".
         "texts": [
-            # 29/12: qui (prima dei CD) ora c'è la vecchia descrizione iniziale, in corsivo
-            {"before": "features", "style": "italic", "text": (
+            # 29/12: qui (prima dei CD) ora c'è la vecchia descrizione iniziale; 29/12: "togli
+            # italic e rendi righe meno lunghe con degli a capi (vedi esempio con progetto di
+            # eva bloo e il testo che è circa nella stessa posizione)" → style "center":
+            # tondo, centrato, righe corte (max 960px, come la citazione di Eva Bloo / INRI)
+            {"before": "features", "style": "center", "text": (
                 "Born at university and later turned into a real project, Pupa is a collective alter-ego: a fictional "
                 "band with no releases, no official appearances and no songs. A mask, a uniform to put on and take off. "
                 "Everything is self-produced, from brand identity to musical style, from styling to photography, "

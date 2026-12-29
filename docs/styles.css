@@ -946,6 +946,15 @@ button {
   letter-spacing: -0.012em;
 }
 
+/* Secondo testo di pupa.mp3 (prima dei CD) — 29/12: "togli italic e rendi righe meno lunghe
+   con degli a capi (vedi esempio con progetto di eva bloo e il testo che è circa nella stessa
+   posizione)": niente corsivo, max 960px come la citazione di Eva Bloo / INRI → 3 righe
+   centrate a 1720/1835. */
+.project-text--center {
+  max-width: 960px;
+  font-style: normal;
+}
+
 /* più spazio tra il testo e la sezione che segue (CD): più ampio dello spazio tra il
    carosello in scorrimento e il testo (26/12: "aumenta la spaziatura tra il testo e l'inizio
    della sezione cd" → "no aggiungi spazio") */

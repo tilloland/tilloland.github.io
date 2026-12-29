@@ -665,8 +665,10 @@
   function textBefore(p, where) {
     var found = textEntry(p, where);
     if (!found || !found.text) return '';
-    var cls = found.style === 'italic'
-      ? 'project-desc project-text project-desc--italic'
+    // style "italic" o "center": testo grande centrato in cima al corpo (.project-text);
+    // "center" lo rende tondo e con righe corte (29/12: es. il secondo testo di pupa.mp3)
+    var cls = (found.style === 'italic' || found.style === 'center')
+      ? 'project-desc project-text project-desc--italic' + (found.style === 'center' ? ' project-text--center' : '')
       : 'project-desc project-text--plain';
     return '<p class="' + cls + '">' + esc(found.text) + '</p>';
   }
