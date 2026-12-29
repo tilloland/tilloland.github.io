@@ -3009,6 +3009,18 @@ button {
     padding-bottom: 16px;
   }
 
+  /* 29/12: "da mobile vorrei che le scritte interne dei progetti fossero leggermente più
+     piccole": descrizioni e testi dei progetti da 16 a 15px (la pagina About resta 16px;
+     su desktop restano 16–19px) */
+  .project-desc,
+  .project-text--plain,
+  .project-text,
+  .note-text,
+  .song-text,
+  .inri-text {
+    font-size: 15px;
+  }
+
   .cell-link {
     touch-action: manipulation;
   }
