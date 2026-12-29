@@ -3104,8 +3104,15 @@ button {
     letter-spacing: 0.04em;
   }
 
+  /* 29/12: "omogeneizza la pagina about con le nuove dimensioni di testo": il testo della
+     bio passa a 13px (come descrizioni e paragrafi dei progetti), interlinea 1,45 e
+     spaziatura -0,006em come loro; ruolo 12px (come i titoli di sezione), contatti 13px
+     (come il corpo), etichette 10px (come le etichette piccole); titolo About invariato
+     (26px). */
   .info-text {
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: -0.006em;
   }
 
   .info-role {

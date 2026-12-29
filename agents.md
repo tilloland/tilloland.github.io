@@ -548,3 +548,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | INRI mobile (≤899px): nomi carta in grigio in alto sotto la riga nera (align-self start, 14px dalla linea, allineati alla cima della cover) | Solo CSS nel blocco INRI; desktop invariato. `styles.css?v=261` |
 | 2026-12-29 | INRI mobile: nomi carta 8px sotto la riga nera (margin-top -6px; prima 14px), cover resta a 14px | Solo CSS blocco INRI; desktop invariato. `styles.css?v=262` |
 | 2026-12-29 | Mobile: crediti/didascalie 10,5 → 9px; numeri pagina visori e didascalie foto 9 → 8px | Blocco tipografico mobile + regola INRI in `styles.css`; desktop invariato. `styles.css?v=263` |
+| 2026-12-29 | About mobile: bio 14 → 13px con interlinea 1,45 e letter-spacing -0,006em (come i testi dei progetti); ruolo 12, contatti 13, etichette 10 invariati | `@media (max-width: 720px)` `.info-text` in `styles.css`; desktop invariato. `styles.css?v=264` |
