@@ -2855,9 +2855,10 @@ button {
     width: 84%;
     /* 29/12: "rendilo più user friendly da mobile" → titoli e anni dei progetti 10 → 12px;
        titolo sopra e anno sotto (colonna): con l'anno lungo ("2026 – present") affiancati
-       si sovrapponevano ("Meraviglioso" + "2026 – present"); 3 righe di spazio */
+       si sovrapponevano ("Meraviglioso" + "2026 – present"); 3 righe di spazio.
+       Poi "le scritte da telefono rimpiccioliscile" (intendo le scritte della home) → 11px */
     height: calc(1.28em * 3);
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.28;
   }
 
@@ -2931,6 +2932,17 @@ button {
     margin: 0 -8px;
   }
 
+  /* 29/12: "le scritte da telefono rimpiccioliscile" (intendo le scritte della home):
+     nella home Info 11px, nome in alto 12px, didascalie progetti 11px (vedi sopra),
+     footer nome 10px e link 11px */
+  .site-header .text-btn {
+    font-size: 11px;
+  }
+
+  .site-header .brand {
+    font-size: 12px;
+  }
+
   .overlay-bar-inner {
     gap: 8px;
   }
@@ -2957,12 +2969,12 @@ button {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 12px;
+    font-size: 11px;  /* home mobile: 12 → 11px */
     touch-action: manipulation;
   }
 
   .footer-name {
-    font-size: 11px;
+    font-size: 10px;  /* home mobile: 11 → 10px */
   }
 
   /* pagina Info: contatti leggibili ma righe compatte (29/12: "i contatto sotto occupano
