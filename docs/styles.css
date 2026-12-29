@@ -3395,9 +3395,13 @@ button {
 
   /* 4. Art Attack: slider come il carosello Video di pupa.mp3 — video attivo al centro
      (piena opacità, scala 1), i laterali più piccoli (0,84) al 40% di opacità e visibili in
-     parte; swipe orizzontale (o tocco sul laterale) per portare al centro il successivo. */
+     parte; swipe orizzontale (o tocco sul laterale) per portare al centro il successivo.
+     29/12: "per i video di art attack mantieni questo tipo di visualizzazione, a livello di
+     dimensioni ecc" → stesse dimensioni del video attivo di pupa.mp3: 90% della larghezza
+     (319px a 390, allineato alle foto orizzontali dei visori), tetto in altezza del 76% della
+     finestra (i video di Art Attack sono 4:3: (100vh − 96px) × 4/3 × 0,76). */
   .project[data-slug="eva-bloo-inri"] .inri-loops {
-    --loop-w: min(68%, calc((100vh - 96px) * 16 / 9 * 0.76));
+    --loop-w: min(90%, calc((100vh - 96px) * 4 / 3 * 0.76));
     --loop-i: 0;
     overflow: hidden;
     outline: none;
@@ -3418,7 +3422,8 @@ button {
     align-items: center;
     width: 100%;
     /* niente spazio tra i video (come il carosello di pupa.mp3): il video attivo resta
-       esattamente al centro e il successivo fa capolino di ~37px (a 390) */
+       esattamente al centro; con il 90% il laterale fa capolino per ~18px (a 390) grazie
+       al transform-origin ancorato al bordo del video attivo (regole sotto) */
     column-gap: 0;
     row-gap: 0;
     transform: translateX(calc((100% - var(--loop-w)) / 2 - var(--loop-i) * var(--loop-w)));
@@ -3443,9 +3448,31 @@ button {
     cursor: default;
   }
 
+  /* il video successivo (a destra dell'attivo) e quello precedente (a sinistra) restano
+     ancorati al bordo del video attivo invece che al centro della propria cella: con il 90%
+     il laterale resta così visibile per ~18px come accenno (stessa logica di pupa.mp3),
+     invece di sparire; con 3 video, all'indice 1 si vede un accenno su entrambi i lati */
+  .project[data-slug="eva-bloo-inri"] .inri-loops[data-index="0"] .inri-loop:not(.is-active),
+  .project[data-slug="eva-bloo-inri"] .inri-loops[data-index="1"] .inri-loop:nth-child(3) {
+    transform-origin: 0 50%;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-loops[data-index="1"] .inri-loop:nth-child(1),
+  .project[data-slug="eva-bloo-inri"] .inri-loops[data-index="2"] .inri-loop:not(.is-active) {
+    transform-origin: 100% 50%;
+  }
+
   .project[data-slug="eva-bloo-inri"] .inri-loop video {
     width: 100%;
     pointer-events: none;
+  }
+
+  /* crediti di Art Attack allineati al video attivo (come la didascalia dei video di
+     pupa.mp3 nello screenshot): stessa larghezza del video, a filo sinistro */
+  .project[data-slug="eva-bloo-inri"] .inri-loops-caption {
+    width: min(90%, calc((100vh - 96px) * 4 / 3 * 0.76));
+    margin-left: auto;
+    margin-right: auto;
   }
 
   /* 5. polaroid e copertina EP più piccole */
