@@ -246,12 +246,12 @@ PROJECTS = [
         "cover_alt": "CD jewel case cover showing two young women with long blonde hair, one wearing black glasses, with red lettering over their faces",
         "no_hero": True,  # 26/12: niente foto iniziale (mockup del CD) nella pagina; resta solo l'icona in home
         # Descrizione (26/12, testo fornito dalla designer: "la descrizione del progetto pupa
-        # cambia in: ..."): un solo paragrafo, in tondo (26/12: "la descrizione all'inizio della
-        # pagina di pupa.mp3 non va in italic": niente description_style; il corsivo resta solo
-        # per il testo di spiegazione prima dei CD, in "texts")
+        # cambia in: ..."); 29/12: "rendi il testo di descrizione di pupa.mp3 italic" →
+        # description_style "italic" (classe .project-desc--italic: corsivo, stesso layout)
         # 29/12: "nel progetto pupa.mp3, inverti il testo di descrizione iniziale con il testo
         # in virgolettato che viene successivamente" → in cima (descrizione) va il testo del
         # manifesto con le virgolette caporali; prima dei CD va la vecchia descrizione
+        "description_style": "italic",
         "description": (
             # 29/12: "aggiungi qualche a capo al testo di descrizione, per evitare l'effetto
             # blocco" → 4 paragrafi separati da una riga vuota (\n\n): in pagina diventano
