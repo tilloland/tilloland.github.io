@@ -1768,7 +1768,10 @@ html.using-keyboard .contact-link:focus-visible {
   z-index: 2;
   display: flex;
   align-items: center;
-  padding: 0 clamp(10px, 2vw, 22px);
+  /* 29/12: "cambia le frecce tutte uguali sia per web computer che per telefono": padding
+     3px ovunque (prima 10–22px da desktop), così il chevron sta fuori dall'immagine (che
+     lascia il 5% di margine per lato) sia su computer sia su telefono */
+  padding: 0 3px;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -1786,38 +1789,36 @@ html.using-keyboard .contact-link:focus-visible {
   justify-content: flex-end;
 }
 
+/* 29/12: "cambia le frecce tutte uguali sia per web computer che per telefono":
+   un'unica freccia a angolo (chevron) di 7×7px (9,9×9,9px effettivi), bordo 1,25px,
+   sottile, per tutti i visori e i libretti, da computer e da telefono: visibile a riposo
+   al 60%, al 90% su hover/focus da tastiera; niente più ← → 18–26px né spostamenti
+   orizzontali diversi tra desktop e mobile. */
 .viewer-zone span {
-  font-size: clamp(18px, 1.9vw, 26px);
-  line-height: 1;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  font-size: 0;
+  line-height: 0;
   color: var(--ink);
-  opacity: 0;
-  transition: opacity 0.3s var(--ease), transform 0.35s var(--ease);
+  opacity: 0.6;
+  border: solid currentColor;
+  border-width: 0 1.25px 1.25px 0;
+  transform: rotate(-45deg);
+  transition: opacity 0.3s var(--ease);
+}
+
+.viewer-zone--prev span {
+  transform: rotate(135deg);
 }
 
 .viewer-zone:hover span,
 html.using-keyboard .viewer-zone:focus-visible span {
-  opacity: 0.7;
-}
-
-.viewer-zone--prev:hover span,
-html.using-keyboard .viewer-zone--prev:focus-visible span {
-  transform: translateX(-4px);
-}
-
-.viewer-zone--next:hover span,
-html.using-keyboard .viewer-zone--next:focus-visible span {
-  transform: translateX(4px);
+  opacity: 0.9;
 }
 
 html.using-keyboard .viewer-zone:focus-visible {
   outline-offset: -4px;
-}
-
-/* su touch le frecce restano visibili, più tenui */
-@media (hover: none) {
-  .viewer-zone span {
-    opacity: 0.4;
-  }
 }
 
 /* Carosello a striscia (es. pupa.mp3 → "Pupe pose"): niente freccine al passaggio del
@@ -2213,25 +2214,6 @@ html.using-keyboard .book .viewer-zone:disabled:focus-visible span {
   opacity: 0;
 }
 
-/* 29/12: "cambia le frecce anche della sezione dei libri" → "modifica anche da web":
-   da computer le frecce dei libretti sono gli stessi piccoli chevron sottili del mobile
-   (7×7px, bordo 1,25px, ruotati -45°/135°; 9,9px effettivi invece di ← → 26px). Restano
-   nascosti a riposo e compaiono all'hover/focus (opacità 0,7), come prima. Su telefono
-   (≤720px) il blocco “Frecce dei visori su mobile” aggiunge padding 3px e opacità 0,6. */
-.book .viewer-zone span {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  font-size: 0;
-  line-height: 0;
-  border: solid currentColor;
-  border-width: 0 1.25px 1.25px 0;
-  transform: rotate(-45deg);
-}
-
-.book .viewer-zone--prev span {
-  transform: rotate(135deg);
-}
 
 /* --------------------------------------------------------------------------
    Transizioni di vista (l'immagine del progetto che si ingrandisce)
@@ -3324,72 +3306,6 @@ html.using-keyboard .inri-polaroids:focus-visible .inri-polaroid-pile {
 
   .project[data-slug="pupa"] .video-carousel[data-index="1"] .video-item:not(.is-active) {
     transform-origin: 100% 50%;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Frecce dei visori su mobile (29/12: "metti le frecce direttamente fuori
-   dall'immagine, magari cambia tipo di freccia e falla più piccola o semplice"
-   — per tutti i progetti). Solo telefono (≤720px): da desktop invariato.
-   Le immagini nei visori sono larghe al massimo il 90% del riquadro (5% di
-   margine per lato: ~18px a 390, ~14px a 320): una piccola freccia a angolo
-   (chevron) di 7×7px con 3px di padding sta tutta in quel margine, fuori
-   dall'immagine. Il carosello a striscia (.viewer--strip) resta senza frecce.
-   29/12: "cambia le frecce anche della sezione dei libri": gli stessi chevron
-   piccoli valgono anche per i libretti (.book, che non stanno dentro .viewer).
-   -------------------------------------------------------------------------- */
-@media (max-width: 720px) {
-  .viewer:not(.viewer--strip) .viewer-zone {
-    padding: 0 3px;
-  }
-
-  .viewer:not(.viewer--strip) .viewer-zone span {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    font-size: 0;
-    line-height: 0;
-    opacity: 0.6;
-    border: solid currentColor;
-    border-width: 0 1.25px 1.25px 0;
-    transform: rotate(-45deg);
-    transition: opacity 0.3s var(--ease);
-  }
-
-  .viewer:not(.viewer--strip) .viewer-zone--prev span {
-    transform: rotate(135deg);
-  }
-
-  .viewer:not(.viewer--strip) .viewer-zone:hover span,
-  html.using-keyboard .viewer:not(.viewer--strip) .viewer-zone:focus-visible span {
-    opacity: 0.9;
-  }
-
-  /* libretti (.book): stessi chevron piccoli e sottili dei visori, con padding 3px */
-  .book .viewer-zone {
-    padding: 0 3px;
-  }
-
-  .book .viewer-zone span {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    font-size: 0;
-    line-height: 0;
-    opacity: 0.6;
-    border: solid currentColor;
-    border-width: 0 1.25px 1.25px 0;
-    transform: rotate(-45deg);
-    transition: opacity 0.3s var(--ease);
-  }
-
-  .book .viewer-zone--prev span {
-    transform: rotate(135deg);
-  }
-
-  .book .viewer-zone:hover span,
-  html.using-keyboard .book .viewer-zone:focus-visible span {
-    opacity: 0.9;
   }
 }
 
