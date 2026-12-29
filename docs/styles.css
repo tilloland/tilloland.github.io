@@ -2916,18 +2916,20 @@ html.using-keyboard .inri-polaroids:focus-visible .inri-polaroid-pile {
     /* 29/12: "la home da telefono ha le icone dei progetti troppo grandi" → icone più piccole
        (84% × clamp(100px, 30vw, 156px) → 142×117 a 390) → "vorrei che le icone da telefono
        della home fossero più piccoline, non di tanto": 56% × clamp(76px, 20.5vw, 100px)
-       → ~95×80 a 390 (≈10% in meno di 105×90) */
-    width: 56%;
-    height: clamp(76px, 20.5vw, 100px);
+       → ~95×80 a 390 (≈10% in meno di 105×90). Poi "da mobile rimpicciolisci le icone
+       nella home": 50% × clamp(68px, 18.5vw, 90px) → ~85×72 a 390 (−11%), 67×66 a 320,
+       95×80 a 430, 127×90 a 560. */
+    width: 50%;
+    height: clamp(68px, 18.5vw, 90px);
     margin-bottom: 10px;
   }
 
   .cell-caption {
     /* 29/12: "da telefono le scritte dela home le farei ancora più piccine e centrate con
-       l'icona del progetto": stessa larghezza dell'icona (ora 56%), testo centrato, 10px.
+       l'icona del progetto": stessa larghezza dell'icona (ora 50%), testo centrato, 10px.
        Poi "da mobile togli dalla home la data ai progetti" → niente anno, solo il titolo
        (2 righe di spazio) */
-    width: 56%;
+    width: 50%;
     height: calc(1.28em * 2);
     font-size: 10px;
     line-height: 1.28;
