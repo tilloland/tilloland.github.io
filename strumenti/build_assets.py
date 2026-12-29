@@ -215,7 +215,9 @@ PROJECTS = [
             # 29/12: "aggiungi i crediti per i visula: Directed & edited by: Ufficio Pupa"
             {"kind": "grid", "id": "venice", "title": "Visuals",
              "caption": "Directed & edited by: Ufficio Pupa",
-             "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
+             # 29/12: "Il testo della sezione visuals cambia in: Each remaining track is paired
+             # with a short visual content for social media, set in Venice, a city dear to the artist."
+             "text": "Each remaining track is paired with a short visual content for social media, set in Venice, a city dear to the artist.",
              # 29/12: "nella cartella inri vedi la cartella visual, il file all'interno è il
              # video visual di inri da inserire nella sezione venice" → il video va nella cella
              # INRI (05_INRI/Video Visual/inri copia.mov); gli altri 4 restano segnaposto

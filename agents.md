@@ -507,3 +507,4 @@ Vedi `appunti/PUBBLICAZIONE.md` (repo `tilloland/tilloland.github.io`, Pages da 
 | 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione 01 Corri Cavalla ("A blend of passion…") | `build_assets.py` blocco `corri-cavalla` text aggiornato. `progetti.js?v=143` |
 | 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione INRI ("The EP cover represents the Ace of Clubs…") | `build_assets.py` blocco `cover` text aggiornato. `progetti.js?v=144` |
 | 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione Promo ("The EP was written during her university years…") | `build_assets.py` blocco `promo` text aggiornato. `progetti.js?v=145` |
+| 2026-12-29 | Eva Bloo / INRI: nuovo testo della sezione Visuals ("…short visual content for social media, set in Venice, a city dear to the artist.") | `build_assets.py` blocco `venice` (`grid`) text aggiornato. `progetti.js?v=146` |

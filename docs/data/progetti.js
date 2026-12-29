@@ -330,7 +330,7 @@ window.PORTFOLIO = {
           "id": "venice",
           "num": null,
           "title": "Visuals",
-          "text": "Each remaining track is paired with a short visual set in Venice, a city close to the artist and to her Venetian roots.",
+          "text": "Each remaining track is paired with a short visual content for social media, set in Venice, a city dear to the artist.",
           "items": [
             {
               "name": "Geppetto",
