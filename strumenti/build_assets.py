@@ -186,7 +186,10 @@ PROJECTS = [
              "polaroids": {"id": "behind-the-scenes", "dirs": ["04_Dio Noodo/Polaroid"],
                            "exclude": ["04_Dio Noodo/Polaroid/Polaroid2.jpg"]}},
             {"kind": "cover", "id": "inri", "title": "INRI",
-             "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
+             # 29/12: "Il testo della sezione inri cambia in: The EP cover represents the Ace of
+             # Clubs, depicted as a wooden cross that holds relics and the faces of the artist,
+             # emerging from the material like Michelangelo’s Prisoners."
+             "text": "The EP cover represents the Ace of Clubs, depicted as a wooden cross that holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
              "image": "02.JPG",
              "alt": "Cover of the INRI EP: a blue cross-shaped sculpture holding relics and the faces of the artist, framed by a border of small symbols",
              "caption": "Graphics: Nic Paranoia\nArt direction: Ufficio Pupa"},

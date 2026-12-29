@@ -269,7 +269,7 @@ window.PORTFOLIO = {
           "id": "inri",
           "num": null,
           "title": "INRI",
-          "text": "The title emerged while Eva Bloo, raised in a deeply Christian family and later distant from it, began to recognise herself in the story of Christ. A cross embodies the Ace of Clubs. It holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
+          "text": "The EP cover represents the Ace of Clubs, depicted as a wooden cross that holds relics and the faces of the artist, emerging from the material like Michelangelo’s Prisoners.",
           "image": {
             "src": "assets/img/eva-bloo-inri/ep-cover.jpg",
             "w": 1600,
