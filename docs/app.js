@@ -42,7 +42,7 @@
   // sulla stessa riga, uno accanto all'altro, in peso normale.
   function projectCell(p, i) {
     return (
-      '<article class="cell" style="--i:' + i + '">' +
+      '<article class="cell" data-slug="' + esc(p.slug) + '" style="--i:' + i + '">' +
         '<button class="cell-link" type="button" data-open-project="' + esc(p.slug) + '" aria-haspopup="dialog" ' +
           'aria-label="Open project: ' + esc(p.title) + ', ' + esc(p.year) + '">' +
           '<span class="cell-media' + (p.cover.shape === 'cutout' ? ' cell-media--cutout' : '') + (p.cover.size ? ' cell-media--' + p.cover.size : '') + '">' +

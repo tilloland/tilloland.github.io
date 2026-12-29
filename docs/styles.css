@@ -2838,6 +2838,22 @@ button {
     row-gap: 42px;
   }
 
+  /* 29/12: ordine della vetrina solo su mobile (≤560px, il layout da telefono): tre coppie
+     scambiate rispetto al desktop → M:A,M,M,A ↔ Il Ricettario del Fuorisede,
+     Cici ↔ Meraviglioso, NSS x IED ↔ Pinhole Studies. `order: var(--i)` rimette ogni cella
+     al proprio posto (0..12 come nel DOM), poi gli scambi; sopra i 560px resta l'ordine del
+     desktop (DATA.projects). Dimensioni, copertine, titoli e stile non cambiano. */
+  .cell {
+    order: var(--i, 0);
+  }
+
+  .cell[data-slug="mamma"] { order: 3; }
+  .cell[data-slug="il-ricettario-del-fuorisede"] { order: 2; }
+  .cell[data-slug="cici"] { order: 7; }
+  .cell[data-slug="meraviglioso-podcast"] { order: 6; }
+  .cell[data-slug="nss-x-ied"] { order: 11; }
+  .cell[data-slug="pinhole-studies"] { order: 10; }
+
   .cell-media {
     /* 29/12: "la home da telefono ha le icone dei progetti troppo grandi" → icone più piccole
        (84% × clamp(100px, 30vw, 156px) → 142×117 a 390) → "vorrei che le icone da telefono
