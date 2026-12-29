@@ -3028,6 +3028,144 @@ button {
 }
 
 /* --------------------------------------------------------------------------
+   INRI su mobile (29/12: modifiche responsive chieste da Martina)
+   Solo sotto 900px: il desktop resta com'è.
+   1) più respiro tra intestazione, descrizione e immagine, ritmo verticale coerente
+   2) tre CD sulla stessa riga, solo copertina (niente disco che sporge)
+   3) videoclip YouTube larghi come le immagini della pagina
+   4) Art Attack: slider orizzontale touch (come i video di pupa.mp3)
+   5) polaroid e copertina EP più piccole
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  /* 1. spaziature */
+  .project[data-slug="eva-bloo-inri"] .project-desc {
+    margin-top: 28px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .project-top-image {
+    margin-top: 28px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .project-body {
+    margin-top: 88px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .project-body > .project-text + .project-section,
+  .project[data-slug="eva-bloo-inri"] .project-body > .project-section--inri {
+    margin-top: 112px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-text {
+    margin-bottom: 56px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-clip .video-caption,
+  .project[data-slug="eva-bloo-inri"] .inri-loops-caption,
+  .project[data-slug="eva-bloo-inri"] .inri-credits-caption {
+    margin-top: 18px;
+  }
+
+  /* 2. tre CD sulla stessa riga, solo copertina */
+  .project[data-slug="eva-bloo-inri"] .inri-singles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 10px;
+    row-gap: 22px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-single .section-head {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    gap: 4px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-single .section-title {
+    font-size: clamp(8px, 2.55vw, 10px);
+    letter-spacing: 0.035em;
+    white-space: nowrap;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-single .section-count {
+    font-size: clamp(8px, 2.4vw, 10px);
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-single .single {
+    --s: 100cqw;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-top: 12px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-single .single-pair {
+    transition: none;
+    transform: none;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-single .single:hover .single-pair,
+  .project[data-slug="eva-bloo-inri"] .inri-single .single:focus-visible .single-pair {
+    transform: none;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-single .single-disc {
+    display: none;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-single .single-cover {
+    width: 100%;
+    height: 100%;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-card-name {
+    margin-top: 10px;
+    font-size: clamp(9.5px, 2.8vw, 11px);
+  }
+
+  /* 3. videoclip YouTube a tutta larghezza (come le immagini) */
+  .project[data-slug="eva-bloo-inri"] .inri-clip {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* 4. Art Attack: slider orizzontale touch (primo video a sinistra, il secondo fa capolino) */
+  .project[data-slug="eva-bloo-inri"] .inri-loops {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    column-gap: 12px;
+    row-gap: 0;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-loops::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-loop {
+    flex: 0 0 86%;
+    width: 86%;
+    scroll-snap-align: start;
+    order: 0;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-loop video {
+    width: 100%;
+  }
+
+  /* 5. polaroid e copertina EP più piccole */
+  .project[data-slug="eva-bloo-inri"] .inri-polaroids {
+    width: 74%;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-epcover {
+    width: 78%;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Movimento ridotto
    -------------------------------------------------------------------------- */
 
