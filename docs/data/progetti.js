@@ -1298,14 +1298,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/02.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1200,
                   "alt": "Archivio 01, image 2"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/03.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 3"
                 },
                 {
@@ -1326,14 +1326,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/06.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 6"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/07.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1200,
                   "alt": "Archivio 01, image 7"
                 },
                 {
@@ -1361,49 +1361,49 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/11.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 11"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/12.jpg",
-                  "w": 1800,
-                  "h": 1193,
+                  "w": 1350,
+                  "h": 1800,
                   "alt": "Archivio 01, image 12"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/13.jpg",
-                  "w": 1800,
-                  "h": 1350,
+                  "w": 1350,
+                  "h": 1800,
                   "alt": "Archivio 01, image 13"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/14.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1350,
                   "alt": "Archivio 01, image 14"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/15.jpg",
                   "w": 1800,
-                  "h": 1200,
+                  "h": 1350,
                   "alt": "Archivio 01, image 15"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/16.jpg",
                   "w": 1800,
-                  "h": 1200,
+                  "h": 1350,
                   "alt": "Archivio 01, image 16"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/17.jpg",
                   "w": 1800,
-                  "h": 1200,
+                  "h": 1350,
                   "alt": "Archivio 01, image 17"
                 },
                 {
@@ -1417,14 +1417,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/19.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1200,
                   "alt": "Archivio 01, image 19"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/20.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1350,
                   "alt": "Archivio 01, image 20"
                 },
                 {
@@ -1445,14 +1445,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/23.jpg",
                   "w": 1800,
-                  "h": 1200,
+                  "h": 1350,
                   "alt": "Archivio 01, image 23"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/24.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1200,
                   "alt": "Archivio 01, image 24"
                 },
                 {
@@ -1473,14 +1473,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/27.jpg",
                   "w": 1800,
-                  "h": 1200,
+                  "h": 1350,
                   "alt": "Archivio 01, image 27"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/28.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 28"
                 },
                 {
@@ -1494,7 +1494,7 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/30.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1200,
                   "alt": "Archivio 01, image 30"
                 },
                 {
@@ -1507,15 +1507,15 @@ window.PORTFOLIO = {
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/32.jpg",
-                  "w": 1350,
-                  "h": 1800,
+                  "w": 1800,
+                  "h": 1350,
                   "alt": "Archivio 01, image 32"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/33.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1326,
                   "alt": "Archivio 01, image 33"
                 },
                 {
@@ -1529,14 +1529,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/35.jpg",
                   "w": 1800,
-                  "h": 1326,
+                  "h": 1350,
                   "alt": "Archivio 01, image 35"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/36.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 36"
                 },
                 {
@@ -1550,7 +1550,7 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/38.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1350,
                   "alt": "Archivio 01, image 38"
                 },
                 {
@@ -1571,7 +1571,7 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/41.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 41"
                 },
                 {
@@ -1585,14 +1585,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/43.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1350,
                   "alt": "Archivio 01, image 43"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/44.jpg",
-                  "w": 1800,
-                  "h": 1350,
+                  "w": 1597,
+                  "h": 1153,
                   "alt": "Archivio 01, image 44"
                 },
                 {
@@ -1605,8 +1605,8 @@ window.PORTFOLIO = {
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/46.jpg",
-                  "w": 1597,
-                  "h": 1153,
+                  "w": 1800,
+                  "h": 1350,
                   "alt": "Archivio 01, image 46"
                 },
                 {
@@ -1620,7 +1620,7 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/48.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 48"
                 },
                 {
@@ -1634,14 +1634,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/50.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1350,
                   "alt": "Archivio 01, image 50"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/51.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 51"
                 },
                 {
@@ -1662,14 +1662,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/54.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1192,
                   "alt": "Archivio 01, image 54"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/55.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1200,
                   "alt": "Archivio 01, image 55"
                 },
                 {
@@ -1683,14 +1683,14 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/57.jpg",
                   "w": 1800,
-                  "h": 1192,
+                  "h": 1350,
                   "alt": "Archivio 01, image 57"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/58.jpg",
                   "w": 1800,
-                  "h": 1200,
+                  "h": 1350,
                   "alt": "Archivio 01, image 58"
                 },
                 {
@@ -1704,7 +1704,7 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/60.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 60"
                 },
                 {
@@ -1725,7 +1725,7 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/63.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1350,
                   "alt": "Archivio 01, image 63"
                 },
                 {
@@ -1738,29 +1738,29 @@ window.PORTFOLIO = {
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/65.jpg",
-                  "w": 1350,
-                  "h": 1800,
+                  "w": 1800,
+                  "h": 1200,
                   "alt": "Archivio 01, image 65"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/66.jpg",
                   "w": 1800,
-                  "h": 1200,
+                  "h": 1350,
                   "alt": "Archivio 01, image 66"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/67.jpg",
-                  "w": 1800,
-                  "h": 1350,
+                  "w": 1350,
+                  "h": 1800,
                   "alt": "Archivio 01, image 67"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/68.jpg",
-                  "w": 1350,
-                  "h": 1800,
+                  "w": 1800,
+                  "h": 1193,
                   "alt": "Archivio 01, image 68"
                 },
                 {
@@ -1774,21 +1774,21 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/70.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1350,
                   "alt": "Archivio 01, image 70"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/71.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1200,
                   "alt": "Archivio 01, image 71"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/72.jpg",
                   "w": 1800,
-                  "h": 1200,
+                  "h": 1350,
                   "alt": "Archivio 01, image 72"
                 },
                 {
@@ -1802,50 +1802,43 @@ window.PORTFOLIO = {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/74.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 74"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/75.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1350,
                   "alt": "Archivio 01, image 75"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/76.jpg",
                   "w": 1800,
-                  "h": 1350,
+                  "h": 1193,
                   "alt": "Archivio 01, image 76"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/77.jpg",
                   "w": 1800,
-                  "h": 1193,
+                  "h": 1350,
                   "alt": "Archivio 01, image 77"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/78.jpg",
-                  "w": 1800,
-                  "h": 1350,
+                  "w": 1490,
+                  "h": 1118,
                   "alt": "Archivio 01, image 78"
                 },
                 {
                   "type": "image",
                   "src": "assets/img/archivio-il-dolce-ricordo/79.jpg",
-                  "w": 1490,
-                  "h": 1118,
-                  "alt": "Archivio 01, image 79"
-                },
-                {
-                  "type": "image",
-                  "src": "assets/img/archivio-il-dolce-ricordo/80.jpg",
                   "w": 1800,
                   "h": 1350,
-                  "alt": "Archivio 01, image 80"
+                  "alt": "Archivio 01, image 79"
                 }
               ]
             }
