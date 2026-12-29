@@ -2782,6 +2782,21 @@ button {
     height: calc(clamp(260px, 96vw, 520px) * 0.9);
   }
 
+  /* 29/12: M:A,M,M,A di Marcello Pipitone — layout stabile con foto verticali e orizzontali.
+     Il visore ha già un'altezza fissa; prima contatore e didascalia seguivano il bordo
+     inferiore della foto attiva (--meta-y, --count-x calcolati in initViewer), così con una
+     foto verticale la meta scendeva di ~60px e spingeva più in basso il footer (Martina
+     Bonora, Email, Instagram, LinkedIn). Qui la meta resta sempre 8px sotto il riquadro del
+     visore, a filo sinistro: cambia solo la foto dentro il visore, il resto della pagina non
+     si muove. Solo mobile (≤720px) e solo questo progetto; desktop invariato. */
+  .project[data-slug="mamma"] .viewer-meta {
+    margin-top: 8px;
+  }
+
+  .project[data-slug="mamma"] .viewer-count {
+    transform: none;
+  }
+
   /* il carosello a striscia (es. "Pupe pose") resta con l'altezza piena di prima */
   .viewer--strip {
     height: clamp(260px, 96vw, 520px);
