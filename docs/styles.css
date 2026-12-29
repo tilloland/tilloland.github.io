@@ -2500,8 +2500,14 @@ button {
   font-size: 13px;
 }
 
-/* --- 03 Art Attack: tre video in loop affiancati (muti, partenza automatica) --- */
+/* --- 03 Art Attack: tre video in loop affiancati (muti, partenza automatica) ---
+   Desktop: griglia di 3 colonne dentro .inri-loops-track; mobile (≤899px): slider come
+   il carosello Video di pupa.mp3 (vedi blocco "INRI su mobile" più sotto). */
 .inri-loops {
+  position: relative;
+}
+
+.inri-loops-track {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: clamp(20px, 3vw, 48px);
@@ -2699,19 +2705,9 @@ button {
 }
 
 @media (max-width: 899px) {
-  /* schede dei singoli e video in loop in colonna; griglia Venice a 2 colonne */
-  .inri-singles,
-  .inri-loops {
+  /* schede dei singoli in colonna; griglia Venice a 2 colonne */
+  .inri-singles {
     grid-template-columns: 1fr;
-  }
-
-  .inri-loops {
-    row-gap: clamp(16px, 3vw, 28px);
-  }
-
-  /* su mobile in colonna i video tornano nell'ordine 1, 2, 3 */
-  .inri-loops .inri-loop {
-    order: 0;
   }
 
   .inri-grid {
@@ -3037,35 +3033,62 @@ button {
    5) polaroid e copertina EP più piccole
    -------------------------------------------------------------------------- */
 @media (max-width: 899px) {
-  /* 1. spaziature */
+  /* 1. spaziature (29/12, perfezionamento: più respiro tra un contenuto e l'altro) */
   .project[data-slug="eva-bloo-inri"] .project-desc {
-    margin-top: 28px;
+    margin-top: 32px;
   }
 
   .project[data-slug="eva-bloo-inri"] .project-top-image {
-    margin-top: 28px;
+    margin-top: 32px;
   }
 
   .project[data-slug="eva-bloo-inri"] .project-body {
-    margin-top: 88px;
+    margin-top: 96px;
   }
 
   .project[data-slug="eva-bloo-inri"] .project-body > .project-text + .project-section,
   .project[data-slug="eva-bloo-inri"] .project-body > .project-section--inri {
-    margin-top: 112px;
+    margin-top: 128px;
   }
 
   .project[data-slug="eva-bloo-inri"] .inri-text {
-    margin-bottom: 56px;
+    margin-bottom: 64px;
   }
 
   .project[data-slug="eva-bloo-inri"] .inri-clip .video-caption,
   .project[data-slug="eva-bloo-inri"] .inri-loops-caption,
   .project[data-slug="eva-bloo-inri"] .inri-credits-caption {
-    margin-top: 18px;
+    margin-top: 20px;
   }
 
-  /* 2. tre CD sulla stessa riga, solo copertina */
+  /* 1b. testi leggermente più piccoli, gerarchia più equilibrata */
+  .project[data-slug="eva-bloo-inri"] .project-desc,
+  .project[data-slug="eva-bloo-inri"] .project-body > .project-text,
+  .project[data-slug="eva-bloo-inri"] .inri-text {
+    font-size: 14px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .project-meta {
+    font-size: 11px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .section-title {
+    font-size: 12px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .section-count,
+  .project[data-slug="eva-bloo-inri"] .viewer-count,
+  .project[data-slug="eva-bloo-inri"] .viewer-caption {
+    font-size: 11px;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-clip .video-caption,
+  .project[data-slug="eva-bloo-inri"] .inri-loops-caption,
+  .project[data-slug="eva-bloo-inri"] .inri-credits-caption {
+    font-size: 12px;
+  }
+
+  /* 2. tre CD sulla stessa riga, solo copertina (più piccola: 88% della colonna) */
   .project[data-slug="eva-bloo-inri"] .inri-singles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 10px;
@@ -3089,11 +3112,11 @@ button {
   }
 
   .project[data-slug="eva-bloo-inri"] .inri-single .single {
-    --s: 100cqw;
-    width: 100%;
+    --s: 88cqw;
+    width: 88%;
     height: auto;
     aspect-ratio: 1 / 1;
-    margin-top: 12px;
+    margin: 12px auto 0;
   }
 
   .project[data-slug="eva-bloo-inri"] .inri-single .single-pair {
@@ -3117,7 +3140,7 @@ button {
 
   .project[data-slug="eva-bloo-inri"] .inri-card-name {
     margin-top: 10px;
-    font-size: clamp(9.5px, 2.8vw, 11px);
+    font-size: clamp(9px, 2.5vw, 10px);
   }
 
   /* 3. videoclip YouTube a tutta larghezza (come le immagini) */
@@ -3126,42 +3149,68 @@ button {
     max-width: 100%;
   }
 
-  /* 4. Art Attack: slider orizzontale touch (primo video a sinistra, il secondo fa capolino) */
+  /* 4. Art Attack: slider come il carosello Video di pupa.mp3 — video attivo al centro
+     (piena opacità, scala 1), i laterali più piccoli (0,84) al 40% di opacità e visibili in
+     parte; swipe orizzontale (o tocco sul laterale) per portare al centro il successivo. */
   .project[data-slug="eva-bloo-inri"] .inri-loops {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    column-gap: 12px;
-    row-gap: 0;
-    padding-bottom: 2px;
-    scrollbar-width: none;
+    --loop-w: min(68%, calc((100vh - 96px) * 16 / 9 * 0.76));
+    --loop-i: 0;
+    overflow: hidden;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
   }
 
-  .project[data-slug="eva-bloo-inri"] .inri-loops::-webkit-scrollbar {
-    display: none;
+  .project[data-slug="eva-bloo-inri"] .inri-loops[data-index="1"] {
+    --loop-i: 1;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-loops[data-index="2"] {
+    --loop-i: 2;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-loops-track {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    /* niente spazio tra i video (come il carosello di pupa.mp3): il video attivo resta
+       esattamente al centro e il successivo fa capolino di ~37px (a 390) */
+    column-gap: 0;
+    row-gap: 0;
+    transform: translateX(calc((100% - var(--loop-w)) / 2 - var(--loop-i) * var(--loop-w)));
+    transition: transform 0.6s ease-in-out;
+    will-change: transform;
   }
 
   .project[data-slug="eva-bloo-inri"] .inri-loop {
-    flex: 0 0 86%;
-    width: 86%;
-    scroll-snap-align: start;
+    flex: 0 0 var(--loop-w);
+    width: var(--loop-w);
+    margin: 0;
+    opacity: 0.4;
+    transform: scale(0.84);
+    transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
     order: 0;
+    cursor: pointer;
+  }
+
+  .project[data-slug="eva-bloo-inri"] .inri-loop.is-active {
+    opacity: 1;
+    transform: scale(1);
+    cursor: default;
   }
 
   .project[data-slug="eva-bloo-inri"] .inri-loop video {
     width: 100%;
+    pointer-events: none;
   }
 
   /* 5. polaroid e copertina EP più piccole */
   .project[data-slug="eva-bloo-inri"] .inri-polaroids {
-    width: 74%;
+    width: 66%;
   }
 
   .project[data-slug="eva-bloo-inri"] .inri-epcover {
-    width: 78%;
+    width: 68%;
   }
 }
 

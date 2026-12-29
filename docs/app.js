@@ -322,16 +322,20 @@
       } else if (b.kind === 'loops') {
         inner =
           (b.loops && b.loops.length
-            ? '<div class="inri-loops" data-loops>' +
-                b.loops.map(function (v) {
-                  return (
-                    '<figure class="inri-loop">' +
-                      '<video muted loop playsinline autoplay preload="metadata" poster="' + esc(v.poster) + '" width="' + v.w + '" height="' + v.h + '" aria-label="' + esc(v.alt || 'Video') + '" tabindex="-1" disablepictureinpicture>' +
-                        '<source src="' + esc(v.src) + '" type="video/mp4">' +
-                      '</video>' +
-                    '</figure>'
-                  );
-                }).join('') +
+            ? // 29/12: slider su mobile come il carosello Video di pupa.mp3 → i 3 video stanno
+              // dentro .inri-loops-track (su desktop resta la griglia di 3 colonne)
+              '<div class="inri-loops" data-loops data-index="0" tabindex="0" role="group" aria-label="' + esc((b.title || 'Video') + ': swipe left or right to move between the videos') + '">' +
+                '<div class="inri-loops-track" data-loops-track>' +
+                  b.loops.map(function (v, vi) {
+                    return (
+                      '<figure class="inri-loop' + (vi === 0 ? ' is-active' : '') + '">' +
+                        '<video muted loop playsinline autoplay preload="metadata" poster="' + esc(v.poster) + '" width="' + v.w + '" height="' + v.h + '" aria-label="' + esc(v.alt || 'Video') + '" tabindex="-1" disablepictureinpicture>' +
+                          '<source src="' + esc(v.src) + '" type="video/mp4">' +
+                        '</video>' +
+                      '</figure>'
+                    );
+                  }).join('') +
+                '</div>' +
               '</div>' +
               // didascalia sotto i video (es. Art Attack: "Visuals, directed and edited by Icymira")
               (b.caption ? '<p class="video-caption inri-loops-caption">' + esc(b.caption) + '</p>' : '')
@@ -852,6 +856,77 @@
     // spezzone della canzone al passaggio del cursore sul CD (es. Eva Bloo / INRI)
     var cleanupS = initSinglesAudio(overlayContent);
     if (cleanupS) viewerCleanups.push(cleanupS);
+    // slider dei video in loop su mobile (es. INRI → 02 Art Attack), come i video di pupa.mp3
+    Array.prototype.forEach.call(overlayContent.querySelectorAll('.inri-loops[data-loops]'), function (loops) {
+      var cleanupL = initLoopsSlider(loops);
+      if (cleanupL) viewerCleanups.push(cleanupL);
+    });
+  }
+
+  // Video in loop a slider orizzontale su mobile (es. INRI → Art Attack), stessa logica e
+  // stesso effetto del carosello Video di pupa.mp3: il video attivo è al centro (piena
+  // opacità, scala 1), i laterali sono più piccoli (scala 0,84) e al 40% di opacità; si
+  // scorre con il dito (swipe sinistra = successivo, destra = precedente) o toccando un
+  // video laterale. Su desktop (≥900px) i video restano la griglia di 3 colonne: i gestori
+  // non fanno nulla.
+  function initLoopsSlider(loops) {
+    var track = loops.querySelector('[data-loops-track]');
+    var items = track ? Array.prototype.slice.call(track.querySelectorAll('.inri-loop')) : [];
+    var n = items.length;
+    if (!track || n < 2) return null;
+    var mq = window.matchMedia('(max-width: 899px)');
+    var index = 0;
+    var touchX = 0;
+    var touchY = 0;
+    var suppressClickUntil = 0;
+
+    function go(target) {
+      target = Math.max(0, Math.min(n - 1, target));
+      if (target === index) return;
+      index = target;
+      items.forEach(function (item, i) { item.classList.toggle('is-active', i === index); });
+      loops.setAttribute('data-index', String(index));
+    }
+    function onTouchStart(e) {
+      if (!mq.matches) return;
+      if (e.touches && e.touches.length === 1) {
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+      }
+    }
+    function onTouchEnd(e) {
+      if (!mq.matches || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      var dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        suppressClickUntil = Date.now() + 400;
+        if (dx < 0) go(index + 1); else go(index - 1);
+      }
+    }
+    function onClick(e) {
+      if (!mq.matches || Date.now() < suppressClickUntil) return;
+      var item = e.target && e.target.closest ? e.target.closest('.inri-loop') : null;
+      var i = items.indexOf(item);
+      if (i >= 0 && i !== index) go(i);
+    }
+    function onKey(e) {
+      if (!mq.matches) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+    }
+
+    items.forEach(function (item, i) { item.classList.toggle('is-active', i === 0); });
+    loops.setAttribute('data-index', '0');
+    loops.addEventListener('touchstart', onTouchStart, { passive: true });
+    loops.addEventListener('touchend', onTouchEnd, { passive: true });
+    loops.addEventListener('click', onClick);
+    loops.addEventListener('keydown', onKey);
+    return function cleanup() {
+      loops.removeEventListener('touchstart', onTouchStart);
+      loops.removeEventListener('touchend', onTouchEnd);
+      loops.removeEventListener('click', onClick);
+      loops.removeEventListener('keydown', onKey);
+    };
   }
 
   // Audio delle schede dei singoli (es. Eva Bloo / INRI): al passaggio del cursore sul CD parte
