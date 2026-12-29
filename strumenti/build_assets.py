@@ -253,9 +253,12 @@ PROJECTS = [
         # in virgolettato che viene successivamente" → in cima (descrizione) va il testo del
         # manifesto con le virgolette caporali; prima dei CD va la vecchia descrizione
         "description": (
-            "« I was walking down viale Corsica when I saw them, my oldest friends, normally so different, that day identical. The end of identity. I thought I was tripping. Pupa, they were screaming pupa, over and over, pupa. "
-            "They appeared to me done up like identical twins, two secretaries, pressed to perfection from hair to shirt. As I passed by, they were busy taking photos of each other sprawled on the pavement. In the background, gabber music, shrill, acid and nasty; they were playing it without touching the keys. Naturally, I wondered what sins they were trying to atone for through those poses. They told me no, they weren't interested in being the same person every day, nor in glory. That if you keep slipping into a uniform, you can't get out of it whenever you like, but that day they chose it. "
-            "I tackled them into a bar and interviewed them. Just a few words: \"we are a band but we don't exist, I completely disown my own actions\". They told me they won't play, they won't release any tracks, they told me: \"you saw nothing today\". "
+            # 29/12: "aggiungi qualche a capo al testo di descrizione, per evitare l'effetto
+            # blocco" → 4 paragrafi separati da una riga vuota (\n\n): in pagina diventano
+            # altrettanti <p class="project-desc">
+            "« I was walking down viale Corsica when I saw them, my oldest friends, normally so different, that day identical. The end of identity. I thought I was tripping. Pupa, they were screaming pupa, over and over, pupa.\n\n"
+            "They appeared to me done up like identical twins, two secretaries, pressed to perfection from hair to shirt. As I passed by, they were busy taking photos of each other sprawled on the pavement. In the background, gabber music, shrill, acid and nasty; they were playing it without touching the keys. Naturally, I wondered what sins they were trying to atone for through those poses. They told me no, they weren't interested in being the same person every day, nor in glory. That if you keep slipping into a uniform, you can't get out of it whenever you like, but that day they chose it.\n\n"
+            "I tackled them into a bar and interviewed them. Just a few words: \"we are a band but we don't exist, I completely disown my own actions\". They told me they won't play, they won't release any tracks, they told me: \"you saw nothing today\".\n\n"
             "Over a skinny bitch they whispered to me that they didn't much care about consistency, that the pupa is born, gets wasted and disappears, and that if I think I know them, I'm the one who's losing it. »"
         ),
         # 29/12: "aggiungi i crediti sotto la descrizione iniziale di pupa.mp3: Art direction:

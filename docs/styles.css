@@ -696,6 +696,13 @@ button {
   white-space: pre-line;
 }
 
+/* descrizione in più paragrafi (29/12: "aggiungi qualche a capo al testo di descrizione, per
+   evitare l'effetto blocco"): tra un paragrafo e l'altro un po' di respiro (0,85em) invece del
+   margine grande della descrizione (18–28px) */
+.project-desc + .project-desc {
+  margin-top: 0.85em;
+}
+
 /* Crediti sotto la descrizione iniziale (29/12: "aggiungi i crediti sotto la descrizione
    iniziale di pupa.mp3"): stesso stile dei crediti dell'altra pagina — 13px, grigio, una voce
    per riga, a filo sinistro della descrizione, 44px sotto a 1720/1835 (28 su mobile). */

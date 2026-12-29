@@ -1582,7 +1582,13 @@
         '</div>'
       : '';
 
-    var descHTML = '<p class="project-desc' + (p.descriptionStyle ? ' project-desc--' + esc(p.descriptionStyle) : '') + '">' + esc(p.description) + '</p>';
+    // 29/12: "aggiungi qualche a capo al testo di descrizione, per evitare l'effetto blocco":
+    // le righe vuote (\n\n) nel testo della descrizione diventano paragrafi separati (es.
+    // pupa.mp3, manifesto in 4 paragrafi); gli altri progetti restano con un unico paragrafo
+    var descClass = 'project-desc' + (p.descriptionStyle ? ' project-desc--' + esc(p.descriptionStyle) : '');
+    var descHTML = String(p.description).split(/\n{2,}/).map(function (par) {
+      return '<p class="' + descClass + '">' + esc(par) + '</p>';
+    }).join('');
     // crediti sotto la descrizione iniziale (29/12: es. pupa.mp3 → stile dei crediti: 13px
     // grigio, una voce per riga, a filo sinistro della descrizione)
     var introCreditsHTML = p.introCredits
