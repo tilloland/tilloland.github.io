@@ -717,6 +717,12 @@ button {
   text-align: left;
 }
 
+/* copia dei crediti in fondo al progetto (es. pupa.mp3): si vede solo da mobile (≤720px),
+   da desktop resta quella sotto la descrizione iniziale (vedi blocco "PUPA.MP3 su mobile") */
+.project-intro-credits--end {
+  display: none;
+}
+
 .project-hero {
   margin-top: clamp(28px, 3.8vw, 50px);
   background: transparent;
@@ -3110,6 +3116,130 @@ button {
 
   .cell-link {
     touch-action: manipulation;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PUPA.MP3 su mobile (29/12: spaziature, crediti in fondo, CD 2×2, video più larghi)
+   Solo sotto i 900px? no: <=720px (layout da telefono). Il desktop resta com'è.
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  /* 1) spaziature: un ritmo unico per tutta la pagina —
+     titolo → descrizione 28px; tra i paragrafi 1em (14px); descrizione → carosello "Pupe
+     pose" e testo di sezione → contenuto (video/visore) 64px; carosello → testo introduttivo
+     104px; titolo di sezione → testo 24px; tra i blocchi (testo → CD, CD → Video, Video →
+     Merchandising, Merchandising → Zanotti → Luigi Pensa → crediti) 128px. */
+  .project[data-slug="pupa"] .project-head + .project-desc {
+    margin-top: 28px;
+  }
+
+  .project[data-slug="pupa"] .project-desc + .project-desc {
+    margin-top: 1em;
+  }
+
+  .project[data-slug="pupa"] .project-top .project-section--carousel {
+    margin-top: 64px;
+  }
+
+  .project[data-slug="pupa"] .project-top + .project-body {
+    margin-top: 104px;
+  }
+
+  .project[data-slug="pupa"] .project-body > .project-text + .project-features,
+  .project[data-slug="pupa"] .project-body .project-features + .project-section--videos,
+  .project[data-slug="pupa"] .project-body .project-section--videos + .project-section--titled,
+  .project[data-slug="pupa"] .project-body .project-section--titled + .project-section--titled,
+  .project[data-slug="pupa"] .project-body .project-section--has-text,
+  .project[data-slug="pupa"] .project-body .project-features + .project-section--has-text {
+    margin-top: 128px;
+  }
+
+  .project[data-slug="pupa"] .project-section--has-text > .project-text--plain {
+    margin-top: 24px;
+    margin-bottom: 64px;
+  }
+
+  /* contatore e didascalia dei visori sempre a 8px dal riquadro (anche a 561–720px, dove la
+     regola base userebbe 10px: il terzo showcase non ha formati misti) */
+  .project[data-slug="pupa"] .viewer-meta {
+    margin-top: 8px;
+  }
+
+  /* 2) crediti: su telefono sparisce la copia sotto la descrizione e compare quella in
+     fondo al progetto (dopo l'ultima sezione, prima del footer del sito) */
+  .project[data-slug="pupa"] .project-intro-credits--top {
+    display: none;
+  }
+
+  .project[data-slug="pupa"] .project-intro-credits--end {
+    display: block;
+    margin: 128px 0 0;
+  }
+
+  /* 3) quattro CD in griglia 2×2: ogni cella ha la sua intestazione (titolo + numero) e la
+     composizione copertina + CD a riposo riempie la colonna (cover = 100cqw / 1,338 →
+     126px a 390, 101px a 320, 141px a 430). Titoli su una riga, dimensioni uguali in tutte
+     le celle; l'uscita del disco all'hover (da 640px) resta disattivata su mobile perché
+     sborderebbe nella colonna accanto. */
+  .project[data-slug="pupa"] .project-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(16px, 4vw, 28px);
+    row-gap: 44px;
+  }
+
+  .project[data-slug="pupa"] .project-features > .project-section {
+    container-type: inline-size;
+  }
+
+  .project[data-slug="pupa"] .project-features .section-head {
+    gap: 6px;
+    padding-bottom: 7px;
+    margin-bottom: 0;
+  }
+
+  .project[data-slug="pupa"] .project-features .section-title {
+    font-size: clamp(9px, 2.6vw, 11px);
+    letter-spacing: 0.035em;
+    white-space: nowrap;
+  }
+
+  .project[data-slug="pupa"] .project-features .section-count {
+    font-size: clamp(9px, 2.4vw, 11px);
+  }
+
+  .project[data-slug="pupa"] .project-features .single {
+    --s: calc(100cqw / 1.338);
+    width: calc(var(--s) * 1.338);
+    height: var(--s);
+    margin: 22px auto 0;
+  }
+
+  .project[data-slug="pupa"] .project-features .single:hover .single-pair,
+  .project[data-slug="pupa"] .project-features .single:focus-visible .single-pair {
+    transform: none;
+  }
+
+  .project[data-slug="pupa"] .project-features .single:hover .single-disc,
+  .project[data-slug="pupa"] .project-features .single:focus-visible .single-disc {
+    transform: translateY(-50%) translateX(calc(var(--s) * -0.648));
+  }
+
+  /* 4) video più grandi: il video attivo del carosello passa dal 68% al 90% della larghezza
+     (stessa larghezza delle foto orizzontali nei visori, max-width 90% → 319px a 390,
+     179px di altezza 16:9); resta centrato con il successivo che fa capolino a destra */
+  .project[data-slug="pupa"] .video-carousel {
+    --video-w: min(90%, calc((100vh - 96px) * 16 / 9 * 0.76));
+  }
+
+  /* il video successivo (a destra) e quello precedente (a sinistra) restano ancorati al
+     bordo del video attivo invece che al centro della propria cella: con il 90% il
+     laterale resta così visibile per ~18px (a 390) come accenno, invece di sparire */
+  .project[data-slug="pupa"] .video-carousel[data-index="0"] .video-item:not(.is-active) {
+    transform-origin: 0 50%;
+  }
+
+  .project[data-slug="pupa"] .video-carousel[data-index="1"] .video-item:not(.is-active) {
+    transform-origin: 100% 50%;
   }
 }
 

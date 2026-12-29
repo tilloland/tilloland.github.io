@@ -1696,9 +1696,15 @@
         }).join('')
       : '';
     // crediti sotto la descrizione iniziale (29/12: es. pupa.mp3 → stile dei crediti: 13px
-    // grigio, una voce per riga, a filo sinistro della descrizione)
+    // grigio, una voce per riga, a filo sinistro della descrizione). Su mobile (≤720px) i
+    // crediti vanno in fondo al progetto ("vorrei che venissero spostati alla fine del
+    // progetto, diventando l'ultimo contenuto visualizzato"): due nodi con lo stesso testo,
+    // il CSS mostra quello iniziale da desktop e quello finale da telefono.
     var introCreditsHTML = p.introCredits
-      ? '<p class="project-intro-credits">' + esc(p.introCredits) + '</p>'
+      ? '<p class="project-intro-credits project-intro-credits--top">' + esc(p.introCredits) + '</p>'
+      : '';
+    var introCreditsEndHTML = p.introCredits
+      ? '<p class="project-intro-credits project-intro-credits--end">' + esc(p.introCredits) + '</p>'
       : '';
 
     var headHTML =
@@ -1752,6 +1758,7 @@
         (p.gallery === 'single'
           ? renderExtras(p)
           : '<div class="project-body">' + (p.gallery === 'booklet' ? renderBook(p) : ((p.gallery === 'slideshow' || p.gallery === 'sticker') ? renderSlideshow(p) : (renderBlocks(p.blocks) + renderNotes(p.notes) + renderSongs(p.songs) + textBefore(p, 'features') + ((p.features && p.features.length) ? '<div class="project-features">' + p.features.map(renderFeature).join('') + '</div>' : '') + renderVideos(p.videos, plainText(p, 'videos')) + (p.showcases || []).map(renderShowcase).join('') + p.sections.map(renderSection).join('') + (p.book && p.book.length ? renderBook(p) : '')))) + '</div>') +
+        introCreditsEndHTML +
         (credits ? '<footer class="project-foot">' + credits + '</footer>' : '') +
       '</article>' +
       footerHTML();
