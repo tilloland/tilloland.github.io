@@ -10,7 +10,7 @@ Aggiornato il 2026-12-27.
 | Remote locale | `origin` = `git@github.com:tilloland/tilloland.github.io.git` (SSH) |
 | Branch pubblicato | `main` |
 | Cartella pubblicata | **`docs/`** (tutto il sito: `index.html`, `styles.css`, `app.js`, `data/`, `assets/`, `favicon.svg`, `.nojekyll`) |
-| Indirizzo del sito | **https://tilloland.github.io/** (la repo ha il nome `tilloland.github.io`, quindi è la pagina principale dell'account e non ha il suffisso `/tilloland/`; il vecchio indirizzo `/tilloland/` non risponde più) |
+| Indirizzo del sito | **https://tilloland.github.io/** → dominio personalizzato **https://www.martinabonora.com/** (dal 29/12: dominio `martinabonora.com` acquistato da Martina, record DNS **CNAME `www` → `tilloland.github.io`**; `docs/CNAME` contiene `www.martinabonora.com`) |
 | Come pubblica GitHub | Settings → Pages → Build and deployment → Source: **Deploy from a branch** → branch `main`, cartella **`/docs`** → Save. **Nessuna Action / workflow.** |
 
 ## Cosa c'è nella repository
@@ -63,6 +63,15 @@ Note pratiche:
 
 - **Nessun promemoria automatico a tempo** (l'automazione settimanale creata il 27/12 è stata rimossa su richiesta di Martina: "rimuovi promemoria temporaneo. ricordamelo durante lo sviluppo").
 - **Regola per l'agente:** lo sviluppo è in locale (commit locali); dopo ogni modifica si ricorda a Martina che è pronta da pubblicare e si aspetta la sua approvazione; **solo dopo l'approvazione** si fa `git push` (deploy) e si verifica il sito online. Mai push automatici senza approvazione.
+
+## Dominio personalizzato (dal 29/12)
+
+- **DNS** (pannello del registrar di martinabonora.com): record **CNAME `www` → `tilloland.github.io`** (già creato da Martina, verificato con `dig`: `www.martinabonora.com` → `tilloland.github.io`).
+- **File `docs/CNAME`** con dentro `www.martinabonora.com` (nella repo; GitHub lo legge dalla cartella pubblicata `/docs`).
+- **GitHub → Settings → Pages → Custom domain**: scrivere `www.martinabonora.com` → **Save** (se non viene letto da solo dal file CNAME), attendere il check DNS (verde) → attivare **Enforce HTTPS** (il certificato Let's Encrypt di GitHub può richiedere qualche minuto dopo il check).
+- **Apex `martinabonora.com` (senza www)**: al 29/12 non ha record DNS → non risponde. Per farlo funzionare, nel DNS del dominio aggiungere i 4 record **A** di GitHub Pages per `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (e opzionalmente gli AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`), oppure un redirect/forwarding `@` → `https://www.martinabonora.com`. Con il custom domain impostato su `www.martinabonora.com`, GitHub reindirizza l'apex verso `www`.
+- Dopo l'attivazione del dominio, il vecchio indirizzo `https://tilloland.github.io/` reindirizza a `https://www.martinabonora.com/`.
+- I percorsi interni del sito sono relativi (`assets/...`, `data/...`): funzionano sul dominio personalizzato senza modifiche.
 
 ## Accesso e configurazione GitHub
 

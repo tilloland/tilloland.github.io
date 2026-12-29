@@ -32,5 +32,5 @@ Per vederlo in locale prima di pubblicare: `python3 -m http.server 8765 --bind 1
 
 - GitHub Pages, senza Action: **Settings → Pages → Build and deployment → Source: “Deploy from a branch” → branch `main`, cartella `/docs` → Save**.
 - GitHub pubblica direttamente il contenuto di `docs/` a ogni push su `main` (nessun workflow da mantenere; `.nojekyll` evita elaborazioni).
-- Indirizzo: https://tilloland.github.io/
+- Indirizzo: https://tilloland.github.io/ → dominio personalizzato **https://www.martinabonora.com/** (`docs/CNAME` contiene `www.martinabonora.com`; DNS: record CNAME `www` → `tilloland.github.io`; per far funzionare anche `martinabonora.com` senza www servono i record A dell'apex verso GitHub Pages, vedi `appunti/PUBBLICAZIONE.md`).
 - Dettagli operativi (accessi, backup, problemi comuni): [`appunti/PUBBLICAZIONE.md`](appunti/PUBBLICAZIONE.md).
