@@ -249,11 +249,14 @@ PROJECTS = [
         # cambia in: ..."): un solo paragrafo, in tondo (26/12: "la descrizione all'inizio della
         # pagina di pupa.mp3 non va in italic": niente description_style; il corsivo resta solo
         # per il testo di spiegazione prima dei CD, in "texts")
+        # 29/12: "nel progetto pupa.mp3, inverti il testo di descrizione iniziale con il testo
+        # in virgolettato che viene successivamente" → in cima (descrizione) va il testo del
+        # manifesto con le virgolette caporali; prima dei CD va la vecchia descrizione
         "description": (
-            "Born at university and later turned into a real project, Pupa is a collective alter-ego: a fictional "
-            "band with no releases, no official appearances and no songs. A mask, a uniform to put on and take off. "
-            "Everything is self-produced, from brand identity to musical style, from styling to photography, "
-            "through the overlapping personalities of its members."
+            "« I was walking down viale Corsica when I saw them, my oldest friends, normally so different, that day identical. The end of identity. I thought I was tripping. Pupa, they were screaming pupa, over and over, pupa. "
+            "They appeared to me done up like identical twins, two secretaries, pressed to perfection from hair to shirt. As I passed by, they were busy taking photos of each other sprawled on the pavement. In the background, gabber music, shrill, acid and nasty; they were playing it without touching the keys. Naturally, I wondered what sins they were trying to atone for through those poses. They told me no, they weren't interested in being the same person every day, nor in glory. That if you keep slipping into a uniform, you can't get out of it whenever you like, but that day they chose it. "
+            "I tackled them into a bar and interviewed them. Just a few words: \"we are a band but we don't exist, I completely disown my own actions\". They told me they won't play, they won't release any tracks, they told me: \"you saw nothing today\". "
+            "Over a skinny bitch they whispered to me that they didn't much care about consistency, that the pupa is born, gets wasted and disappears, and that if I think I know them, I'm the one who's losing it. »"
         ),
         # 29/12: "aggiungi i crediti sotto la descrizione iniziale di pupa.mp3: Art direction:
         # Martina Bonora, Cecilia Bounous, Eva Bellò / Sound design: Eva Bellò / Styling:
@@ -273,11 +276,12 @@ PROJECTS = [
         # italic)"). Altri testi (video, merch, …) si aggiungono qui con "before": "videos",
         # "showcases", "sections".
         "texts": [
+            # 29/12: qui (prima dei CD) ora c'è la vecchia descrizione iniziale, in corsivo
             {"before": "features", "style": "italic", "text": (
-                "« I was walking down viale Corsica when I saw them, my oldest friends, normally so different, that day identical. The end of identity. I thought I was tripping. Pupa, they were screaming pupa, over and over, pupa. "
-                "They appeared to me done up like identical twins, two secretaries, pressed to perfection from hair to shirt. As I passed by, they were busy taking photos of each other sprawled on the pavement. In the background, gabber music, shrill, acid and nasty; they were playing it without touching the keys. Naturally, I wondered what sins they were trying to atone for through those poses. They told me no, they weren't interested in being the same person every day, nor in glory. That if you keep slipping into a uniform, you can't get out of it whenever you like, but that day they chose it. "
-                "I tackled them into a bar and interviewed them. Just a few words: \"we are a band but we don't exist, I completely disown my own actions\". They told me they won't play, they won't release any tracks, they told me: \"you saw nothing today\". "
-                "Over a skinny bitch they whispered to me that they didn't much care about consistency, that the pupa is born, gets wasted and disappears, and that if I think I know them, I'm the one who's losing it. »"
+                "Born at university and later turned into a real project, Pupa is a collective alter-ego: a fictional "
+                "band with no releases, no official appearances and no songs. A mask, a uniform to put on and take off. "
+                "Everything is self-produced, from brand identity to musical style, from styling to photography, "
+                "through the overlapping personalities of its members."
             )},
             # testo prima della sezione Video (26/12): "Two singles translated into moving images: …"
             # "Scrivilo come hai scritto la descrizione a inizio pagina" → senza "style": stesso
